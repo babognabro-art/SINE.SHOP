@@ -3164,7 +3164,7 @@
                 } else {
                     resContainer.innerHTML = activeReservations.slice(0, 3).map(r => `
                         <div class="card-item">
-                            <span class="title">${r.product?.name || 'Réservation'}</span>
+                            <span class="title">${sineEsc(r.product?.name || 'Réservation')}</span>
                             <span class="status status-${r.status || 'pending'}">${r.status || 'En attente'}</span>
                             <span class="price">${formatPrice(r.totalPrice || 0)}</span>
                         </div>
@@ -3194,7 +3194,7 @@
                         }
                         return `
                         <div class="card-item">
-                            <span class="title">${r.product?.name || 'Réservation'}</span>
+                            <span class="title">${sineEsc(r.product?.name || 'Réservation')}</span>
                             <span class="status status-${r.status || 'pending'}">${r.status || 'En attente'}</span>
                             ${badgeExpiration}
                             <span class="price">${formatPrice(r.totalPrice || 0)}</span>
@@ -3212,7 +3212,7 @@
                 } else {
                     favContainer.innerHTML = allFavorites.slice(0, 3).map(f => `
                         <div class="card-item">
-                            <span class="title">${f.product?.name || 'Produit'}</span>
+                            <span class="title">${sineEsc(f.product?.name || 'Produit')}</span>
                             <span class="price">${formatPrice(f.product?.price || 0)}</span>
                         </div>
                     `).join('');
@@ -3224,7 +3224,7 @@
                 } else {
                     favList.innerHTML = allFavorites.map(f => `
                         <div class="card-item">
-                            <span class="title">${f.product?.name || 'Produit'}</span>
+                            <span class="title">${sineEsc(f.product?.name || 'Produit')}</span>
                             <span class="price">${formatPrice(f.product?.price || 0)}</span>
                             <button onclick="removeFavorite('${f.product?._id}')" style="color:#ef4444;background:none;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
                         </div>
@@ -3240,8 +3240,8 @@
                 } else {
                     notifContainer.innerHTML = allNotifications.slice(0, 10).map(n => `
                         <div class="card-item" style="${n.isRead ? 'opacity:0.6;' : ''}">
-                            <span class="title">${n.title || 'Notification'}</span>
-                            <span class="subtitle">${n.message || ''}</span>
+                            <span class="title">${sineEsc(n.title || 'Notification')}</span>
+                            <span class="subtitle">${sineEsc(n.message || '')}</span>
                             <span style="font-size:0.7rem;color:#94a3b8;">${n.createdAt ? new Date(n.createdAt).toLocaleDateString() : ''}</span>
                             ${!n.isRead ? `<button onclick="markNotificationRead('${n._id}')" style="color:#2563eb;font-size:0.75rem;background:none;border:none;cursor:pointer;">Marquer lu</button>` : ''}
                         </div>
@@ -3410,7 +3410,7 @@
 
                 container.innerHTML = items.map(item => `
                     <div class="card-item">
-                        <span class="title">${item.product?.name || 'Produit'}</span>
+                        <span class="title">${sineEsc(item.product?.name || 'Produit')}</span>
                         <span class="subtitle">Qté: ${item.quantity}</span>
                         <span class="price">${formatPrice(item.price * item.quantity)}</span>
                         <button onclick="removeFromCart('${item.product?._id}')" style="color:#ef4444;font-weight:600;background:none;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
@@ -3440,10 +3440,10 @@
 
                 container.innerHTML = products.map(p => `
                     <div class="produit-card" onclick="viewProduct('${p._id}')">
-                        <img src="${p.images?.[0]?.url || '/images/app/produit.svg'}" alt="${p.name || 'Produit'}">
-                        <h4>${p.name || 'Produit'}</h4>
+                        <img src="${p.images?.[0]?.url || '/images/app/produit.svg'}" alt="${sineEsc(p.name || 'Produit')}">
+                        <h4>${sineEsc(p.name || 'Produit')}</h4>
                         <div class="prix">${formatPrice(p.discountedPrice || p.price || 0)}</div>
-                        <div class="vendeur">${p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur'}</div>
+                        <div class="vendeur">${p.seller?.storeName || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`.trim() || 'Vendeur'}</div>
                     </div>
                 `).join('');
             }
@@ -3522,7 +3522,7 @@
                     document.getElementById('walletBalanceDisplay').textContent = formatPrice(wallet.balance || 0);
                     document.getElementById('loyaltyBalanceDisplay').textContent = formatPrice(loyalty.balance || 0);
                     document.getElementById('loyaltyTierDisplay').textContent =
-                        `Palier ${loyalty.currentTier?.name || 'départ'} — ${loyalty.currentTier?.rate ?? 0.03}%`;
+                        `Palier ${sineEsc(loyalty.currentTier?.name || 'départ')} — ${loyalty.currentTier?.rate ?? 0.03}%`;
 
                     const rechargeContainer = document.getElementById('walletRechargeProviders');
                     const rechargeable = methods.filter(m => ['wave', 'orange_money', 'mtn_money'].includes(m.provider));
@@ -4153,7 +4153,7 @@
                     }
                     container.innerHTML = archivedConversationsCache.map(conv => {
                         const other = getOtherParticipant(conv);
-                        const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`
+                        const name = other ? (other.storeName || `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`
                             .trim()) : 'Utilisateur';
                         const avatar = other?.profilePicture || '/images/app/avatar.svg';
                         const preview = formatMessagePreview(conv.lastMessage);
@@ -4177,7 +4177,7 @@
                 }
                 container.innerHTML = allConversations.map(conv => {
                     const other = getOtherParticipant(conv);
-                    const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`
+                    const name = other ? (other.storeName || `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`
                         .trim()) : 'Utilisateur';
                     const avatar = other?.profilePicture || '/images/app/avatar.svg';
                     const preview = formatMessagePreview(conv.lastMessage);
@@ -4289,10 +4289,10 @@
                         return;
                     }
                     list.innerHTML = livreurs.map(l => `
-                        <div class="chat-conv-item" onclick="window.sendLivreurSuggestionClient('${l._id}', '${escapeHtml(`${l.firstName || ''} ${l.lastName || ''}`.trim())}', '${l.profilePicture || ''}', '${l.vehicleType || ''}', '${l.address?.city || ''}')">
+                        <div class="chat-conv-item" onclick="window.sendLivreurSuggestionClient('${l._id}', '${escapeHtml(`${sineEsc(l.firstName || '')} ${sineEsc(l.lastName || '')}`.trim())}', '${l.profilePicture || ''}', '${l.vehicleType || ''}', '${l.address?.city || ''}')">
                             <img src="${l.profilePicture || '/images/app/avatar.svg'}" alt="" onerror="this.src='/images/app/avatar.svg'">
                             <div class="conv-info">
-                                <div class="conv-name">${escapeHtml(`${l.firstName || ''} ${l.lastName || ''}`.trim())}</div>
+                                <div class="conv-name">${escapeHtml(`${sineEsc(l.firstName || '')} ${sineEsc(l.lastName || '')}`.trim())}</div>
                                 <div class="conv-preview">${escapeHtml(l.vehicleType || '')} ${l.address?.city ? '· ' + escapeHtml(l.address.city) : ''}</div>
                             </div>
                         </div>
@@ -4359,7 +4359,7 @@
 
                 const other = getOtherParticipant(conv);
                 document.getElementById('chatOtherName').textContent = other ? (other.storeName ||
-                    `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
+                    `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`.trim()) : 'Utilisateur';
                 document.getElementById('chatOtherAvatar').src = other?.profilePicture || '/images/app/avatar.svg';
                 document.getElementById('chatOtherStatus').textContent = other?.role ? roleLabel(other.role) : '';
                 applyChatBackground(conv);
@@ -4761,7 +4761,7 @@
                 else miniature = `<i class="fa-regular fa-file" style="font-size:1.4rem;color:#64748b;"></i>`;
                 apercu.innerHTML = `
                     ${miniature}
-                    <span style="flex:1;font-size:0.85rem;font-weight:600;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${file.name}</span>
+                    <span style="flex:1;font-size:0.85rem;font-weight:600;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sineEsc(file.name)}</span>
                     <button type="button" id="btnEnvoyerPieceJointe" style="padding:6px 14px;border-radius:20px;background:#2d73ff;color:#fff;font-weight:600;font-size:0.8rem;border:none;cursor:pointer;">Envoyer</button>
                     <button type="button" id="btnAnnulerPieceJointe" style="padding:6px 10px;border-radius:20px;background:#e2e8f0;color:#334155;font-weight:600;font-size:0.8rem;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
                 `;
@@ -4899,7 +4899,7 @@
                 const other = getOtherParticipant(activeConversation);
                 document.getElementById('aboutAvatar').src = other?.profilePicture || '/images/app/avatar.svg';
                 document.getElementById('aboutName').textContent = other ? (other.storeName ||
-                    `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
+                    `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`.trim()) : 'Utilisateur';
                 document.getElementById('aboutRole').textContent = other?.role ? roleLabel(other.role) : '';
                 document.getElementById('aboutMsgCount').textContent = chatMessages.length;
                 document.getElementById('aboutStartDate').textContent = activeConversation.createdAt ?
@@ -5028,7 +5028,7 @@
                 if (!activeConversation) return;
                 const other = getOtherParticipant(activeConversation);
                 if (!other) return;
-                const name = other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim();
+                const name = other.storeName || `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`.trim();
                 if (!confirm(
                         `Bloquer ${name} ? Vous ne pourrez plus échanger de messages tant que vous ne le débloquez pas.`
                         )) return;
@@ -5117,7 +5117,7 @@
                 const picker = document.getElementById('shareConvPicker');
                 picker.innerHTML = allConversations.map(conv => {
                     const other = getOtherParticipant(conv);
-                    const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`
+                    const name = other ? (other.storeName || `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`
                         .trim()) : 'Utilisateur';
                     return `<div class="chat-conv-item" onclick="window.confirmShare('${conv._id}')">
                         <img src="${other?.profilePicture || '/images/app/avatar.svg'}" alt="" onerror="this.src='/images/app/avatar.svg'">
@@ -5352,7 +5352,7 @@
 
                 currentCallType = type;
                 currentCallPartner = { id: other._id, name: other.storeName ||
-                        `${other.firstName || ''} ${other.lastName || ''}`.trim(), avatar: other.profilePicture ||
+                        `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`.trim(), avatar: other.profilePicture ||
                         '/images/app/avatar.svg' };
                 isCaller = true;
 
@@ -5367,7 +5367,7 @@
                 playRingtone(type === 'video' ? 'outgoing-video' : 'outgoing-voice');
                 window.SineSocket.emit('call-request', {
                     targetUserId: currentCallPartner.id,
-                    callerName: `${currentUser.firstName || ''} ${currentUser.lastName || ''}`.trim(),
+                    callerName: `${sineEsc(currentUser.firstName || '')} ${sineEsc(currentUser.lastName || '')}`.trim(),
                     callType: type
                 });
             }
@@ -5381,7 +5381,7 @@
                 const caller = allConversations.map(getOtherParticipant).find(p => p && p._id === data.callerId);
                 currentCallPartner = caller ?
                     { id: caller._id, name: caller.storeName ||
-                            `${caller.firstName || ''} ${caller.lastName || ''}`.trim(), avatar: caller
+                            `${sineEsc(caller.firstName || '')} ${sineEsc(caller.lastName || '')}`.trim(), avatar: caller
                             .profilePicture || '/images/app/avatar.svg' } :
                     { id: data.callerId, name: data.callerName || 'Appel entrant', avatar: '/images/app/avatar.svg' };
                 showCallNotification(currentCallPartner.name, currentCallType, data.callerId);

@@ -988,7 +988,7 @@
                     const produit = item.product || {};
                     const totalItem = (item.price || 0) * (item.quantity || 1);
                     const image = produit.images?.[0]?.url || '/images/app/produit.svg';
-                    const vendeurNom = produit.seller?.storeName || `${produit.seller?.firstName || ''} ${produit.seller?.lastName || ''}`.trim() || 'Vendeur';
+                    const vendeurNom = sineEsc(produit.seller?.storeName || '') || `${sineEsc(produit.seller?.firstName || '')} ${sineEsc(produit.seller?.lastName || '')}`.trim() || 'Vendeur';
 
                     // Variantes déjà choisies (taille/couleur/matière/etc., selon la
                     // catégorie du produit) — affichées en résumé, modifiables via
@@ -1000,9 +1000,9 @@
                         <tr data-id="${produit._id}">
                             <td>
                                 <div class="product-cell">
-                                    <img src="${image}" alt="${produit.name || 'Produit'}" onerror="this.src='/images/app/produit.svg'">
+                                    <img src="${image}" alt="${sineEsc(produit.name || 'Produit')}" onerror="this.src='/images/app/produit.svg'">
                                     <div class="info">
-                                        <div class="name">${produit.name || 'Produit'}</div>
+                                        <div class="name">${sineEsc(produit.name || 'Produit')}</div>
                                         <div class="vendor"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> ${vendeurNom}</div>
                                         ${attrsResume ? `<div class="variantes-resume">${attrsResume}</div>` : ''}
                                         <button type="button" class="btn-modifier-variantes" onclick="window.ouvrirEditionVariantes('${produit._id}')">

@@ -1148,8 +1148,8 @@
                     const ancienPrix = enPromo ? produit.price : null;
                     const quantite = item.quantity || 1;
                     const image = produit.images?.[0]?.url || '/images/app/produit.svg';
-                    const nom = produit.name || 'Produit';
-                    const vendeur = produit.seller?.storeName || `${produit.seller?.firstName || ''} ${produit.seller?.lastName || ''}`.trim() || 'Vendeur';
+                    const nom = sineEsc(produit.name || 'Produit');
+                    const vendeur = sineEsc(produit.seller?.storeName || '') || `${sineEsc(produit.seller?.firstName || '')} ${sineEsc(produit.seller?.lastName || '')}`.trim() || 'Vendeur';
                     const attributs = item.selectedAttributes || {};
                     const poids = produit.weight || 0;
                     const attributsHTML = Object.entries(attributs).map(([key, value]) =>

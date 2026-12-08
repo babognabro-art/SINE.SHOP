@@ -492,13 +492,13 @@
                     const enPromo = p.discountedPrice && p.discountedPrice < p.price;
                     const images = p.images?.length > 0 ? p.images.map(i => i.url) : ['/images/app/produit.svg'];
                     const videos = p.videos?.length > 0 ? p.videos.map(v => v.url) : [];
-                    const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
+                    const vendeur = sineEsc(p.seller?.storeName || '') || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`.trim() || 'Vendeur';
                     const vendeurPhoto = p.seller?.profilePicture || '/images/app/avatar.svg';
                     const prixAffiche = enPromo ? p.discountedPrice : (p.price || 0);
                     const ref = p.category?.slug && p.categorySequence ? `${p.category.slug}_${String(p.categorySequence).padStart(6, '0')}` : '';
                     const enComparaison = comparaisonIds.includes(id);
 
-                    const mediaHtml = images.map(img => `<img src="${img}" alt="${p.name || 'Produit'}" loading="lazy" onerror="this.src='/images/app/produit.svg'">`).join('')
+                    const mediaHtml = images.map(img => `<img src="${img}" alt="${sineEsc(p.name || 'Produit')}" loading="lazy" onerror="this.src='/images/app/produit.svg'">`).join('')
                         + videos.map(v => `<video src="${v}" muted preload="metadata" playsinline loop onerror="this.closest('.media-scroll')?.classList.add('has-broken-media');this.style.display='none'" class="media-video"></video>`).join('');
                     const totalMedias = images.length + videos.length;
 
@@ -515,7 +515,7 @@
                                 <button class="cat-share" onclick="event.stopPropagation();window.shareProduct('${id}', this)" title="Partager"><i class="fa-solid fa-share-nodes"></i></button>
                             </div>
                             <div class="cat-body">
-                                <div class="cat-title" onclick="window.voirProduitCat('${id}')">${p.name || 'Produit'}</div>
+                                <div class="cat-title" onclick="window.voirProduitCat('${id}')">${sineEsc(p.name || 'Produit')}</div>
                                 <div class="cat-price">
                                     <span class="now">${formatPrix(prixAffiche)}</span>
                                     ${enPromo ? `<span class="old">${formatPrix(p.price)}</span>` : ''}
@@ -546,7 +546,7 @@
                 const images = p.images?.length > 0 ? p.images.map(i => i.url) : ['/images/app/produit.svg'];
                 const videos = p.videos?.length > 0 ? p.videos.map(v => v.url) : [];
                 const enPromo = p.discountedPrice && p.discountedPrice < p.price;
-                const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
+                const vendeur = sineEsc(p.seller?.storeName || '') || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`.trim() || 'Vendeur';
                 const estFavori = favoris.some(f => (f.product?._id || f.product) === id);
 
                 let thumbs = images.map(img => `<img src="${img}" onclick="window.showCatModalImage('${img}')" onerror="this.src='/images/app/produit.svg'">`).join('');
@@ -556,17 +556,17 @@
                     <div class="cat-modal-product">
                         <div>
                             <div class="cat-modal-media">
-                                <img id="catModalImg" src="${images[0]}" alt="${p.name || 'Produit'}" onerror="this.src='/images/app/produit.svg'">
+                                <img id="catModalImg" src="${images[0]}" alt="${sineEsc(p.name || 'Produit')}" onerror="this.src='/images/app/produit.svg'">
                                 <video id="catModalVid" controls style="display:none;"></video>
                             </div>
                             <div class="cat-modal-thumbs">${thumbs}</div>
                         </div>
                         <div class="cat-modal-info">
-                            <h2>${p.name || 'Produit'}</h2>
+                            <h2>${sineEsc(p.name || 'Produit')}</h2>
                             <div class="price">${formatPrix(enPromo ? p.discountedPrice : p.price)} ${enPromo ? `<span class="old">${formatPrix(p.price)}</span>` : ''}</div>
-                            <div class="desc">${p.description || 'Aucune description disponible.'}</div>
+                            <div class="desc">${sineEsc(p.description || 'Aucune description disponible.')}</div>
                             <div class="meta">
-                                <div><strong>Catégorie</strong><br>${p.category?.name || 'Non définie'}</div>
+                                <div><strong>Catégorie</strong><br>${sineEsc(p.category?.name || 'Non définie')}</div>
                                 <div><strong>Stock</strong><br>${(p.stock || 0) > 0 ? p.stock + ' disponibles' : 'Rupture'}</div>
                                 <div><strong>Vendeur</strong><br>${vendeur}</div>
                                 ${p.weight ? `<div><strong>Poids</strong><br>${p.weight} kg</div>` : ''}

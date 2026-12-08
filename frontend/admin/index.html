@@ -531,13 +531,13 @@
 
                     container.innerHTML = demandes.map(d => {
                         const u = d.user || {};
-                        const nom = `${u.firstName || ''} ${u.lastName || ''}`.trim() || 'Utilisateur';
+                        const nom = `${sineEsc(u.firstName || '')} ${sineEsc(u.lastName || '')}`.trim() || 'Utilisateur';
                         return `
                             <div class="demande-compte-item">
                                 <div class="infos">
                                     <div class="nom">${nom} <span class="badge-status badge-pending">${LABELS_ROLE[d.userRole] || d.userRole}</span></div>
                                     <div class="detail">${LABELS_DEMANDE[d.requestType] || d.requestType} · ${u.email || ''} · demandé le ${new Date(d.createdAt).toLocaleDateString('fr-FR')}</div>
-                                    ${d.reason ? `<div class="motif">Motif : ${d.reason}</div>` : ''}
+                                    ${d.reason ? `<div class="motif">Motif : ${sineEsc(d.reason)}</div>` : ''}
                                 </div>
                                 <div class="actions-demande">
                                     <button class="btn-approuver" onclick="window.traiterDemandeCompte('${d._id}', 'approved')"><i class="fa-solid fa-check"></i> Approuver</button>
@@ -582,7 +582,7 @@
 
                     container.innerHTML = demandes.map(k => {
                         const u = k.user || {};
-                        const nom = `${u.firstName || ''} ${u.lastName || ''}`.trim() || 'Utilisateur';
+                        const nom = `${sineEsc(u.firstName || '')} ${sineEsc(u.lastName || '')}`.trim() || 'Utilisateur';
                         return `
                             <div class="kyc-item">
                                 <div class="infos">
@@ -650,7 +650,7 @@
                                 <tbody>
                                     ${users.map(u => `
                                         <tr>
-                                            <td><strong>${u.firstName || ''} ${u.lastName || ''}</strong></td>
+                                            <td><strong>${sineEsc(u.firstName || '')} ${sineEsc(u.lastName || '')}</strong></td>
                                             <td>${u.email || 'N/A'}</td>
                                             <td>${u.role || 'client'}</td>
                                             <td><span class="badge-status ${u.status === 'active' ? 'badge-active' : 'badge-inactive'}">${u.status === 'active' ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Actif' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> ' + (u.status || 'Inactif')}</span></td>
@@ -671,9 +671,9 @@
                                 <tbody>
                                     ${products.map(p => `
                                         <tr>
-                                            <td><strong>${p.name || 'Produit'}</strong></td>
+                                            <td><strong>${sineEsc(p.name || 'Produit')}</strong></td>
                                             <td>${(p.price || 0).toLocaleString()} FCFA</td>
-                                            <td>${p.category?.name || 'N/A'}</td>
+                                            <td>${sineEsc(p.category?.name || 'N/A')}</td>
                                             <td><span class="badge-status ${p.isAvailable ? 'badge-active' : 'badge-inactive'}">${p.isAvailable ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Publié' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Inactif'}</span></td>
                                         </tr>
                                     `).join('')}
@@ -693,7 +693,7 @@
                                     ${orders.map(o => `
                                         <tr>
                                             <td><strong>${o.orderNumber || o._id || 'N/A'}</strong></td>
-                                            <td>${o.user?.firstName || 'N/A'} ${o.user?.lastName || ''}</td>
+                                            <td>${sineEsc(o.user?.firstName || 'N/A')} ${sineEsc(o.user?.lastName || '')}</td>
                                             <td>${(o.total || 0).toLocaleString()} FCFA</td>
                                             <td><span class="badge-status ${o.status === 'delivered' ? 'badge-active' : o.status === 'cancelled' ? 'badge-inactive' : 'badge-pending'}">${o.status || 'en_attente'}</span></td>
                                         </tr>
@@ -774,7 +774,7 @@
                                 ${orders.map(o => `
                                     <tr>
                                         <td><strong>#${o.orderNumber || o._id.slice(-6).toUpperCase()}</strong></td>
-                                        <td>${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'N/A'}</td>
+                                        <td>${o.user?.firstName ? `${sineEsc(o.user.firstName)} ${sineEsc(o.user.lastName)}` : 'N/A'}</td>
                                         <td>${o.seller?.storeName || o.seller?.firstName || 'N/A'}</td>
                                         <td>${o.total || 0} FCFA</td>
                                         <td><span class="badge-status ${o.status === 'delivered' ? 'badge-active' : o.status === 'cancelled' ? 'badge-inactive' : 'badge-pending'}">${o.status || 'pending'}</span></td>
@@ -855,7 +855,7 @@
                             <tbody>
                                 ${users.map(u => `
                                     <tr>
-                                        <td><strong>${u.firstName || ''} ${u.lastName || ''}</strong></td>
+                                        <td><strong>${sineEsc(u.firstName || '')} ${sineEsc(u.lastName || '')}</strong></td>
                                         <td>${u.email || 'N/A'}</td>
                                         <td>${u.role || 'client'}</td>
                                         <td><span class="badge-status ${u.status === 'active' ? 'badge-active' : 'badge-inactive'}">${u.status === 'active' ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Actif' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> ' + (u.status || 'Inactif')}</span></td>
@@ -929,8 +929,8 @@
                             <tbody>
                                 ${products.map(p => `
                                     <tr>
-                                        <td><strong>${p.name || 'N/A'}</strong></td>
-                                        <td>${p.seller?.firstName ? `${p.seller.firstName} ${p.seller.lastName}` : (p.seller?.storeName || 'N/A')}</td>
+                                        <td><strong>${sineEsc(p.name || 'N/A')}</strong></td>
+                                        <td>${p.seller?.firstName ? `${sineEsc(p.seller.firstName)} ${sineEsc(p.seller.lastName)}` : (p.seller?.storeName || 'N/A')}</td>
                                         <td>${p.price || 0} FCFA</td>
                                         <td><span class="badge-status ${p.isAvailable ? 'badge-active' : 'badge-inactive'}">${p.isAvailable ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Publié' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Retiré'}</span></td>
                                         <td>

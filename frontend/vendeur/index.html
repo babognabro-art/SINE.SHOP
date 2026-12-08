@@ -4143,7 +4143,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 const prixFinal = (p.discountedPrice && p.discountedPrice < p.price) ? p.discountedPrice : (p.price || 0);
                 return `
                         <div class="card-item">
-                            <span class="title">${p.name || 'Produit'}</span>
+                            <span class="title">${sineEsc(p.name || 'Produit')}</span>
                             <span class="subtitle">Stock: ${stock} · <svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> ${sold} vendu${sold > 1 ? 's' : ''}</span>
                             <span class="status status-${statusClass}"${p.moderationNote ? ` title="${escapeHtml(p.moderationNote)}"` : ''}>${statusLabel}</span>
                             <span class="price">${formatPrice(prixFinal)}</span>
@@ -4166,7 +4166,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             container.innerHTML = orders.map(o => `
                     <div class="card-item">
                         <span class="title">#${o.orderNumber || o._id}</span>
-                        <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
+                        <span class="subtitle">${o.user?.firstName ? `${sineEsc(o.user.firstName)} ${sineEsc(o.user.lastName)}` : 'Client'}</span>
                         <span class="status status-${o.status || 'pending'}">${(typeof ORDER_STATUS_FR !== 'undefined' && ORDER_STATUS_FR[o.status]) || o.status || 'En attente'}</span>
                         <span class="price">${formatPrice(o.total || 0)}</span>
                         <button class="btn-detail" onclick="viewOrder('${o._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></button>
@@ -4185,8 +4185,8 @@ document.querySelectorAll('.menu-link').forEach(link => {
             }
             container.innerHTML = reservations.map(r => `
                     <div class="card-item">
-                        <span class="title">${r.product?.name || 'Réservation'}</span>
-                        <span class="subtitle">${r.user?.firstName ? `${r.user.firstName} ${r.user.lastName}` : 'Client'}</span>
+                        <span class="title">${sineEsc(r.product?.name || 'Réservation')}</span>
+                        <span class="subtitle">${r.user?.firstName ? `${sineEsc(r.user.firstName)} ${sineEsc(r.user.lastName)}` : 'Client'}</span>
                         <span class="status status-${r.status || 'pending'}">${r.status || 'En attente'}</span>
                         <span class="price">${formatPrice(r.totalPrice || 0)}</span>
                         <button class="btn-detail" onclick="confirmReservation('${r._id}')"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></button>
@@ -4205,8 +4205,8 @@ document.querySelectorAll('.menu-link').forEach(link => {
             }
             container.innerHTML = notifs.slice(0, 10).map(n => `
                     <div class="card-item" style="${n.isRead ? 'opacity:0.6;' : ''}">
-                        <span class="title">${n.title || 'Notification'}</span>
-                        <span class="subtitle">${n.message || ''}</span>
+                        <span class="title">${sineEsc(n.title || 'Notification')}</span>
+                        <span class="subtitle">${sineEsc(n.message || '')}</span>
                         <span style="font-size:0.7rem;color:#94a3b8;">${n.createdAt ? new Date(n.createdAt).toLocaleDateString() : ''}</span>
                         ${!n.isRead ? `<button onclick="markNotifRead('${n._id}')" style="color:#2563eb;font-size:0.75rem;">Marquer lu</button>` : ''}
                     </div>
@@ -4223,7 +4223,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 if (o.user && !clients.some(c => c.id === o.user._id)) {
                     clients.push({
                         id: o.user._id,
-                        name: o.user.firstName ? `${o.user.firstName} ${o.user.lastName}` : (o.user.email || 'Client'),
+                        name: o.user.firstName ? `${sineEsc(o.user.firstName)} ${sineEsc(o.user.lastName)}` : (o.user.email || 'Client'),
                         email: o.user.email || ''
                     });
                 }
@@ -4234,7 +4234,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             }
             container.innerHTML = clients.map(c => `
                     <div class="card-item">
-                        <span class="title">${c.name}</span>
+                        <span class="title">${sineEsc(c.name)}</span>
                         <span class="subtitle">${c.email}</span>
                         <button class="btn-detail" onclick="messageClient('${c.id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg></button>
                     </div>
@@ -4308,12 +4308,12 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
             document.getElementById('orderModalNumber').textContent = '#' + (order.orderNumber || order._id);
             document.getElementById('orderModalClient').textContent = order.user?.firstName
-                ? `${order.user.firstName} ${order.user.lastName || ''}`.trim() : 'Client';
+                ? `${sineEsc(order.user.firstName)} ${sineEsc(order.user.lastName || '')}`.trim() : 'Client';
             document.getElementById('orderModalStatus').textContent = order.status || 'en attente';
             document.getElementById('orderModalTotal').textContent = formatPrice(order.total || 0);
             document.getElementById('orderModalItems').innerHTML = (order.items || []).map(it => `
                     <div class="card-item">
-                        <span class="title">${it.product?.name || 'Article'}</span>
+                        <span class="title">${sineEsc(it.product?.name || 'Article')}</span>
                         <span class="subtitle">Qté: ${it.quantity || 1}</span>
                     </div>
                 `).join('') || '<p style="color:#94a3b8;font-size:0.85rem;">Aucun article détaillé.</p>';
@@ -4382,7 +4382,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     return;
                 }
                 sel.innerHTML = '<option value="">Choisir un livreur…</option>' + list.map(l =>
-                    `<option value="${l._id}">${escapeHtml(`${l.firstName || ''} ${l.lastName || ''}`.trim())}${l.vehicleType ? ' · ' + escapeHtml(l.vehicleType) : ''}</option>`).join('');
+                    `<option value="${l._id}">${escapeHtml(`${sineEsc(l.firstName || '')} ${sineEsc(l.lastName || '')}`.trim())}${l.vehicleType ? ' · ' + escapeHtml(l.vehicleType) : ''}</option>`).join('');
             } catch (e) {
                 sel.innerHTML = '<option value="">Livreurs indisponibles</option>';
             }
@@ -4946,7 +4946,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             container.innerHTML = sellerDisputes.map(d => `
                     <div class="card-item">
                         <span class="title">${DISPUTE_REASON_LABELS_SELLER[d.reason] || d.reason} — Commande #${(d.order?._id || d.order || '').toString().slice(-6).toUpperCase()}</span>
-                        <span class="subtitle">${d.description || ''}</span>
+                        <span class="subtitle">${sineEsc(d.description || '')}</span>
                         <span class="status">${DISPUTE_STATUS_LABELS[d.status] || d.status}${d.resolution ? ' · ' + d.resolution : ''}</span>
                         <span style="font-size:0.7rem;color:#94a3b8;">${d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''}</span>
                     </div>
@@ -5587,7 +5587,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
             if (message.file && message.file.name) {
                 contentHtml += `<div class="file-attachment">
-                    <i class="fa-regular fa-file"></i> ${message.file.name}
+                    <i class="fa-regular fa-file"></i> ${sineEsc(message.file.name)}
                     <a href="${message.file.url}" target="_blank"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg></a>
                 </div>`;
             }
@@ -5602,13 +5602,13 @@ document.querySelectorAll('.menu-link').forEach(link => {
             if (message.products && message.products.length) {
                 contentHtml += `<div class="products-attachment">
                     <div style="font-size:0.7rem;color:#94a3b8;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Produits proposés</div>
-                    ${message.products.map(p => `<div class="product-item"><span>${p.name}</span><span class="product-price">${formatPrice(p.price)}</span></div>`).join('')}
+                    ${message.products.map(p => `<div class="product-item"><span>${sineEsc(p.name)}</span><span class="product-price">${formatPrice(p.price)}</span></div>`).join('')}
                 </div>`;
             }
 
             if (message.livreur && message.livreur.name) {
                 contentHtml += `<div class="livreur-attachment">
-                    <i class="fa-solid fa-motorcycle"></i> Livreur suggéré : ${message.livreur.name}
+                    <i class="fa-solid fa-motorcycle"></i> Livreur suggéré : ${sineEsc(message.livreur.name)}
                     ${message.livreur.phone ? `<svg class="si" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg> ${message.livreur.phone}` : ''}
                 </div>`;
             }

@@ -119,6 +119,15 @@
     return window.SineIcon(fallback || 'package');
   }
   window.SineIcons = { scan: scan, svg: svg, strip: plain, html: html };
+  // Échappement HTML des textes saisis par les utilisateurs (noms de
+  // produits, de boutiques, descriptions, messages…) avant tout innerHTML :
+  // empêche un vendeur d'injecter du code exécuté chez les clients.
+  window.sineEsc = function (v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
   window.SineIcon = function (name, variant) {
     return '<svg class="si' + (variant ? ' si-' + variant : '') + '" aria-hidden="true"><use href="' + SPRITE + '#i-' + name + '"></use></svg>';
   };

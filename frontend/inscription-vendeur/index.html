@@ -1161,7 +1161,7 @@
                             const div = document.createElement('div');
                             div.className = 'preview-item';
                             div.innerHTML = `
-                                <img src="${e.target.result}" alt="${file.name}">
+                                <img src="${e.target.result}" alt="${sineEsc(file.name)}">
                                 <span class="remove" data-input="${inputId}"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>
                             `;
                             preview.appendChild(div);

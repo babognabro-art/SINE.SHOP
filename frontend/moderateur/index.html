@@ -478,13 +478,13 @@
                     }
                     container.innerHTML = demandes.map(d => {
                         const u = d.user || {};
-                        const nom = `${u.firstName || ''} ${u.lastName || ''}`.trim() || 'Utilisateur';
+                        const nom = `${sineEsc(u.firstName || '')} ${sineEsc(u.lastName || '')}`.trim() || 'Utilisateur';
                         return `
                             <div class="demande-compte-item">
                                 <div class="infos">
                                     <div class="nom">${nom} <span class="badge-status badge-pending">${LABELS_ROLE[d.userRole] || d.userRole}</span></div>
                                     <div class="detail">${LABELS_DEMANDE[d.requestType] || d.requestType} · ${u.email || ''} · demandé le ${new Date(d.createdAt).toLocaleDateString('fr-FR')}</div>
-                                    ${d.reason ? `<div class="motif">Motif : ${d.reason}</div>` : ''}
+                                    ${d.reason ? `<div class="motif">Motif : ${sineEsc(d.reason)}</div>` : ''}
                                 </div>
                                 <div class="actions-demande">
                                     <button class="btn-approuver" onclick="window.traiterDemandeCompte('${d._id}', 'approved')"><i class="fa-solid fa-check"></i> Approuver</button>
@@ -576,7 +576,7 @@
                         <tbody>
                             ${reports.map(r => `
                                 <tr>
-                                    <td>${r.reportedBy?.firstName ? `${r.reportedBy.firstName} ${r.reportedBy.lastName}` : 'Anonyme'}</td>
+                                    <td>${r.reportedBy?.firstName ? `${sineEsc(r.reportedBy.firstName)} ${sineEsc(r.reportedBy.lastName)}` : 'Anonyme'}</td>
                                     <td>${{ message: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> Message', product: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Produit', user: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> Utilisateur', review: '<svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> Avis' }[r.targetType] || r.targetType}</td>
                                     <td>${REASON_LABELS[r.reason] || r.reason || 'Non spécifié'}</td>
                                     <td>
@@ -635,10 +635,10 @@
                 container.innerHTML = disputes.map(d => `
                     <div class="demande-compte-item">
                         <div class="infos">
-                            <div class="nom">${d.raisedBy?.firstName || 'Utilisateur'} ${d.raisedBy?.lastName || ''} vs ${d.against?.firstName || 'Utilisateur'} ${d.against?.lastName || ''}
+                            <div class="nom">${sineEsc(d.raisedBy?.firstName || 'Utilisateur')} ${sineEsc(d.raisedBy?.lastName || '')} vs ${sineEsc(d.against?.firstName || 'Utilisateur')} ${sineEsc(d.against?.lastName || '')}
                                 <span class="badge-status badge-pending">${DISPUTE_REASON_LABELS[d.reason] || d.reason}</span>
                             </div>
-                            <div class="detail">Commande #${(d.order?._id || d.order || '').toString().slice(-6).toUpperCase()} · ${d.description || ''} · ${d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''}</div>
+                            <div class="detail">Commande #${(d.order?._id || d.order || '').toString().slice(-6).toUpperCase()} · ${sineEsc(d.description || '')} · ${d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''}</div>
                         </div>
                         <div class="actions-demande">
                             <button class="btn-approuver" onclick="window.resolveDispute('${d._id}', 'resolved')"><i class="fa-solid fa-check"></i> Résoudre</button>
@@ -712,7 +712,7 @@
                             <tbody>
                                 ${users.map(u => `
                                     <tr>
-                                        <td><strong>${u.firstName || ''} ${u.lastName || ''}</strong></td>
+                                        <td><strong>${sineEsc(u.firstName || '')} ${sineEsc(u.lastName || '')}</strong></td>
                                         <td>${u.email || 'N/A'}</td>
                                         <td>${u.role || 'client'}</td>
                                         <td><span class="badge-status ${u.status === 'active' ? 'badge-active' : 'badge-inactive'}">${u.status === 'active' ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Actif' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> ' + (u.status || 'Inactif')}</span></td>
@@ -737,8 +737,8 @@
                     container.innerHTML = reviews.map(r => `
                         <div class="demande-compte-item">
                             <div class="infos">
-                                <div class="nom">${r.user?.firstName || 'Utilisateur'} ${r.user?.lastName || ''} — ${'<svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg>'.repeat(r.rating || 0)}</div>
-                                <div class="detail">${r.product?.name || 'Produit'} · ${r.title ? r.title + ' — ' : ''}${r.comment || ''}</div>
+                                <div class="nom">${sineEsc(r.user?.firstName || 'Utilisateur')} ${sineEsc(r.user?.lastName || '')} — ${'<svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg>'.repeat(r.rating || 0)}</div>
+                                <div class="detail">${sineEsc(r.product?.name || 'Produit')} · ${r.title ? r.title + ' — ' : ''}${sineEsc(r.comment || '')}</div>
                             </div>
                             <div class="actions-demande">
                                 <button class="btn-approuver" onclick="window.moderateReview('${r._id}', 'approved')"><i class="fa-solid fa-check"></i> Approuver</button>

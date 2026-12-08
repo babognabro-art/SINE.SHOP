@@ -2675,7 +2675,7 @@
                         div.className = 'preview-item';
                         div.innerHTML = kind === 'video'
                             ? `<video src="${url}" muted></video><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`
-                            : `<img src="${url}" alt="${file.name}"><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`;
+                            : `<img src="${url}" alt="${sineEsc(file.name)}"><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`;
                         div.querySelector('.remove').addEventListener('click', function() {
                             mediaSelections[inputId].splice(index, 1);
                             renderPreview();
@@ -2816,7 +2816,7 @@
                     container.innerHTML = enCoursList.map(o => `
                         <div class="card-item">
                             <span class="title">#${o.orderNumber || o._id}</span>
-                            <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
+                            <span class="subtitle">${o.user?.firstName ? `${sineEsc(o.user.firstName)} ${sineEsc(o.user.lastName)}` : 'Client'}</span>
                             <span class="status status-${o.status || 'pending'}">${o.status || 'En attente'}</span>
                             <span class="price">${formatPrice(o.shippingCost || 0)}</span>
                             ${o.status === 'processing' ? `<button class="btn-detail" onclick="markInTransit('${o._id}')" style="color:#2d73ff;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bike"></use></svg> En route</button>` : ''}
@@ -2898,7 +2898,7 @@
                     }
                     container.innerHTML = archivedConversationsCache.map(conv => {
                         const other = getOtherParticipant(conv);
-                        const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
+                        const name = other ? (other.storeName || `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`.trim()) : 'Utilisateur';
                         const avatar = other?.profilePicture || '/images/app/avatar.svg';
                         const preview = formatMessagePreview(conv.lastMessage);
                         return `
@@ -2921,7 +2921,7 @@
                 }
                 container.innerHTML = allConversations.map(conv => {
                     const other = getOtherParticipant(conv);
-                    const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
+                    const name = other ? (other.storeName || `${sineEsc(other.firstName || '')} ${sineEsc(other.lastName || '')}`.trim()) : 'Utilisateur';
                     const avatar = other?.profilePicture || '/images/app/avatar.svg';
                     const preview = formatMessagePreview(conv.lastMessage);
                     const unread = getMyUnreadCount(conv);
@@ -3107,7 +3107,7 @@
                 container.innerHTML = filtered.map(o => `
                     <div class="card-item">
                         <span class="title">#${o.orderNumber || o._id}</span>
-                        <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
+                        <span class="subtitle">${o.user?.firstName ? `${sineEsc(o.user.firstName)} ${sineEsc(o.user.lastName)}` : 'Client'}</span>
                         <span class="status status-${o.status || 'pending'}">${o.status || 'En attente'}</span>
                         <span class="price">${formatPrice(o.shippingCost || 0)}</span>
                         ${o.status === 'processing' ? `<button class="btn-detail" onclick="markInTransit('${o._id}')" style="color:#2d73ff;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bike"></use></svg> En route</button>` : ''}
@@ -3127,7 +3127,7 @@
                 container.innerHTML = orders.map(o => `
                     <div class="card-item">
                         <span class="title">#${o.orderNumber || o._id}</span>
-                        <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
+                        <span class="subtitle">${o.user?.firstName ? `${sineEsc(o.user.firstName)} ${sineEsc(o.user.lastName)}` : 'Client'}</span>
                         <span class="status status-${o.status || 'pending'}">${o.status || 'En attente'}</span>
                         <span class="price">${formatPrice(o.shippingCost || 0)}</span>
                         <span style="font-size:0.7rem;color:#94a3b8;">${o.deliveredAt ? new Date(o.deliveredAt).toLocaleDateString() : ''}</span>
@@ -3165,7 +3165,7 @@
                 container.innerHTML = delivered.slice(0, 10).map(o => `
                     <div class="card-item">
                         <span class="title">#${o.orderNumber || o._id}</span>
-                        <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
+                        <span class="subtitle">${o.user?.firstName ? `${sineEsc(o.user.firstName)} ${sineEsc(o.user.lastName)}` : 'Client'}</span>
                         <span class="price">${formatPrice(o.shippingCost || 0)}</span>
                         <span style="font-size:0.7rem;color:#94a3b8;">${new Date(o.deliveredAt || o.createdAt).toLocaleDateString()}</span>
                     </div>
@@ -3180,8 +3180,8 @@
                 }
                 container.innerHTML = notifs.slice(0, 10).map(n => `
                     <div class="card-item" style="${n.isRead ? 'opacity:0.6;' : ''}">
-                        <span class="title">${n.title || 'Notification'}</span>
-                        <span class="subtitle">${n.message || ''}</span>
+                        <span class="title">${sineEsc(n.title || 'Notification')}</span>
+                        <span class="subtitle">${sineEsc(n.message || '')}</span>
                         <span style="font-size:0.7rem;color:#94a3b8;">${n.createdAt ? new Date(n.createdAt).toLocaleDateString() : ''}</span>
                         ${!n.isRead ? `<button onclick="markNotifRead('${n._id}')" style="color:#2563eb;font-size:0.75rem;background:none;border:none;cursor:pointer;">Marquer lu</button>` : ''}
                     </div>
@@ -3240,10 +3240,10 @@
                 }
                 const adresse = [order.shippingAddress?.street, order.shippingAddress?.city, order.shippingAddress?.country]
                     .filter(Boolean).join(', ') || 'Adresse non précisée';
-                const client = order.user?.firstName ? `${order.user.firstName} ${order.user.lastName || ''}`.trim() : 'Client';
-                const articles = (order.items || []).map(it => `${it.product?.name || 'Article'} ×${it.quantity || 1}`).join(', ') || 'Détail non disponible';
+                const client = order.user?.firstName ? `${sineEsc(order.user.firstName)} ${sineEsc(order.user.lastName || '')}`.trim() : 'Client';
+                const articles = (order.items || []).map(it => `${sineEsc(it.product?.name || 'Article')} ×${it.quantity || 1}`).join(', ') || 'Détail non disponible';
 
-                const vendeurNom = order.seller?.storeName || `${order.seller?.firstName || ''} ${order.seller?.lastName || ''}`.trim() || 'Vendeur';
+                const vendeurNom = sineEsc(order.seller?.storeName || '') || `${sineEsc(order.seller?.firstName || '')} ${sineEsc(order.seller?.lastName || '')}`.trim() || 'Vendeur';
                 const vendeurAdresse = order.seller?.storeAddress
                     || [order.seller?.address?.street, order.seller?.address?.city, order.seller?.address?.country].filter(Boolean).join(', ')
                     || 'Adresse non précisée';
@@ -3252,7 +3252,7 @@
                 let groupInfo = '';
                 if (order.isMultiVendorGroup && order.groupSiblings?.length) {
                     const autres = order.groupSiblings.map(s => {
-                        const nom = s.seller?.storeName || 'Autre vendeur';
+                        const nom = sineEsc(s.seller?.storeName || '') || 'Autre vendeur';
                         const adr = s.seller?.storeAddress || [s.seller?.address?.street, s.seller?.address?.city].filter(Boolean).join(', ') || 'adresse non précisée';
                         return `   • ${nom} (${adr}) — statut : ${s.status}`;
                     }).join('\n');

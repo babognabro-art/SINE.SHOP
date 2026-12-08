@@ -815,11 +815,11 @@
                 let produitsHTML = '';
                 if (isGroupView && groupOrders.length > 0) {
                     produitsHTML = groupOrders.map(order => {
-                        const nomVendeur = order.seller?.storeName
-                            || `${order.seller?.firstName || ''} ${order.seller?.lastName || ''}`.trim()
+                        const nomVendeur = sineEsc(order.seller?.storeName || '')
+                            || `${sineEsc(order.seller?.firstName || '')} ${sineEsc(order.seller?.lastName || '')}`.trim()
                             || 'Vendeur';
                         const lignesProduits = (order.items || []).map(item => {
-                            const nom = item.product?.name || 'Produit';
+                            const nom = sineEsc(item.product?.name || 'Produit');
                             const qte = item.quantity || 1;
                             const prixUnitaire = item.price || item.product?.price || 0;
                             return `
@@ -842,7 +842,7 @@
                     }).join('');
                 } else if (items.length > 0) {
                     produitsHTML = items.map(item => {
-                        const nom = item.product?.name || 'Produit';
+                        const nom = sineEsc(item.product?.name || 'Produit');
                         const qte = item.quantity || 1;
                         const prixUnitaire = item.price || item.product?.price || 0;
                         return `
@@ -871,7 +871,7 @@
                         <span>${t('type')}</span>
                         <span class="valeur">${type === 'commande' ? t('type_order') : t('type_reservation')}</span>
                     </div>
-                    ${client.firstName ? `<div class="ligne"><span>${t('client')}</span><span class="valeur">${client.firstName} ${client.lastName || ''}</span></div>` : ''}
+                    ${client.firstName ? `<div class="ligne"><span>${t('client')}</span><span class="valeur">${sineEsc(client.firstName)} ${sineEsc(client.lastName || '')}</span></div>` : ''}
                     ${client.phone ? `<div class="ligne"><span>${t('phone')}</span><span class="valeur">${client.phone}</span></div>` : ''}
                     ${client.email ? `<div class="ligne"><span>${t('email')}</span><span class="valeur">${client.email}</span></div>` : ''}
                     ${adresseLivraison.street ? `<div class="ligne"><span>${t('address')}</span><span class="valeur">${adresseLivraison.street}</span></div>` : ''}

@@ -2215,7 +2215,7 @@
                         div.className = 'preview-item';
                         div.innerHTML = kind === 'video'
                             ? `<video src="${url}" muted></video><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`
-                            : `<img src="${url}" alt="${file.name}"><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`;
+                            : `<img src="${url}" alt="${sineEsc(file.name)}"><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`;
                         div.querySelector('.remove').addEventListener('click', function() {
                             mediaSelections[inputId].splice(index, 1);
                             renderPreview();
@@ -2716,7 +2716,7 @@
 
                 commissions = [
                     ...referrals.map(r => ({
-                        source: r.user?.firstName ? `Filleul - ${r.user.firstName} ${r.user.lastName}` : 'Commission',
+                        source: r.user?.firstName ? `Filleul - ${sineEsc(r.user.firstName)} ${sineEsc(r.user.lastName)}` : 'Commission',
                         amount: r.commission || 0,
                         status: r.status === 'paid' ? 'paid' : (r.status === 'cancelled' ? 'failed' : 'pending'),
                         date: r.date,
@@ -2745,7 +2745,7 @@
             function updateUI() {
                 if (!currentUser) return;
 
-                const displayName = `${currentUser.firstName || ''} ${currentUser.lastName || ''}`.trim() || 'Partenaire';
+                const displayName = `${sineEsc(currentUser.firstName || '')} ${sineEsc(currentUser.lastName || '')}`.trim() || 'Partenaire';
 
                 // Mini profil
                 document.getElementById('miniName').textContent = displayName;
@@ -2921,7 +2921,7 @@
                 container.innerHTML = referrals.map(r => `
                     <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-color);align-items:center;flex-wrap:wrap;gap:6px;">
                         <div>
-                            <div style="font-weight:600;">${r.user?.firstName ? `${r.user.firstName} ${r.user.lastName}` : 'Utilisateur'}</div>
+                            <div style="font-weight:600;">${r.user?.firstName ? `${sineEsc(r.user.firstName)} ${sineEsc(r.user.lastName)}` : 'Utilisateur'}</div>
                             <div style="font-size:0.7rem;color:var(--text-muted);">${r.user?.email || ''}</div>
                         </div>
                         <div>
@@ -3058,7 +3058,7 @@
                     withdrawals = withdrawalsRes.withdrawals || [];
                     commissions = [
                         ...referrals.map(r => ({
-                            source: r.user?.firstName ? `Filleul - ${r.user.firstName} ${r.user.lastName}` : 'Commission',
+                            source: r.user?.firstName ? `Filleul - ${sineEsc(r.user.firstName)} ${sineEsc(r.user.lastName)}` : 'Commission',
                             amount: r.commission || 0,
                             status: r.status === 'paid' ? 'paid' : (r.status === 'cancelled' ? 'failed' : 'pending'),
                             date: r.date,

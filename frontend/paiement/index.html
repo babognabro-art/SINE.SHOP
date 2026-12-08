@@ -1270,7 +1270,7 @@
                 if (items.length > 0) {
                     produitsList.innerHTML = items.map(p => `
                         <div class="produit-item">
-                            <span>${p.product?.name || 'Produit'} × ${p.quantity || 1}</span>
+                            <span>${sineEsc(p.product?.name || 'Produit')} × ${p.quantity || 1}</span>
                             <span>${formatPrix((p.price || 0) * (p.quantity || 1))}</span>
                         </div>
                     `).join('');
@@ -1441,7 +1441,7 @@
 
                         <div class="client-info">
                             <h3 style="margin-bottom:8px;font-size:0.9rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> Informations client</h3>
-                            <div class="ligne"><strong>Nom</strong><span>${client.firstName ? `${client.firstName} ${client.lastName || ''}` : '-'}</span></div>
+                            <div class="ligne"><strong>Nom</strong><span>${client.firstName ? `${sineEsc(client.firstName)} ${sineEsc(client.lastName || '')}` : '-'}</span></div>
                             <div class="ligne"><strong>Téléphone</strong><span>${adresse.phone || client.phone || '-'}</span></div>
                             <div class="ligne"><strong>Adresse</strong><span>${adresse.street || '-'}</span></div>
                         </div>
@@ -1450,7 +1450,7 @@
                             <h3 style="margin-bottom:8px;font-size:0.9rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Produits</h3>
                             ${items.map(p => `
                                 <div class="item">
-                                    <span>${p.product?.name || 'Produit'} × ${p.quantity || 1}</span>
+                                    <span>${sineEsc(p.product?.name || 'Produit')} × ${p.quantity || 1}</span>
                                     <span>${formatPrix((p.price || 0) * (p.quantity || 1))}</span>
                                 </div>
                             `).join('')}

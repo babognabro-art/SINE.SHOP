@@ -1594,7 +1594,7 @@
                 document.getElementById('adresseLivraison').textContent = addr.street || 'Non renseignée';
 
                 const livreurName = livreur?.firstName && livreur?.lastName ?
-                    `${livreur.firstName} ${livreur.lastName}` :
+                    `${sineEsc(livreur.firstName)} ${sineEsc(livreur.lastName)}` :
                     livreur?.name || t('no_livreur');
                 document.getElementById('nomLivreur').textContent = livreurName;
                 document.getElementById('telLivreur').textContent = livreur?.phone || '-';
@@ -1609,9 +1609,9 @@
                 } else {
                     container.innerHTML = items.map(item => `
                         <div class="produit-item">
-                            <img src="${item.product?.images?.[0]?.url || '/images/app/produit.svg'}" alt="${item.product?.name || 'Produit'}" onerror="this.src='/images/app/produit.svg'">
+                            <img src="${item.product?.images?.[0]?.url || '/images/app/produit.svg'}" alt="${sineEsc(item.product?.name || 'Produit')}" onerror="this.src='/images/app/produit.svg'">
                             <div class="info">
-                                <div class="nom">${item.product?.name || 'Produit'}</div>
+                                <div class="nom">${sineEsc(item.product?.name || 'Produit')}</div>
                                 <div class="qte">Quantité: ${item.quantity || 1}</div>
                                 <div class="qte" style="font-size:0.7rem;color:#94a3b8;">Poids: ${((item.product?.weight || 0) * (item.quantity || 1)).toFixed(1)} kg</div>
                             </div>

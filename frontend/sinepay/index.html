@@ -1069,12 +1069,12 @@
                 if (items.length > 0) {
                     container.innerHTML = items.map(item => {
                         const p = item.product || {};
-                        const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
+                        const vendeur = sineEsc(p.seller?.storeName || '') || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`.trim() || 'Vendeur';
                         return `
                         <div class="produit-item">
-                            <img src="${p.images?.[0]?.url || '/images/app/produit.svg'}" alt="${p.name || 'Produit'}" onerror="this.src='/images/app/produit.svg'">
+                            <img src="${p.images?.[0]?.url || '/images/app/produit.svg'}" alt="${sineEsc(p.name || 'Produit')}" onerror="this.src='/images/app/produit.svg'">
                             <div class="info">
-                                <div class="nom">${p.name || 'Produit'}</div>
+                                <div class="nom">${sineEsc(p.name || 'Produit')}</div>
                                 <div class="vendeur">${vendeur} · Qté: ${item.quantity || 1}</div>
                             </div>
                             <div class="prix">${formatPrix((item.price || 0) * (item.quantity || 1))}</div>
@@ -1142,7 +1142,7 @@
                             <div class="method ${m.enabled ? '' : 'locked'}" data-method="${m.provider}" style="${m.enabled ? '' : 'opacity:0.5;cursor:not-allowed;'}">
                                 <div class="icon"><i class="${meta.icon}" style="color:${meta.color};"></i></div>
                                 <div class="info">
-                                    <div class="name">${meta.name}</div>
+                                    <div class="name">${sineEsc(meta.name)}</div>
                                     <div class="desc">${m.enabled ? meta.desc : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> Indisponible'}</div>
                                 </div>
                                 <div class="check"><i class="fa-solid fa-check"></i></div>

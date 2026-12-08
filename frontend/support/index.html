@@ -454,7 +454,7 @@
                     document.getElementById('ticketModalRef').textContent = '#' + ticket._id.slice(-6).toUpperCase();
                     document.getElementById('ticketModalSubject').textContent = ticket.subject;
                     document.getElementById('ticketModalUser').textContent =
-                        (ticket.user?.firstName ? `${ticket.user.firstName} ${ticket.user.lastName}` : 'Utilisateur') + ' · ' + (ticket.user?.email || '');
+                        (ticket.user?.firstName ? `${sineEsc(ticket.user.firstName)} ${sineEsc(ticket.user.lastName)}` : 'Utilisateur') + ' · ' + (ticket.user?.email || '');
                     document.getElementById('ticketModalStatus').value = ticket.status;
 
                     const responsesContainer = document.getElementById('ticketModalResponses');
@@ -462,8 +462,8 @@
                         .concat(ticket.responses || []);
                     responsesContainer.innerHTML = allMessages.map(r => `
                         <div style="background:${r.isOriginal ? '#f8fafc' : '#eff6ff'};border-radius:12px;padding:0.6rem 0.8rem;">
-                            <div style="font-size:0.78rem;font-weight:600;color:#334155;">${r.user?.firstName || 'Utilisateur'} ${r.isOriginal ? '' : (['support','admin','superadmin'].includes(r.user?.role) ? '(équipe)' : '')}</div>
-                            <div style="font-size:0.85rem;margin-top:2px;">${r.message}</div>
+                            <div style="font-size:0.78rem;font-weight:600;color:#334155;">${sineEsc(r.user?.firstName || 'Utilisateur')} ${r.isOriginal ? '' : (['support','admin','superadmin'].includes(r.user?.role) ? '(équipe)' : '')}</div>
+                            <div style="font-size:0.85rem;margin-top:2px;">${sineEsc(r.message)}</div>
                             <div style="font-size:0.7rem;color:#94a3b8;margin-top:2px;">${r.createdAt ? new Date(r.createdAt).toLocaleString() : ''}</div>
                         </div>
                     `).join('');
@@ -598,8 +598,8 @@
                                     ${tickets.map(t => `
                                         <tr onclick="window.openTicketModal('${t._id}')" style="cursor:pointer;">
                                             <td><strong>#${t._id.slice(-6).toUpperCase()}</strong></td>
-                                            <td>${t.user?.firstName ? `${t.user.firstName} ${t.user.lastName}` : 'Utilisateur'}</td>
-                                            <td>${t.subject}</td>
+                                            <td>${t.user?.firstName ? `${sineEsc(t.user.firstName)} ${sineEsc(t.user.lastName)}` : 'Utilisateur'}</td>
+                                            <td>${sineEsc(t.subject)}</td>
                                             <td><span class="badge-status ${t.status === 'resolved' || t.status === 'closed' ? 'badge-active' : t.status === 'in_progress' ? 'badge-pending' : 'badge-inactive'}">${
                                                 { open: 'Ouvert', in_progress: 'En cours', resolved: 'Résolu', closed: 'Fermé' }[t.status] || t.status
                                             }</span></td>
@@ -632,8 +632,8 @@
                                     ${unassigned.map(t => `
                                         <tr onclick="window.openTicketModal('${t._id}')" style="cursor:pointer;">
                                             <td><strong>#${t._id.slice(-6).toUpperCase()}</strong></td>
-                                            <td>${t.user?.firstName ? `${t.user.firstName} ${t.user.lastName}` : 'Utilisateur'}</td>
-                                            <td>${t.subject}</td>
+                                            <td>${t.user?.firstName ? `${sineEsc(t.user.firstName)} ${sineEsc(t.user.lastName)}` : 'Utilisateur'}</td>
+                                            <td>${sineEsc(t.subject)}</td>
                                             <td>${new Date(t.createdAt).toLocaleDateString()}</td>
                                         </tr>
                                     `).join('')}
@@ -662,8 +662,8 @@
                                 ${tickets.map(t => `
                                     <tr onclick="window.openTicketModal('${t._id}')" style="cursor:pointer;">
                                         <td><strong>#${t._id.slice(-6).toUpperCase()}</strong></td>
-                                        <td>${t.user?.firstName ? `${t.user.firstName} ${t.user.lastName}` : 'Utilisateur'}</td>
-                                        <td>${t.subject}</td>
+                                        <td>${t.user?.firstName ? `${sineEsc(t.user.firstName)} ${sineEsc(t.user.lastName)}` : 'Utilisateur'}</td>
+                                        <td>${sineEsc(t.subject)}</td>
                                         <td><span class="badge-status ${t.status === 'resolved' || t.status === 'closed' ? 'badge-active' : t.status === 'in_progress' ? 'badge-pending' : 'badge-inactive'}">${
                                             { open: 'Ouvert', in_progress: 'En cours', resolved: 'Résolu', closed: 'Fermé' }[t.status] || t.status
                                         }</span></td>

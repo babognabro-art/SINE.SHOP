@@ -1134,7 +1134,7 @@
                         const nom = (p.name || '').toLowerCase();
                         const desc = (p.description || '').toLowerCase();
                         const cat = (p.category?.name || '').toLowerCase();
-                        const vendeur = (p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`).toLowerCase();
+                        const vendeur = (sineEsc(p.seller?.storeName || '') || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`).toLowerCase();
                         return nom.includes(search) || desc.includes(search) || cat.includes(search) || vendeur.includes(
                             search) || matchesApproximately(nom, search);
                     }
@@ -1243,7 +1243,7 @@
                 const enPromo = p.discountedPrice && p.discountedPrice < p.price;
                 const images = p.images?.length > 0 ? p.images.map(i => i.url) : ['/images/app/produit.svg'];
                 const videos = p.videos?.length > 0 ? p.videos.map(v => v.url) : [];
-                const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
+                const vendeur = sineEsc(p.seller?.storeName || '') || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`.trim() || 'Vendeur';
                 const vendeurPhoto = p.seller?.profilePicture || '/images/app/avatar.svg';
                 const enComparaison = comparaisonIds.includes(id);
 
@@ -1253,7 +1253,7 @@
 
                 // Médias empilés horizontalement dans la carte — un scroll/swipe
                 // suffit à les parcourir (pas de vignettes séparées).
-                const mediaHtml = images.map(img => `<img src="${img}" alt="${p.name || 'Produit'}" loading="lazy" onerror="this.src='/images/app/produit.svg'">`).join('')
+                const mediaHtml = images.map(img => `<img src="${img}" alt="${sineEsc(p.name || 'Produit')}" loading="lazy" onerror="this.src='/images/app/produit.svg'">`).join('')
                     + videos.map(v => `<video src="${v}" poster="${sineVideoPoster(v)}" muted preload="metadata" playsinline loop onerror="this.closest('.media-scroll')?.classList.add('has-broken-media');this.style.display='none'" class="media-video"></video>`).join('');
                 const totalMedias = images.length + videos.length;
 
@@ -1275,7 +1275,7 @@
                             </button>
                         </div>
                         <div class="product-body">
-                            <div class="product-title" onclick="window.voirProduit('${id}')">${p.name || 'Produit'}</div>
+                            <div class="product-title" onclick="window.voirProduit('${id}')">${sineEsc(p.name || 'Produit')}</div>
                             <div class="product-price">
                                 <span class="current">${formatPrix(prixAffiche)}</span>
                                 ${enPromo ? `<span class="old">${formatPrix(ancienPrixAffiche)}</span>` : ''}
@@ -1345,7 +1345,7 @@
                 });
 
                 sectionsWrapper.innerHTML = Array.from(groupes.values()).map(groupe => {
-                    const nom = groupe.category?.name || 'Autres produits';
+                    const nom = sineEsc(groupe.category?.name || 'Autres produits');
                     const icone = window.SineIcons.html(groupe.category?.icon);
                     const lien = groupe.category ? lienCategorie(groupe.category) : null;
                     const apercu = groupe.produits.slice(0, 12);
@@ -1421,26 +1421,26 @@
                 `).join('');
 
                 const enPromo = produit.discountedPrice && produit.discountedPrice < produit.price;
-                const vendeur = produit.seller?.storeName || `${produit.seller?.firstName || ''} ${produit.seller?.lastName || ''}`.trim() || 'Vendeur';
+                const vendeur = sineEsc(produit.seller?.storeName || '') || `${sineEsc(produit.seller?.firstName || '')} ${sineEsc(produit.seller?.lastName || '')}`.trim() || 'Vendeur';
 
                 modalContent.innerHTML = `
                     <div class="modal-product">
                         <div class="modal-image">
                             <div class="modal-main-media">
-                                <img id="modalMainImage" src="${images[0]}" alt="${produit.name || 'Produit'}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
+                                <img id="modalMainImage" src="${images[0]}" alt="${sineEsc(produit.name || 'Produit')}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
                                 <video id="modalMainVideo" controls style="display:none;"></video>
                             </div>
                             <div class="modal-thumbnails">${thumbnailsHtml}</div>
                         </div>
                         <div class="modal-info">
-                            <h2>${produit.name || 'Produit'}</h2>
+                            <h2>${sineEsc(produit.name || 'Produit')}</h2>
                             <div class="modal-price">
                                 ${formatPrix(enPromo ? produit.discountedPrice : produit.price)}
                                 ${enPromo ? `<span class="old">${formatPrix(produit.price)}</span>` : ''}
                             </div>
-                            <div class="modal-description">${produit.description || 'Aucune description disponible.'}</div>
+                            <div class="modal-description">${sineEsc(produit.description || 'Aucune description disponible.')}</div>
                             <div class="modal-meta">
-                                <div class="meta-item"><strong>Catégorie</strong> ${produit.category?.name || 'Non définie'}</div>
+                                <div class="meta-item"><strong>Catégorie</strong> ${sineEsc(produit.category?.name || 'Non définie')}</div>
                                 <div class="meta-item"><strong>Stock</strong> ${(produit.stock || 0) > 0 ? produit.stock + ' disponibles' : 'Rupture'}</div>
                                 <div class="meta-item"><strong>Vendeur</strong> ${vendeur}</div>
                                 ${produit.weight ? `<div class="meta-item"><strong>Poids</strong> ${produit.weight} kg</div>` : ''}

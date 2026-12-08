@@ -745,7 +745,7 @@
                         const p = f.product || {};
                         const nom = (p.name || '').toLowerCase();
                         const cat = (p.category?.name || '').toLowerCase();
-                        const vendeur = (p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`).toLowerCase();
+                        const vendeur = (sineEsc(p.seller?.storeName || '') || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`).toLowerCase();
                         return nom.includes(query) || cat.includes(query) || vendeur.includes(query);
                     });
                 }
@@ -771,9 +771,9 @@
                     const prix = p.discountedPrice || p.price || 0;
                     const ancienPrix = p.discountedPrice ? p.price : null;
                     const image = p.images?.[0]?.url || '/images/app/produit.svg';
-                    const nom = p.name || 'Produit';
+                    const nom = sineEsc(p.name || 'Produit');
                     const categorie = p.category?.name || 'Catégorie';
-                    const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
+                    const vendeur = sineEsc(p.seller?.storeName || '') || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`.trim() || 'Vendeur';
                     const vendeurPhoto = p.seller?.profilePicture || '/images/app/avatar.svg';
 
                     return `

@@ -1070,14 +1070,14 @@
                     const images = p.images?.length > 0 ? p.images.map(img => img.url) : ['/images/app/produit.svg'];
                     const videos = (p.videos || []).map(v => v.url);
                     const tousMedias = [...images, ...videos];
-                    const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
+                    const vendeur = sineEsc(p.seller?.storeName || '') || `${sineEsc(p.seller?.firstName || '')} ${sineEsc(p.seller?.lastName || '')}`.trim() || 'Vendeur';
                     const vendeurPhoto = p.seller?.profilePicture || '/images/app/avatar.svg';
                     const vendeurNote = p.rating || 0;
 
                     // Médias empilés horizontalement — un scroll/swipe suffit à
                     // les parcourir, plus de boutons prev/next ni de vignettes.
                     let mediaHtml = images.map(img =>
-                        `<img src="${img}" alt="${p.name || 'Produit'}" loading="lazy" onerror="this.src='/images/app/produit.svg'">`
+                        `<img src="${img}" alt="${sineEsc(p.name || 'Produit')}" loading="lazy" onerror="this.src='/images/app/produit.svg'">`
                     ).join('');
                     mediaHtml += videos.map(v => `<video src="${v}" muted preload="metadata" playsinline loop onerror="this.closest('.media-scroll')?.classList.add('has-broken-media');this.style.display='none'" class="media-video"></video>`).join('');
                     const enComparaison = comparaisonIds.includes(id);
@@ -1097,10 +1097,10 @@
                                 </div>
                             </div>
 
-                            <h3 onclick="apercuProduit('${id}')">${p.name || 'Produit'}</h3>
+                            <h3 onclick="apercuProduit('${id}')">${sineEsc(p.name || 'Produit')}</h3>
 
                             <div class="product-meta">
-                                ${p.category?.name ? `<span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-folder-open"></use></svg> ${p.category.name}</span>` : ''}
+                                ${p.category?.name ? `<span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-folder-open"></use></svg> ${sineEsc(p.category.name)}</span>` : ''}
                             </div>
 
                             <div class="price">
@@ -1240,7 +1240,7 @@
                     if (isVideo) {
                         return `<video src="${m}" controls style="width:100%;max-height:400px;border-radius:12px;object-fit:contain;" preload="metadata" playsinline></video>`;
                     }
-                    return `<img src="${m}" alt="${produit.name}" style="width:100%;max-height:400px;border-radius:12px;object-fit:contain;" loading="lazy" onerror="this.src='/images/app/produit.svg'">`;
+                    return `<img src="${m}" alt="${sineEsc(produit.name)}" style="width:100%;max-height:400px;border-radius:12px;object-fit:contain;" loading="lazy" onerror="this.src='/images/app/produit.svg'">`;
                 }).join('');
 
                 const modal = document.getElementById('previewModal');
@@ -1248,7 +1248,7 @@
                 const estFavori = favoris.some(f => (f.product?._id || f.product) === id);
 
                 content.innerHTML = `
-                    <h2 style="margin-bottom:8px;">${produit.name || 'Produit'}</h2>
+                    <h2 style="margin-bottom:8px;">${sineEsc(produit.name || 'Produit')}</h2>
                     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
                         <span style="font-weight:700;color:var(--accent);font-size:1.2rem;">${formatPrix(prixAffiche)}</span>
                         ${enPromo ? `<span style="text-decoration:line-through;color:var(--text-muted);">${formatPrix(produit.price)}</span>` : ''}
@@ -1257,7 +1257,7 @@
                     <div style="display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto;padding:8px 0;">
                         ${mediasHtml}
                     </div>
-                    <p style="margin:12px 0;color:var(--text-secondary);line-height:1.6;">${produit.description || 'Aucune description disponible.'}</p>
+                    <p style="margin:12px 0;color:var(--text-secondary);line-height:1.6;">${sineEsc(produit.description || 'Aucune description disponible.')}</p>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
                         <button class="btn-cart" style="padding:10px;border-radius:10px;background:var(--accent);color:white;font-weight:700;border:none;cursor:pointer;" onclick="ajouterAuPanier('${id}');fermerPreview();"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter</button>
                         <button style="padding:10px;border-radius:10px;background:rgba(245,158,11,0.15);color:#d97706;font-weight:700;border:none;cursor:pointer;" onclick="reserverProduit('${id}');fermerPreview();"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver</button>

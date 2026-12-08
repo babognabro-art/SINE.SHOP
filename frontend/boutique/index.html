@@ -241,7 +241,7 @@
             }
 
             function afficherVendeur(seller) {
-                const nom = seller.storeName || `${seller.firstName || ''} ${seller.lastName || ''}`.trim() || 'Vendeur';
+                const nom = sineEsc(seller.storeName || '') || `${sineEsc(seller.firstName || '')} ${sineEsc(seller.lastName || '')}`.trim() || 'Vendeur';
                 const photo = seller.storeLogo || seller.profilePicture || '/images/app/avatar.svg';
                 const localisation = [seller.city, seller.country].filter(Boolean).join(', ');
                 const membreDepuis = seller.memberSince ? new Date(seller.memberSince).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long' }) : '';
@@ -313,9 +313,9 @@
                     const image = p.images?.[0]?.url || '/images/app/produit.svg';
                     return `
                         <div class="produit-mini" onclick="window.location.href='/collections?produit=${p._id}'">
-                            <img src="${image}" alt="${p.name || 'Produit'}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
+                            <img src="${image}" alt="${sineEsc(p.name || 'Produit')}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
                             <div class="info">
-                                <div class="nom">${p.name || 'Produit'}</div>
+                                <div class="nom">${sineEsc(p.name || 'Produit')}</div>
                                 <div class="prix">${formatPrix(prix)}</div>
                             </div>
                         </div>

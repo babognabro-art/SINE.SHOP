@@ -2922,7 +2922,7 @@
         // =========================================================
         // TRADUCTIONS POUR LA SECTION PARAMÈTRES
         // =========================================================
-        const TRANSLATIONS = {
+        const SELLER_TRANSLATIONS = {
             fr: {
                 'seller.settingsSubtitle': 'Personnalisez votre compte vendeur.',
                 'seller.ageVerification': 'Vérification de l\'âge',
@@ -2983,7 +2983,7 @@
         // APPLIQUER LES TRADUCTIONS DANS LA PAGE
         // =========================================================
         function applyTranslations(lang = 'fr') {
-            const translations = TRANSLATIONS[lang] || TRANSLATIONS.fr;
+            const translations = SELLER_TRANSLATIONS[lang] || SELLER_TRANSLATIONS.fr;
             document.querySelectorAll('[data-translate]').forEach(el => {
                 const key = el.dataset.translate;
                 if (translations[key]) {
@@ -4046,8 +4046,8 @@ document.querySelectorAll('.menu-link').forEach(link => {
             document.getElementById('progressionBar').style.width = percent + '%';
 
             document.getElementById('langueSeller').value = currentUser.preferredLanguage || (window.SINE ? window.SINE.detectLanguage() : 'fr');
-            document.getElementById('deviseSeller').value = currentUser.preferredCurrency || 'XOF';
-            document.getElementById('deviseSeller').disabled = !!currentUser.preferredCurrency;
+            (document.getElementById('deviseSeller') || {}).value = currentUser.preferredCurrency || 'XOF';
+            (document.getElementById('deviseSeller') || {}).disabled = !!currentUser.preferredCurrency;
 
             document.getElementById('sidebarProducts').textContent = allProducts.length;
             document.getElementById('statProducts').textContent = allProducts.length;
@@ -4111,7 +4111,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             })();
 
             applyLanguage(document.getElementById('langueSeller').value);
-            applyCurrency(document.getElementById('deviseSeller').value);
+            applyCurrency((document.getElementById('deviseSeller') || {}).value);
         }
 
         // =========================================================
@@ -4925,7 +4925,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
         function applyCurrency(currency) {
             if (window.SINE) window.SINE.setCurrency(currency);
-            document.getElementById('deviseSeller').value = currency;
+            (document.getElementById('deviseSeller') || {}).value = currency;
             loadData();
         }
 
@@ -4935,7 +4935,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 window.SineAPI.updateProfile({ preferredLanguage: this.value }).catch(() => {});
             }
         });
-        document.getElementById('deviseSeller').addEventListener('change', function() {
+        document.getElementById('deviseSeller')?.addEventListener('change', function() {
             applyCurrency(this.value);
             if (currentUser) {
                 window.SineAPI.updateProfile({ preferredCurrency: this.value }).catch(() => {});

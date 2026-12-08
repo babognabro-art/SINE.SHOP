@@ -786,13 +786,13 @@
                 section.style.display = nowVisible ? 'block' : 'none';
                 if (nowVisible) {
                     const savedUser = JSON.parse(localStorage.getItem('sineUser') || '{}');
-                    document.getElementById('langueAdminSection').value = savedUser.preferredLanguage || (window.SINE ? window.SINE.detectLanguage() : 'fr');
+                    (document.getElementById('langueAdminSection') || {}).value = savedUser.preferredLanguage || (window.SINE ? window.SINE.detectLanguage() : 'fr');
                     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
 
-            document.getElementById('btnSauvegarderLangueAdmin').addEventListener('click', async function() {
-                const langue = document.getElementById('langueAdminSection').value;
+            document.getElementById('btnSauvegarderLangueAdmin')?.addEventListener('click', async function() {
+                const langue = (document.getElementById('langueAdminSection') || {}).value;
                 try {
                     await window.SineAPI.updateProfile({ preferredLanguage: langue });
                     const savedUser = JSON.parse(localStorage.getItem('sineUser') || '{}');
@@ -805,7 +805,7 @@
                 }
             });
 
-            document.getElementById('btnDeconnecterTousAdmin').addEventListener('click', function() {
+            document.getElementById('btnDeconnecterTousAdmin')?.addEventListener('click', function() {
                 if (confirm('Déconnecter tous les appareils ?')) {
                     window.SineAPI.logout();
                     window.location.href = '/connexion';
@@ -826,19 +826,19 @@
                 }
             };
 
-            document.getElementById('btnMasquerCompteAdmin').addEventListener('click', function() {
+            document.getElementById('btnMasquerCompteAdmin')?.addEventListener('click', function() {
                 window.envoyerDemandeCompteAdmin('hide_temporary',
                     'Envoyer une demande de masquage temporaire de votre compte ?',
                     'Demande de masquage envoyée — votre compte reste actif en attendant le traitement.');
             });
 
-            document.getElementById('btnFermerCompteAdmin').addEventListener('click', function() {
+            document.getElementById('btnFermerCompteAdmin')?.addEventListener('click', function() {
                 window.envoyerDemandeCompteAdmin('close',
                     'Envoyer une demande de fermeture de votre compte ?',
                     'Demande de fermeture envoyée — votre compte reste actif en attendant le traitement.');
             });
 
-            document.getElementById('btnSupprimerCompteAdmin').addEventListener('click', function() {
+            document.getElementById('btnSupprimerCompteAdmin')?.addEventListener('click', function() {
                 window.envoyerDemandeCompteAdmin('delete_permanent',
                     'Envoyer une demande de suppression définitive de votre compte ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
                     'Demande de suppression envoyée. Vous allez être déconnecté...');

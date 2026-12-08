@@ -911,11 +911,11 @@
                 document.getElementById('escrowInfo').textContent = t('escrow_info');
                 document.getElementById('paymentTitle').textContent = t('payment_title');
                 document.getElementById('phoneLabel').textContent = t('phone_label');
-                document.getElementById('operatorLabel').textContent = t('operator_label');
-                document.getElementById('cardLabel').textContent = t('card_label');
-                document.getElementById('expiryLabel').textContent = t('expiry_label');
-                document.getElementById('cvvLabel').textContent = t('cvv_label');
-                document.getElementById('cardNameLabel').textContent = t('card_name_label');
+                (document.getElementById('operatorLabel') || {}).textContent = t('operator_label');
+                (document.getElementById('cardLabel') || {}).textContent = t('card_label');
+                (document.getElementById('expiryLabel') || {}).textContent = t('expiry_label');
+                (document.getElementById('cvvLabel') || {}).textContent = t('cvv_label');
+                (document.getElementById('cardNameLabel') || {}).textContent = t('card_name_label');
                 document.getElementById('securityInfo').textContent = t('security_info');
                 document.getElementById('payBtnText').textContent = t('pay_btn');
 

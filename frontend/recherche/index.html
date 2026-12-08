@@ -1268,6 +1268,9 @@
 
 
             // =====================================================
+            // Déclaré avant le premier appel de updateCounters() (sinon erreur au chargement)
+            let panierItems = [];
+
             // COMPTEURS - CONSERVÉ
             // =====================================================
             function updateCounters() {
@@ -1309,7 +1312,6 @@
 
             let tousProduits = [];
             let favoris = [];
-            let panierItems = [];
             let comparaisonIds = [];
 
             // NB: la fonction getProduits() a été supprimée — elle contenait un

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { protect, authorize } = require('../middlewares/auth.middleware');
 const {
+  quoteOrder,
   createOrder,
   confirmOrder,
   trackOrder,
@@ -17,6 +18,7 @@ const {
 
 router.use(protect);
 
+router.post('/quote', quoteOrder);
 router.post('/', createOrder);
 router.put('/:orderId/confirm', confirmOrder);
 router.get('/:orderId/track', trackOrder);

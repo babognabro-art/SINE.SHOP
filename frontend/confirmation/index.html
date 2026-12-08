@@ -721,6 +721,8 @@
                             createdAt: premiere.createdAt,
                             user: premiere.user,
                             shippingAddress: premiere.shippingAddress,
+                            deliveryMode: premiere.deliveryMode,
+                            shippingPending: groupOrders.some(o => o.shippingPending),
                             shippingCost: groupOrders.reduce((sum, o) => sum + (o.shippingCost || 0), 0),
                             total: result.total ?? groupOrders.reduce((sum, o) => sum + (o.total || 0), 0),
                             items: groupOrders.flatMap(o => o.items || []),
@@ -806,7 +808,8 @@
                     : (data.items || []);
                 const client = data.user || {};
                 const adresseLivraison = data.shippingAddress || {};
-                const modeLivraison = adresseLivraison.street ? `${adresseLivraison.street}, ${adresseLivraison.city || ''}` : 'À définir';
+                const modeLivraison = sineEsc(SineOrderInfo.modeLabel(data));
+                const dest = SineOrderInfo.recipient(data);
                 const fraisLivraison = data.shippingCost || 0;
                 const poidsTotal = items.reduce((sum, item) => sum + (item.product?.weight || 0) * (item.quantity || 1), 0);
 
@@ -871,10 +874,11 @@
                         <span>${t('type')}</span>
                         <span class="valeur">${type === 'commande' ? t('type_order') : t('type_reservation')}</span>
                     </div>
-                    ${client.firstName ? `<div class="ligne"><span>${t('client')}</span><span class="valeur">${sineEsc(client.firstName)} ${sineEsc(client.lastName || '')}</span></div>` : ''}
-                    ${client.phone ? `<div class="ligne"><span>${t('phone')}</span><span class="valeur">${client.phone}</span></div>` : ''}
-                    ${client.email ? `<div class="ligne"><span>${t('email')}</span><span class="valeur">${client.email}</span></div>` : ''}
-                    ${adresseLivraison.street ? `<div class="ligne"><span>${t('address')}</span><span class="valeur">${adresseLivraison.street}</span></div>` : ''}
+                    ${dest.name ? `<div class="ligne"><span>${t('client')}</span><span class="valeur">${sineEsc(dest.name)}</span></div>` : ''}
+                    ${dest.phone ? `<div class="ligne"><span>${t('phone')}</span><span class="valeur">${sineEsc(dest.phone)}</span></div>` : ''}
+                    ${dest.email ? `<div class="ligne"><span>${t('email')}</span><span class="valeur">${sineEsc(dest.email)}</span></div>` : ''}
+                    ${dest.address ? `<div class="ligne"><span>${t('address')}</span><span class="valeur">${sineEsc(dest.address)}</span></div>` : ''}
+                    ${dest.landmark ? `<div class="ligne"><span>Repère</span><span class="valeur">${sineEsc(dest.landmark)}</span></div>` : ''}
 
                     ${isGroupView && groupOrders.length > 1 ? `
                     <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:0.85rem;color:#1e40af;">
@@ -894,7 +898,7 @@
                         <div style="font-weight:600;color:#0f172a;margin-bottom:4px;">${t('delivery')}</div>
                         <div class="livraison-item">
                             <span>${modeLivraison}</span>
-                            <span>${fraisLivraison ? formatPrix(fraisLivraison) : 'Gratuit'}</span>
+                            <span>${data.shippingPending ? 'Communiqué par l\'équipe' : (fraisLivraison ? formatPrix(fraisLivraison) : 'Gratuit')}</span>
                         </div>
                     </div>
                     ` : ''}

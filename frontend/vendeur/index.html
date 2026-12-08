@@ -1878,6 +1878,7 @@
                 <div><strong>Statut :</strong> <span id="orderModalStatus" class="status">—</span></div>
                 <div><strong>Total :</strong> <span id="orderModalTotal">—</span></div>
             </div>
+            <div id="orderModalLivraison" style="background:#f1f5f9;border-radius:12px;padding:0.75rem;margin-bottom:1rem;font-size:0.85rem;line-height:1.5;"></div>
             <div id="orderModalItems" style="margin-bottom:1rem;"></div>
             <div id="orderModalActions" style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.75rem;"></div>
             <button id="btnFermerModalOrder" style="width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;">Fermer</button>
@@ -4306,8 +4307,16 @@ document.querySelectorAll('.menu-link').forEach(link => {
             }
 
             document.getElementById('orderModalNumber').textContent = '#' + (order.orderNumber || order._id);
+            const dest = SineOrderInfo.recipient(order);
             document.getElementById('orderModalClient').textContent = order.user?.firstName
-                ? `${sineEsc(order.user.firstName)} ${sineEsc(order.user.lastName || '')}`.trim() : 'Client';
+                ? `${order.user.firstName} ${order.user.lastName || ''}`.trim() : dest.name;
+            document.getElementById('orderModalLivraison').innerHTML = `
+                <div><strong>Livraison :</strong> ${sineEsc(SineOrderInfo.modeLabel(order))}${order.shippingPending ? ' (frais à confirmer)' : ''}</div>
+                <div><strong>Destinataire :</strong> ${sineEsc(dest.name)}${dest.phone ? ' · <a href="tel:' + sineEsc(dest.phone.replace(/[^+\d]/g, '')) + '">' + sineEsc(dest.phone) + '</a>' : ''}</div>
+                ${dest.address ? `<div><strong>Adresse :</strong> ${sineEsc(dest.address)}</div>` : ''}
+                ${dest.landmark ? `<div><strong>Repère :</strong> ${sineEsc(dest.landmark)}</div>` : ''}
+                ${order.notes ? `<div><strong>Instructions :</strong> ${sineEsc(order.notes)}</div>` : ''}
+                <div><strong>Articles :</strong> ${formatPrice(order.subtotal || 0)} · <strong>Livraison :</strong> ${formatPrice(order.shippingCost || 0)}</div>`;
             document.getElementById('orderModalStatus').textContent = order.status || 'en attente';
             document.getElementById('orderModalTotal').textContent = formatPrice(order.total || 0);
             document.getElementById('orderModalItems').innerHTML = (order.items || []).map(it => `

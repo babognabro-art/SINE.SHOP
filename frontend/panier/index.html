@@ -1203,31 +1203,11 @@
                     return;
                 }
 
-                const btn = this;
-                btn.disabled = true;
-
-                try {
-                    // NB: pas encore de sélecteur de moyen de paiement sur cette page ;
-                    // 'sinepay' par défaut (voir enum backend/models/Order.js). Le choix
-                    // du moyen de paiement se fait actuellement sur /paiement.
-                    const reservationId = sessionStorage.getItem('sineReservationToConvert') || undefined;
-                    const resultat = await window.SineAPI.createOrder({ reservationId, paymentMethod: 'sinepay', useCart: true });
-
-                    sessionStorage.removeItem('sineReservationToConvert');
-                    // Le backend renvoie toujours { orders: [...], orderGroup } — une
-                    // commande PAR vendeur, jamais un objet unique avec ._id à la racine.
-                    // L'ancien code lisait commande._id (toujours undefined) et envoyait
-                    // /confirmation?id=undefined, cassant toute la suite du parcours.
-                    showNotification(resultat.orders?.length > 1
-                        ? `Commande créée avec succès ! Répartie en ${resultat.orders.length} commandes (${resultat.orders.length} vendeurs différents).`
-                        : 'Commande créée avec succès !', 'success');
-                    setTimeout(() => {
-                        window.location.href = '/confirmation?group=' + resultat.orderGroup + '&type=commande';
-                    }, 1000);
-                } catch (e) {
-                    showNotification('' + (e.message || 'Erreur lors de la commande.'), 'error');
-                    btn.disabled = false;
-                }
+                // Comme sur MyBrandE : le panier mène au formulaire de commande
+                // (destinataire, adresse, mode de livraison, récapitulatif
+                // calculé par le serveur). La réservation éventuelle à
+                // convertir reste dans sessionStorage et y est reprise.
+                window.location.href = '/commande';
             });
 
             // =====================================================

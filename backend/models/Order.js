@@ -88,7 +88,19 @@ const orderSchema = new mongoose.Schema({
     required: true,
   },
   paymentIntentId: String,
+  // Mode choisi sur /commande (voir utils/orderPricing.js)
+  deliveryMode: {
+    type: String,
+    enum: ['sine', 'personnel', 'entrepot', 'express'],
+    default: 'sine',
+  },
+  // Express hors Abidjan : frais communiqués plus tard par l'équipe
+  shippingPending: { type: Boolean, default: false },
   shippingAddress: {
+    fullName: String, // personne qui reçoit la commande
+    email: String,
+    district: String, // commune / quartier
+    landmark: String, // repère pour le livreur
     street: String,
     city: String,
     state: String,

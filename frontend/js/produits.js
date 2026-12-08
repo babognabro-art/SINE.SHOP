@@ -543,21 +543,16 @@ Object.assign(window.SINE, {
     CONFIG,
     CATEGORIES,
 
-    get produits() { return produits; },
     getProduitsVisibles, getProduitsParCategorie, getProduitsParVendeur,
     getProduitsEnStock, getProduitsEnPromotion, getProduitsRecherche,
 
-    get panier() { return panier; },
     getPanierItems, getPanierTotal, getPanierPoidsTotal, getPanierNombreItems,
     ajouterAuPanier, retirerDuPanier, viderPanier,
 
-    get favoris() { return favoris; },
     getFavorisIds, isFavori, toggleFavori,
 
-    get commandes() { return commandes; },
     creerCommande, getCommandesClient, getStatusCommandeLabel, getStatusCommandeClasse,
 
-    get reservations() { return reservations; },
     creerReservation,
 
     initierPaiement,
@@ -569,6 +564,15 @@ Object.assign(window.SINE, {
 
     API,
     initialiserMoteur
+});
+// Getters définis à part : Object.assign copierait leur valeur du moment
+// (null avant le chargement) au lieu de toujours refléter l'état actuel.
+Object.defineProperties(window.SINE, {
+    produits: { get() { return produits; }, configurable: true },
+    panier: { get() { return panier; }, configurable: true },
+    favoris: { get() { return favoris; }, configurable: true },
+    commandes: { get() { return commandes; }, configurable: true },
+    reservations: { get() { return reservations; }, configurable: true },
 });
 
 // =====================================================

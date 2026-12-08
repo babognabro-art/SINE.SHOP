@@ -16,8 +16,62 @@ const SMSService = require('../services/sms.service');
 const SocketService = require('../services/socket.service');
 const AIService = require('../services/ai.service');
 const { generateUUID } = require('../utils/generateToken');
+const { buildQuote, cleanAddress, addressProblems } = require('../utils/orderPricing');
 const logger = require('../utils/logger');
 const { creditReferralForOrder } = require('../services/affiliate.service');
+
+// Lignes de commande (produits peuplés avec leur vendeur) : panier ou
+// achat direct d'un produit.
+const LINE_PRODUCT_FIELDS = 'name price discountedPrice stock isAvailable weight seller removedByModeration images';
+const LINE_SELLER_FIELDS = 'storeName firstName lastName avatar';
+async function loadOrderLines(req, useCart) {
+  if (useCart) {
+    const cart = await Cart.findOne({ user: req.user.id })
+      .populate({ path: 'items.product', select: LINE_PRODUCT_FIELDS, populate: { path: 'seller', select: LINE_SELLER_FIELDS } });
+    return (cart && cart.items ? cart.items : [])
+      .filter((i) => i.product)
+      .map((i) => ({ product: i.product, quantity: i.quantity, selectedAttributes: i.selectedAttributes || {} }));
+  }
+  const { productId, quantity = 1, selectedAttributes = {} } = req.body;
+  if (!productId || !/^[a-f0-9]{24}$/i.test(String(productId))) throw new BadRequestError('Produit invalide.');
+  const product = await Product.findById(productId)
+    .select(LINE_PRODUCT_FIELDS)
+    .populate('seller', LINE_SELLER_FIELDS);
+  if (!product) throw new NotFoundError('Product not found');
+  return [{ product, quantity, selectedAttributes }];
+}
+
+function addressFromUser(user) {
+  return {
+    fullName: [user.firstName, user.lastName].filter(Boolean).join(' '),
+    email: user.email || '',
+    phone: user.phone || '',
+    street: user.address?.street || '',
+    city: user.address?.city || '',
+    state: user.address?.state || '',
+    country: user.address?.country || '',
+    postalCode: user.address?.postalCode || '',
+  };
+}
+
+function ownProductProblem(lines, userId) {
+  const own = lines.find((l) => String(l.product.seller?._id || l.product.seller) === String(userId));
+  return own ? `« ${own.product.name} » est un de vos propres produits : il ne peut pas être commandé depuis votre compte.` : null;
+}
+
+// Devis : le récapitulatif exact (articles, livraison par boutique, total)
+// calculé par le serveur, sans rien créer. Le formulaire de commande
+// l'affiche et le recalcule à chaque changement d'adresse ou de mode.
+const quoteOrder = asyncHandler(async (req, res) => {
+  const { useCart = true } = req.body || {};
+  const deliveryMode = (req.body && req.body.deliveryMode) || 'sine';
+  const lines = await loadOrderLines(req, useCart);
+  const address = cleanAddress(req.body && req.body.shippingAddress);
+  const quote = buildQuote(lines, { deliveryMode, address });
+  const own = ownProductProblem(lines, req.user.id);
+  if (own) quote.problems.unshift(own);
+  sendSuccess(res, quote, 'Quote computed');
+});
 
 // Crée une (ou plusieurs) commande(s) — une commande PAR vendeur si le
 // panier contient des produits de vendeurs différents, toutes reliées par
@@ -25,101 +79,85 @@ const { creditReferralForOrder } = require('../services/affiliate.service');
 // qu'une fois, même si son achat est réparti entre plusieurs vendeurs).
 // Chaque vendeur ne voit et ne gère que SA propre commande — c'est ce qui
 // permet une répartition financière et un suivi correct par vendeur.
+// Montants : ceux de buildQuote (utils/orderPricing.js), identiques au
+// récapitulatif affiché — jamais de montant venant du navigateur.
 const createOrder = asyncHandler(async (req, res) => {
-  const { paymentMethod, shippingAddress, notes, useCart = true, reservationId } = req.body;
+  const { paymentMethod, notes, useCart = true, reservationId } = req.body;
+  const deliveryMode = req.body.deliveryMode || 'sine';
 
-  // itemsBySeller: Map<sellerId, orderItem[]>
-  const itemsBySeller = new Map();
+  if (!Order.schema.path('paymentMethod').enumValues.includes(paymentMethod)) {
+    throw new BadRequestError('Moyen de paiement invalide.');
+  }
 
-  if (useCart) {
-    const cart = await Cart.findOne({ user: req.user.id })
-      .populate('items.product');
+  const lines = await loadOrderLines(req, useCart);
+  if (!lines.length) throw new BadRequestError('Cart is empty');
 
-    if (!cart || cart.items.length === 0) {
-      throw new BadRequestError('Cart is empty');
+  const address = cleanAddress(req.body.shippingAddress || addressFromUser(req.user));
+  if (!address.email) address.email = String(req.user.email || '').toLowerCase();
+  const quote = buildQuote(lines, { deliveryMode, address });
+  const problems = [ownProductProblem(lines, req.user.id), ...addressProblems(address, deliveryMode), ...quote.problems].filter(Boolean);
+  if (problems.length) throw new BadRequestError(problems[0]);
+
+  // Réserver le stock de façon atomique AVANT de créer les commandes :
+  // deux clients ne peuvent pas acheter le dernier exemplaire en même temps.
+  const reserved = [];
+  const releaseStock = async () => {
+    for (const r of reserved) {
+      await Product.updateOne({ _id: r.product }, { $inc: { stock: r.quantity, sales: -r.quantity } });
     }
-
-    // Vérifier les stocks
-    for (const item of cart.items) {
-      const product = item.product;
-      if (!product.isAvailable || product.stock < item.quantity) {
-        throw new BadRequestError(`Product ${product.name} is not available or insufficient stock`);
+  };
+  for (const g of quote.sellers) {
+    for (const item of g.items) {
+      const r = await Product.updateOne(
+        { _id: item.product, stock: { $gte: item.quantity }, isAvailable: { $ne: false }, removedByModeration: { $ne: true } },
+        { $inc: { stock: -item.quantity, sales: item.quantity } }
+      );
+      if (!r.modifiedCount) {
+        await releaseStock();
+        throw new BadRequestError(`« ${item.name} » n'est plus disponible en quantité suffisante.`);
       }
+      reserved.push({ product: item.product, quantity: item.quantity });
     }
-
-    for (const item of cart.items) {
-      const sellerKey = item.product.seller.toString();
-      const orderItem = {
-        product: item.product._id,
-        quantity: item.quantity,
-        price: item.price,
-        total: item.price * item.quantity,
-        selectedAttributes: item.selectedAttributes || {},
-      };
-      if (!itemsBySeller.has(sellerKey)) itemsBySeller.set(sellerKey, []);
-      itemsBySeller.get(sellerKey).push(orderItem);
-    }
-  } else {
-    // Commande directe (sans panier) — toujours un seul vendeur
-    const { productId, quantity = 1, selectedAttributes = {} } = req.body;
-    const product = await Product.findById(productId);
-    if (!product) {
-      throw new NotFoundError('Product not found');
-    }
-    if (!product.isAvailable || product.stock < quantity) {
-      throw new BadRequestError('Product not available or insufficient stock');
-    }
-
-    const orderItem = {
-      product: product._id,
-      quantity,
-      price: product.discountedPrice || product.price,
-      total: (product.discountedPrice || product.price) * quantity,
-      selectedAttributes,
-    };
-    itemsBySeller.set(product.seller.toString(), [orderItem]);
   }
 
   const orderGroup = generateUUID();
   const currency = req.user.preferredCurrency || 'XOF';
-  const defaultShippingAddress = shippingAddress || {
-    street: req.user.address?.street || '',
-    city: req.user.address?.city || '',
-    state: req.user.address?.state || '',
-    country: req.user.address?.country || '',
-    postalCode: req.user.address?.postalCode || '',
-    phone: req.user.phone || '',
-  };
+  const cleanNotes = String(notes || '').slice(0, 1000);
 
-  // Une commande par vendeur — chacune avec son propre sous-total, ses
-  // propres frais de livraison et sa propre part de taxe, calculés sur SA
-  // part du panier uniquement (jamais sur le total global du panier).
   const createdOrders = [];
   let grandTotal = 0;
 
-  for (const [sellerId, items] of itemsBySeller.entries()) {
-    const subtotal = items.reduce((sum, item) => sum + item.total, 0);
-    const shippingCost = 1000; // À affiner selon poids/distance (voir Product.weight)
-    const tax = subtotal * 0.1;
-    const total = subtotal + shippingCost + tax;
+  for (const g of quote.sellers) {
+    const sellerId = g.seller.id;
+    const items = g.items.map(({ product, quantity, price, total, selectedAttributes }) => ({ product, quantity, price, total, selectedAttributes }));
+    const { subtotal, shippingCost, tax, total } = g;
     grandTotal += total;
 
-    const order = await Order.create({
-      user: req.user.id,
-      orderGroup,
-      seller: sellerId,
-      items,
-      subtotal,
-      shippingCost,
-      tax,
-      total,
-      currency,
-      paymentMethod,
-      shippingAddress: defaultShippingAddress,
-      notes,
-      status: 'pending',
-      paymentStatus: 'pending',
-    });
+    let order;
+    try {
+      order = await Order.create({
+        user: req.user.id,
+        orderGroup,
+        seller: sellerId,
+        items,
+        subtotal,
+        shippingCost,
+        shippingPending: g.shippingPending,
+        tax,
+        total,
+        currency,
+        paymentMethod,
+        deliveryMode,
+        shippingAddress: address,
+        notes: cleanNotes,
+        status: 'pending',
+        paymentStatus: 'pending',
+      });
+    } catch (err) {
+      await releaseStock();
+      await Order.deleteMany({ _id: { $in: createdOrders.map((o) => o._id) } });
+      throw err;
+    }
 
     createdOrders.push(order);
 
@@ -202,16 +240,6 @@ const createOrder = asyncHandler(async (req, res) => {
       }
     } catch (error) {
       logger.error('Error converting reservation to order:', error);
-    }
-  }
-
-  // Réduire les stocks (toutes commandes confondues)
-  for (const order of createdOrders) {
-    for (const item of order.items) {
-      const product = await Product.findById(item.product);
-      product.stock -= item.quantity;
-      product.sales += item.quantity;
-      await product.save();
     }
   }
 
@@ -833,6 +861,7 @@ const updateSellerOrderStatus = asyncHandler(async (req, res) => {
 });
 
 module.exports = {
+  quoteOrder,
   updateSellerOrderStatus,
   createOrder,
   confirmOrder,

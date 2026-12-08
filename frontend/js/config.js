@@ -83,6 +83,8 @@ const SINE_CONFIG = {
 
 let currentLanguage = localStorage.getItem('sine_language') || 'fr';
 let currentCurrency = localStorage.getItem('sine_currency') || 'XOF';
+// Une devise inconnue ou vide (profil sans préférence) affichait « undefined »
+if (!SINE_CONFIG.CURRENCIES[currentCurrency]) currentCurrency = 'XOF';
 let currentTimezone = localStorage.getItem('sine_timezone') || Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 // Détection automatique du fuseau horaire
@@ -238,12 +240,14 @@ function convertCurrency(amount, fromCurrency = 'XOF', toCurrency = currentCurre
 }
 
 function formatCurrency(amount, currency = currentCurrency) {
+    if (!SINE_CONFIG.CURRENCIES[currency]) currency = 'XOF';
     const symbol = SINE_CONFIG.CURRENCIES[currency]?.symbol || currency;
     const converted = convertCurrency(amount, 'XOF', currency);
     return `${symbol} ${converted.toLocaleString('fr-FR', { maximumFractionDigits: 0 })}`;
 }
 
 function setCurrency(currency) {
+    if (!SINE_CONFIG.CURRENCIES[currency]) currency = 'XOF';
     currentCurrency = currency;
     localStorage.setItem('sine_currency', currency);
     

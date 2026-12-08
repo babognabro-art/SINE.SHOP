@@ -314,6 +314,14 @@
             color: #0f172a;
             margin-bottom: 12px;
         }
+        .recap-vendeurs { display: grid; gap: 8px; margin: 12px 0 4px; }
+        .recap-vendeur { border: 1px solid rgba(31,111,224,.18); background: rgba(31,111,224,.05); border-radius: 12px; padding: 10px 12px; font-size: .82rem; }
+        .recap-vendeur .rv-head { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #0b1937; min-width: 0; }
+        .recap-vendeur .rv-head span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .recap-vendeur .rv-row { display: flex; justify-content: space-between; gap: 8px; color: #475569; margin-top: 3px; }
+        .recap-problemes { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 12px; padding: 10px 12px; font-size: .82rem; margin-top: 10px; }
+        .recap-problemes p + p { margin-top: 4px; }
+        .recap-note { font-size: .75rem; color: #64748b; margin: 8px 0 12px; }
         .recapitulatif .ligne {
             display: flex;
             justify-content: space-between;
@@ -563,9 +571,19 @@
                         <input type="email" id="email" placeholder="votre@email.com">
                     </div>
                 </div>
+                <div class="form-row">
+                    <div class="form-groupe">
+                        <label for="commune">Commune / quartier</label>
+                        <input type="text" id="commune" placeholder="Ex. Cocody, Riviera 3" maxlength="80" autocomplete="address-level3">
+                    </div>
+                    <div class="form-groupe">
+                        <label id="labelAdresse" for="adresse">Rue ou zone</label>
+                        <input type="text" id="adresse" placeholder="Rue, lot, immeuble" maxlength="160" autocomplete="address-line1">
+                    </div>
+                </div>
                 <div class="form-groupe">
-                    <label id="labelAdresse" for="adresse">Adresse complète</label>
-                    <input type="text" id="adresse" placeholder="Rue, quartier, ville">
+                    <label for="repere">Repère pour le livreur</label>
+                    <input type="text" id="repere" placeholder="Ex. face à la pharmacie, portail bleu" maxlength="160">
                 </div>
                 <div class="form-row">
                     <div class="form-groupe">
@@ -657,10 +675,19 @@
                 <span id="deliveryLabel">Livraison</span>
                 <strong id="livraison">0 FCFA</strong>
             </div>
+            <div class="ligne" id="ligneTaxe" style="display:none">
+                <span>Taxes</span>
+                <strong id="taxe">0 FCFA</strong>
+            </div>
             <div class="ligne total">
                 <span id="totalLabel">TOTAL</span>
                 <strong id="grandTotal">0 FCFA</strong>
             </div>
+            <!-- Détail par boutique et alertes : calculés par le serveur
+                 (POST /orders/quote), exactement le montant facturé. -->
+            <div id="recapVendeurs" class="recap-vendeurs" aria-live="polite"></div>
+            <div id="recapProblemes" class="recap-problemes" role="alert" hidden></div>
+            <p class="recap-note" id="recapNote">Montants confirmés par SINE.SHOP au moment de la commande.</p>
             <button class="btn-confirmer" id="btnConfirmer"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Confirmer la commande</button>
             <button class="btn-reserver" id="btnReserver"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver uniquement</button>
             <button class="btn-retour-panier" id="btnRetourPanier"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg> Retour au panier</button>
@@ -758,7 +785,7 @@
                     label_nom: 'Nom complet',
                     label_tel: 'Téléphone',
                     label_email: 'Email',
-                    label_adresse: 'Adresse complète',
+                    label_adresse: 'Rue ou zone',
                     label_pays: 'Pays',
                     label_ville: 'Ville',
                     label_instructions: 'Instructions de livraison',
@@ -792,7 +819,7 @@
                     label_nom: 'Full name',
                     label_tel: 'Phone',
                     label_email: 'Email',
-                    label_adresse: 'Full address',
+                    label_adresse: 'Street or area',
                     label_pays: 'Country',
                     label_ville: 'City',
                     label_instructions: 'Delivery instructions',
@@ -826,7 +853,7 @@
                     label_nom: 'Nombre completo',
                     label_tel: 'Teléfono',
                     label_email: 'Email',
-                    label_adresse: 'Dirección completa',
+                    label_adresse: 'Calle o zona',
                     label_pays: 'País',
                     label_ville: 'Ciudad',
                     label_instructions: 'Instrucciones de entrega',
@@ -998,6 +1025,7 @@
                 calculerPoidsTotal();
                 afficherCommande();
                 chargerInfosUtilisateur();
+                demanderDevis(); // avec l'adresse pré-remplie
             }
 
             // =====================================================
@@ -1005,7 +1033,7 @@
             // =====================================================
             function calculerPoidsTotal() {
                 poidsTotal = (panier?.items || []).reduce((sum, item) => {
-                    const poids = item.product?.weight || 0;
+                    const poids = item.product?.weight > 0 ? item.product.weight : 0.5;
                     return sum + (poids * (item.quantity || 1));
                 }, 0);
                 if (poidsTotalEl) {
@@ -1029,7 +1057,6 @@
 
                 // Express hors Abidjan
                 if (mode === 'express') {
-                    showNotification('Livraison Express hors Abidjan. Veuillez contacter le support.', 'warning');
                     return 0;
                 }
 
@@ -1039,7 +1066,6 @@
 
                     if (estAbidjan) {
                         if (poids > 30) {
-                            showNotification('Poids supérieur à 30 kg. Contactez le support.', 'warning');
                             return 0;
                         }
                         // Tarification selon le poids (en FCFA)
@@ -1054,7 +1080,6 @@
                         if (poids <= 30) return 15000;
                         return 15000;
                     } else {
-                        showNotification('Livraison hors Abidjan. Sélectionnez "Livraison Express".', 'warning');
                         return 0;
                     }
                 }
@@ -1074,6 +1099,8 @@
                         document.getElementById('telephone').value = user.telephone || '';
                         document.getElementById('email').value = user.email || '';
                         document.getElementById('adresse').value = user.adresse || '';
+                        document.getElementById('commune').value = user.commune || '';
+                        document.getElementById('repere').value = user.repere || '';
                         document.getElementById('ville').value = user.ville || '';
                         document.getElementById('pays').value = user.pays || 'CI';
                         document.getElementById('instructions').value = user.instructions || '';
@@ -1114,6 +1141,8 @@
                     telephone: document.getElementById('telephone').value,
                     email: document.getElementById('email').value,
                     adresse: document.getElementById('adresse').value,
+                    commune: document.getElementById('commune').value,
+                    repere: document.getElementById('repere').value,
                     ville: document.getElementById('ville').value,
                     pays: document.getElementById('pays').value,
                     instructions: document.getElementById('instructions').value,
@@ -1153,13 +1182,13 @@
                     const attributs = item.selectedAttributes || {};
                     const poids = produit.weight || 0;
                     const attributsHTML = Object.entries(attributs).map(([key, value]) =>
-                        `<span>${key}: ${value}</span>`
+                        `<span>${sineEsc(key)}: ${sineEsc(value)}</span>`
                     ).join('');
 
                     return `
                         <div class="item-commande">
                             <div class="item-image">
-                                <img src="${image}" alt="${nom}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
+                                <img src="${sineEsc(image)}" alt="${nom}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
                             </div>
                             <div class="item-infos">
                                 <h3>${nom}</h3>
@@ -1167,7 +1196,7 @@
                                     <span class="prix">${formatPrix(prix)}</span>
                                     ${ancienPrix ? `<span class="prix ancien">${formatPrix(ancienPrix)}</span>` : ''}
                                 </div>
-                                <div class="vendeur"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> ${vendeur}</div>
+                                <div class="vendeur" data-pid="${sineEsc(produit._id || '')}"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> <span>${vendeur}</span></div>
                                 <div class="attributs">${attributsHTML}</div>
                                 <div class="quantite">${t('quantity')}: ${quantite}</div>
                                 <div class="poids"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> ${t('poids_info')} <span>${(poids * quantite).toFixed(1)} kg</span></div>
@@ -1217,6 +1246,77 @@
                 }
 
                 grandTotalEl.textContent = formatPrix(totalPrix + fraisLivraison);
+                demanderDevis();
+            }
+
+            // =====================================================
+            // DEVIS SERVEUR : montants exacts + détail par boutique
+            // =====================================================
+            function lireAdresse() {
+                return {
+                    fullName: document.getElementById('nomComplet').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('telephone').value.trim(),
+                    street: document.getElementById('adresse').value.trim(),
+                    district: document.getElementById('commune').value.trim(),
+                    landmark: document.getElementById('repere').value.trim(),
+                    city: document.getElementById('ville').value.trim(),
+                    country: document.getElementById('pays').value,
+                };
+            }
+            let devisCourant = null, devisTimer = null, devisSeq = 0;
+            function demanderDevis() {
+                clearTimeout(devisTimer);
+                if (!panier?.items?.length || !window.SineAPI?.quoteOrder) return;
+                devisTimer = setTimeout(async () => {
+                    const seq = ++devisSeq;
+                    try {
+                        const q = await window.SineAPI.quoteOrder({
+                            useCart: true,
+                            deliveryMode: document.getElementById('modeLivraison').value,
+                            shippingAddress: lireAdresse(),
+                        });
+                        if (seq !== devisSeq || !q) return;
+                        devisCourant = q;
+                        afficherDevis(q);
+                    } catch (e) {
+                        devisCourant = null; // hors ligne : l'estimation locale reste affichée
+                    }
+                }, 350);
+            }
+            function afficherDevis(q) {
+                document.getElementById('sousTotal').textContent = formatPrix(q.subtotal);
+                document.getElementById('livraison').textContent = q.shippingPending
+                    ? 'Communiqué par l\'équipe'
+                    : (q.shipping === 0 ? 'Gratuit' : formatPrix(q.shipping));
+                const ligneTaxe = document.getElementById('ligneTaxe');
+                ligneTaxe.style.display = q.tax ? '' : 'none';
+                document.getElementById('taxe').textContent = formatPrix(q.tax || 0);
+                document.getElementById('grandTotal').textContent = formatPrix(q.total) + (q.shippingPending ? ' + livraison' : '');
+                montantTotal.textContent = formatPrix(q.subtotal);
+
+                const multi = q.sellers.length > 1;
+                document.getElementById('recapVendeurs').innerHTML = q.sellers.map(g => `
+                    <div class="recap-vendeur">
+                        <div class="rv-head">${SineIcon('store')}<span>${sineEsc(g.seller.storeName)}</span></div>
+                        <div class="rv-row"><span>${g.items.reduce((n, i) => n + i.quantity, 0)} article(s) · ${g.weightKg} kg</span><span>${formatPrix(g.subtotal)}</span></div>
+                        <div class="rv-row"><span>Livraison</span><span>${g.shippingPending ? 'À confirmer' : (g.shippingCost ? formatPrix(g.shippingCost) : 'Gratuit')}</span></div>
+                    </div>`).join('') + (multi
+                    ? `<p class="recap-note">Votre panier sera réparti en ${q.sellers.length} commandes (une par boutique), réglées en un seul paiement.</p>`
+                    : '');
+
+                // Nom de la boutique sur chaque article
+                const noms = {};
+                q.sellers.forEach(g => g.items.forEach(i => { noms[i.product] = g.seller.storeName; }));
+                document.querySelectorAll('.item-commande .vendeur[data-pid]').forEach(el => {
+                    const n = noms[el.dataset.pid];
+                    if (n) el.querySelector('span').textContent = n;
+                });
+
+                const box = document.getElementById('recapProblemes');
+                box.hidden = !q.problems.length;
+                box.style.display = q.problems.length ? '' : 'none';
+                box.innerHTML = q.problems.map(p => `<p>${sineEsc(p)}</p>`).join('');
             }
 
             // =====================================================
@@ -1227,6 +1327,9 @@
                 sauvegarderInfosUtilisateur();
             });
 
+            ['commune', 'adresse', 'repere', 'nomComplet', 'telephone'].forEach(id => {
+                document.getElementById(id)?.addEventListener('change', demanderDevis);
+            });
             document.getElementById('ville')?.addEventListener('change', function() {
                 mettreAJourResume();
                 sauvegarderInfosUtilisateur();
@@ -1252,46 +1355,36 @@
 
                 const nom = document.getElementById('nomComplet').value.trim();
                 const tel = document.getElementById('telephone').value.trim();
-                const adresse = document.getElementById('adresse').value.trim();
-                const ville = document.getElementById('ville').value.trim();
+                const mode = document.getElementById('modeLivraison').value;
+                const aLivrer = mode === 'sine' || mode === 'express';
 
-                if (!nom) {
-                    showNotification('Veuillez entrer votre nom complet');
+                if (nom.length < 2) {
+                    showNotification('Indiquez le nom de la personne qui reçoit la commande');
                     document.getElementById('nomComplet').focus();
                     return;
                 }
-                if (!tel) {
-                    showNotification('Veuillez entrer votre numéro de téléphone');
+                if (tel.replace(/\D/g, '').length < 8) {
+                    showNotification('Veuillez entrer un numéro de téléphone valide');
                     document.getElementById('telephone').focus();
                     return;
                 }
-                if (!adresse) {
-                    showNotification('Veuillez entrer votre adresse de livraison');
-                    document.getElementById('adresse').focus();
-                    return;
-                }
-                if (!ville) {
+                if (aLivrer && !document.getElementById('ville').value.trim()) {
                     showNotification('Veuillez entrer votre ville');
                     document.getElementById('ville').focus();
+                    return;
+                }
+                if (aLivrer && !document.getElementById('commune').value.trim() && !document.getElementById('adresse').value.trim()) {
+                    showNotification('Indiquez la commune / le quartier de livraison');
+                    document.getElementById('commune').focus();
                     return;
                 }
 
                 sauvegarderInfosUtilisateur();
 
-                const mode = document.getElementById('modeLivraison').value;
-                const poids = calculerPoidsTotal();
-                const fraisLivraison = calculerFraisLivraison(mode, poids);
-
-                if (mode === 'sine' && poids > 30) {
-                    showNotification('Poids total supérieur à 30 kg. Contactez le support.', 'warning');
-                    return;
-                }
-
-                const villeVal = document.getElementById('ville').value.toLowerCase();
-                const pays = document.getElementById('pays').value;
-                const estAbidjan = villeVal.includes('abidjan') || pays === 'CI';
-                if (mode === 'sine' && !estAbidjan) {
-                    showNotification('Livraison hors Abidjan. Sélectionnez "Livraison Express"', 'warning');
+                // Dernier devis serveur : on ne valide pas une commande que
+                // le serveur refuserait (zone non couverte, stock, poids…).
+                if (devisCourant && devisCourant.problems && devisCourant.problems.length) {
+                    showNotification(devisCourant.problems[0], 'warning');
                     return;
                 }
 
@@ -1303,12 +1396,8 @@
                     const resultat = await window.SineAPI.createOrder({ reservationId,
                         paymentMethod: 'sinepay',
                         useCart: true,
-                        shippingAddress: {
-                            street: adresse,
-                            city: ville,
-                            country: document.getElementById('pays').value,
-                            phone: tel,
-                        },
+                        deliveryMode: mode,
+                        shippingAddress: lireAdresse(),
                         notes: document.getElementById('instructions').value,
                     });
 

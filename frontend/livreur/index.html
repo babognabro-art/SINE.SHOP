@@ -3237,12 +3237,13 @@
                     showNotification('Livraison introuvable.', 'error');
                     return;
                 }
-                const adresse = [order.shippingAddress?.street, order.shippingAddress?.city, order.shippingAddress?.country]
-                    .filter(Boolean).join(', ') || 'Adresse non précisée';
-                const client = order.user?.firstName ? `${sineEsc(order.user.firstName)} ${sineEsc(order.user.lastName || '')}`.trim() : 'Client';
-                const articles = (order.items || []).map(it => `${sineEsc(it.product?.name || 'Article')} ×${it.quantity || 1}`).join(', ') || 'Détail non disponible';
+                // alert() affiche du texte brut : pas d'échappement HTML ici
+                const dest = SineOrderInfo.recipient(order);
+                const adresse = (dest.address || 'Adresse non précisée') + (dest.landmark ? `\nRepère : ${dest.landmark}` : '');
+                const client = dest.name;
+                const articles = (order.items || []).map(it => `${it.product?.name || 'Article'} ×${it.quantity || 1}`).join(', ') || 'Détail non disponible';
 
-                const vendeurNom = sineEsc(order.seller?.storeName || '') || `${sineEsc(order.seller?.firstName || '')} ${sineEsc(order.seller?.lastName || '')}`.trim() || 'Vendeur';
+                const vendeurNom = order.seller?.storeName || `${order.seller?.firstName || ''} ${order.seller?.lastName || ''}`.trim() || 'Vendeur';
                 const vendeurAdresse = order.seller?.storeAddress
                     || [order.seller?.address?.street, order.seller?.address?.city, order.seller?.address?.country].filter(Boolean).join(', ')
                     || 'Adresse non précisée';
@@ -3251,7 +3252,7 @@
                 let groupInfo = '';
                 if (order.isMultiVendorGroup && order.groupSiblings?.length) {
                     const autres = order.groupSiblings.map(s => {
-                        const nom = sineEsc(s.seller?.storeName || '') || 'Autre vendeur';
+                        const nom = s.seller?.storeName || 'Autre vendeur';
                         const adr = s.seller?.storeAddress || [s.seller?.address?.street, s.seller?.address?.city].filter(Boolean).join(', ') || 'adresse non précisée';
                         return `   • ${nom} (${adr}) — statut : ${s.status}`;
                     }).join('\n');
@@ -3263,9 +3264,11 @@
                     `RETRAIT chez : ${vendeurNom}\n` +
                     `Adresse de retrait : ${vendeurAdresse}\n` +
                     `Téléphone vendeur : ${vendeurTel}\n\n` +
+                    `Mode : ${SineOrderInfo.modeLabel(order)}\n` +
                     `LIVRAISON à : ${client}\n` +
                     `Adresse de livraison : ${adresse}\n` +
-                    `Téléphone client : ${order.user?.phone || 'non renseigné'}\n\n` +
+                    `Téléphone destinataire : ${dest.phone || 'non renseigné'}\n` +
+                    (order.notes ? `Instructions : ${order.notes}\n` : '') + '\n' +
                     `Articles : ${articles}\n` +
                     `Frais de livraison : ${formatPrice(order.shippingCost || 0)}` +
                     groupInfo

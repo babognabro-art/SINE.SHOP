@@ -1590,7 +1590,9 @@
                 document.getElementById('poidsTotal').textContent = poidsTotal.toFixed(1) + ' kg';
 
                 const addr = order.shippingAddress || {};
-                document.getElementById('adresseLivraison').textContent = addr.street || 'Non renseignée';
+                document.getElementById('adresseLivraison').textContent =
+                    [SineOrderInfo.addressLine(addr), addr.landmark ? 'Repère : ' + addr.landmark : ''].filter(Boolean).join(' — ')
+                    || SineOrderInfo.modeLabel(order);
 
                 const livreurName = livreur?.firstName && livreur?.lastName ?
                     `${sineEsc(livreur.firstName)} ${sineEsc(livreur.lastName)}` :

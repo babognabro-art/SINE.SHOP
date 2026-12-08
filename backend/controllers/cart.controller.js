@@ -8,7 +8,7 @@ const AIService = require('../services/ai.service');
 // Récupérer le panier
 const getCart = asyncHandler(async (req, res) => {
   let cart = await Cart.findOne({ user: req.user.id })
-    .populate({ path: 'items.product', select: 'name price discountedPrice images stock isAvailable category', populate: { path: 'category', select: 'name' } });
+    .populate({ path: 'items.product', select: 'name price discountedPrice images stock weight seller isAvailable category', populate: { path: 'category', select: 'name' } });
 
   if (!cart) {
     cart = await Cart.create({ user: req.user.id, items: [] });
@@ -74,7 +74,7 @@ const addToCart = asyncHandler(async (req, res) => {
   }
 
   await cart.save();
-  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock isAvailable category', populate: { path: 'category', select: 'name' } });
+  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock weight seller isAvailable category', populate: { path: 'category', select: 'name' } });
 
   // Analyse IA du panier après ajout
   const aiAnalysis = await AIService.analyzeCart(cart, req.user);
@@ -114,7 +114,7 @@ const removeFromCart = asyncHandler(async (req, res) => {
   }
 
   await cart.save();
-  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock category', populate: { path: 'category', select: 'name' } });
+  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock weight seller category', populate: { path: 'category', select: 'name' } });
 
   sendSuccess(res, cart, 'Product removed from cart successfully');
 });
@@ -138,7 +138,7 @@ const deleteFromCart = asyncHandler(async (req, res) => {
 
   cart.items.splice(itemIndex, 1);
   await cart.save();
-  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock category', populate: { path: 'category', select: 'name' } });
+  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock weight seller category', populate: { path: 'category', select: 'name' } });
 
   sendSuccess(res, cart, 'Product deleted from cart successfully');
 });
@@ -195,7 +195,7 @@ const updateCartItem = asyncHandler(async (req, res) => {
   }
 
   await cart.save();
-  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock category', populate: { path: 'category', select: 'name' } });
+  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock weight seller category', populate: { path: 'category', select: 'name' } });
 
   sendSuccess(res, cart, 'Cart updated successfully');
 });
@@ -226,7 +226,7 @@ const updateCartItemAttributes = asyncHandler(async (req, res) => {
   cart.items[itemIndex].selectedAttributes = selectedAttributes;
 
   await cart.save();
-  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock isAvailable category', populate: { path: 'category', select: 'name' } });
+  await cart.populate({ path: 'items.product', select: 'name price discountedPrice images stock weight seller isAvailable category', populate: { path: 'category', select: 'name' } });
 
   sendSuccess(res, cart, 'Cart item attributes updated successfully');
 });

@@ -1328,6 +1328,46 @@
     // =============================================
     // COMMANDES
     // =============================================
+    // Informations de livraison d'une commande, lisibles partout (client,
+    // vendeur, livreur, admin). Renvoie du TEXTE brut : l'échapper (sineEsc)
+    // avant tout innerHTML.
+    window.SineOrderInfo = {
+        modes: {
+            sine: 'Livraison SINE.SHOP (Abidjan)',
+            personnel: 'Livreur personnel du client',
+            entrepot: "Retrait à l'entrepôt",
+            express: 'Livraison express hors Abidjan',
+        },
+        modeLabel(order) {
+            const m = order && order.deliveryMode;
+            return (m && this.modes[m]) || 'Livraison SINE.SHOP';
+        },
+        addressLine(a) {
+            a = a || {};
+            return [a.street, a.district, a.city, a.country].filter(Boolean).join(', ');
+        },
+        recipient(order) {
+            const a = (order && order.shippingAddress) || {};
+            const u = (order && order.user) || {};
+            return {
+                name: a.fullName || [u.firstName, u.lastName].filter(Boolean).join(' ') || 'Client',
+                phone: a.phone || u.phone || '',
+                email: a.email || u.email || '',
+                address: this.addressLine(a),
+                landmark: a.landmark || '',
+            };
+        },
+    };
+
+    // Récapitulatif exact calculé par le serveur (articles, livraison par
+    // boutique, total) — rien n'est créé.
+    async function quoteOrder(payload) {
+        return await apiCall('/orders/quote', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+        });
+    }
+
     async function createOrder(payload) {
         return await apiCall('/orders', {
             method: 'POST',
@@ -1471,7 +1511,7 @@
         getFavorites, toggleFavorite, removeFavorite,
         
         // Orders
-        createOrder, getMyOrders, getOrderDetails, getOrderGroup, downloadOrderInvoice, cancelOrder,
+        quoteOrder, createOrder, getMyOrders, getOrderDetails, getOrderGroup, downloadOrderInvoice, cancelOrder,
         
         // Reviews
         getReviews, addReview, getPendingReviews, moderateReview, getMyAppReview, submitAppReview, getAppSettings, updateAppSettings,

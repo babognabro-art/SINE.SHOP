@@ -33,6 +33,10 @@ const SINE_CONFIG = {
         APP_SCHEME: 'sineshop://open',
         APP_STORE_URL: 'https://apps.apple.com/app/id0000000000',
         PLAY_STORE_URL: 'https://play.google.com/store/apps/details?id=com.sineshop.app',
+        // Passer à true une fois les applis publiées sur l'App Store / Google Play
+        // (avec le vrai identifiant App Store ci-dessus). D'ici là, la bannière
+        // propose l'installation de l'application web (écran d'accueil).
+        STORES_LIVE: false,
     },
 
     // Devises supportées

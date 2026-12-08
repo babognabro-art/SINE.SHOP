@@ -2,6 +2,17 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <script>
+        // Application native (Capacitor) : toute adresse sans extension (/panier,
+        // /connexion…) est servie par cette page d'accueil. On ouvre alors la
+        // vraie page du dossier correspondant (/panier/index.html).
+        (function () {
+            var p = location.pathname;
+            if (p !== '/' && p !== '/index.html' && !/\.[a-z0-9]+$/i.test(p)) {
+                location.replace(p.replace(/\/?$/, '/') + 'index.html' + location.search + location.hash);
+            }
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <meta name="theme-color" content="#0b1937">
     <meta name="description" content="SINE.SHOP — Marketplace intelligente nouvelle génération.">
@@ -701,6 +712,15 @@
             transform: translateY(0);
         }
     </style>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/app/favicon-32.png">
+    <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SINE.SHOP">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/sine-app.js"></script>
     <link rel="stylesheet" href="/css/icons.css">
     <script src="/js/sine-icons.js"></script>
 </head>
@@ -713,7 +733,7 @@
         <span style="font-size:1.6rem;"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg></span>
         <div style="flex:1;">
             <div style="font-weight:700;font-size:0.85rem;">SINE.SH♡P</div>
-            <div style="font-size:0.72rem;opacity:0.85;">Profitez d'une meilleure expérience dans l'appli</div>
+            <div style="font-size:0.72rem;opacity:0.85;">Installez l'application : plus rapide, même hors ligne</div>
         </div>
         <button id="btnOpenApp" style="background:#fff;color:#1f6fe0;font-weight:700;font-size:0.8rem;padding:7px 16px;border-radius:20px;white-space:nowrap;">Ouvrir</button>
         <button id="btnCloseAppBanner" style="background:none;color:rgba(255,255,255,0.7);font-size:1.1rem;padding:0 4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
@@ -973,6 +993,9 @@
                 try {
                     const banner = document.getElementById('appOpenBanner');
                     if (!banner) return;
+                    const app = window.SineApp;
+                    // Déjà dans l'application (écran d'accueil ou app native) : rien à proposer.
+                    if (app && app.isStandalone) return;
 
                     const dismissedAt = localStorage.getItem('sineAppBannerDismissed');
                     if (dismissedAt && (Date.now() - parseInt(dismissedAt, 10)) < 7 * 24 * 60 * 60 * 1000) return;
@@ -980,10 +1003,15 @@
                     const ua = navigator.userAgent || '';
                     const isIOS = /iPhone|iPad|iPod/i.test(ua);
                     const isAndroid = /Android/i.test(ua);
-                    // Bannière utile uniquement sur mobile — sur desktop, pas
-                    // d'app store pertinent à ouvrir.
                     if (!isIOS && !isAndroid) return;
 
+                    // Liens des stores utilisés seulement une fois les applis publiées
+                    // (identifiants réels renseignés dans config.js).
+                    const links = (typeof SINE_CONFIG !== 'undefined' ? SINE_CONFIG.APP_LINKS : null) || {};
+                    const storeUrl = isIOS ? links.APP_STORE_URL : links.PLAY_STORE_URL;
+                    const storeReady = !!storeUrl && !/id0{6,}/.test(storeUrl) && links.STORES_LIVE === true;
+
+                    banner.querySelector('#btnOpenApp').textContent = storeReady ? 'Ouvrir' : 'Installer';
                     banner.style.display = 'flex';
                     document.body.style.paddingTop = '52px';
 
@@ -994,21 +1022,18 @@
                     });
 
                     document.getElementById('btnOpenApp').addEventListener('click', function() {
-                        const links = (typeof SINE_CONFIG !== 'undefined' ? SINE_CONFIG.APP_LINKS : null) || {};
-                        const storeUrl = isIOS ? links.APP_STORE_URL : links.PLAY_STORE_URL;
-                        const scheme = links.APP_SCHEME;
-
-                        // Tentative d'ouverture de l'appli via son schéma d'URL —
-                        // si elle est installée, le navigateur bascule dessus et
-                        // cette page passe en arrière-plan (document caché) ;
-                        // sinon, après le délai, on redirige vers le store.
+                        if (!storeReady) {
+                            // Application web installable (PWA) : ajout à l'écran d'accueil.
+                            if (app) app.promptInstall();
+                            return;
+                        }
                         let redirected = false;
                         const versStore = function() {
                             if (redirected || document.hidden) return;
                             redirected = true;
                             window.location.href = storeUrl;
                         };
-                        window.location.href = scheme;
+                        window.location.href = links.APP_SCHEME;
                         setTimeout(versStore, 1500);
                     });
                 } catch (e) { /* silencieux */ }

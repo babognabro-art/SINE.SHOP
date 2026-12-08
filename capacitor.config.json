@@ -1,0 +1,32 @@
+{
+  "appId": "com.sineshop.app",
+  "appName": "SINE.SHOP",
+  "webDir": "frontend",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost"
+  },
+  "android": {
+    "backgroundColor": "#06142b"
+  },
+  "ios": {
+    "backgroundColor": "#06142b",
+    "contentInset": "always"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#06142b",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "backgroundColor": "#0b1937",
+      "style": "DARK",
+      "overlaysWebView": false
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}

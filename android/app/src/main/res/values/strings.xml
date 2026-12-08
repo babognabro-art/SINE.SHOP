@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SINE.SHOP</string>
+    <string name="title_activity_main">SINE.SHOP</string>
+    <string name="package_name">com.sineshop.app</string>
+    <string name="custom_url_scheme">com.sineshop.app</string>
+</resources>

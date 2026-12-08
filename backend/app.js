@@ -37,10 +37,14 @@ app.use(helmet());
 // CLIENT_URL (utile pendant la mise en ligne : domaine définitif +
 // adresse temporaire Render, avant que le domaine personnalisé soit
 // pleinement propagé).
+// Origines des applications natives (Capacitor Android / iOS) — toujours
+// autorisées en plus de CLIENT_URL, sinon l'app installée ne joint pas l'API.
+const NATIVE_APP_ORIGINS = ['https://localhost', 'capacitor://localhost', 'http://localhost', 'ionic://localhost'];
 const allowedOrigins = (process.env.CLIENT_URL || '*')
   .split(',')
   .map((o) => o.trim())
-  .filter(Boolean);
+  .filter(Boolean)
+  .concat(NATIVE_APP_ORIGINS);
 
 app.use(cors({
   origin: (origin, callback) => {

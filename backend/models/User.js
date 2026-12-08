@@ -281,7 +281,23 @@ const userSchema = new mongoose.Schema({
   // Security
   resetPasswordToken: String,
   resetPasswordExpires: Date,
-  refreshToken: String,
+  refreshToken: String, // ancien format (un seul appareil) — lu pour la migration
+  // Une session par appareil connecté : se connecter sur le téléphone ne
+  // déconnecte plus l'ordinateur. Seule l'empreinte SHA-256 du jeton est
+  // stockée (une fuite de la base ne donne aucune session utilisable).
+  refreshSessions: {
+    type: [{
+      tokenHash: { type: String, required: true },
+      previousHash: String,   // jeton précédent, toléré 2 min après rotation
+      rotatedAt: Date,
+      device: String,
+      createdAt: { type: Date, default: Date.now },
+      lastUsedAt: { type: Date, default: Date.now },
+      expiresAt: Date,
+    }],
+    select: false,
+    default: [],
+  },
   lastLogin: Date,
 }, {
   timestamps: true,
@@ -342,6 +358,7 @@ userSchema.methods.getPublicProfile = function() {
   const obj = this.toObject({ virtuals: true });
   delete obj.password;
   delete obj.refreshToken;
+  delete obj.refreshSessions;
   delete obj.resetPasswordToken;
   delete obj.resetPasswordExpires;
   return obj;
@@ -403,7 +420,19 @@ userSchema.index({ storeName: 'text', storeDescription: 'text', firstName: 'text
 userSchema.virtual('fullName').get(function () {
   return `${this.firstName || ''} ${this.lastName || ''}`.trim();
 });
-userSchema.set('toJSON', { virtuals: true });
+// Jamais de secret dans une réponse JSON, même si un contrôleur oublie un .select()
+userSchema.set('toJSON', {
+  virtuals: true,
+  transform(doc, ret) {
+    delete ret.password;
+    delete ret.refreshToken;
+    delete ret.refreshSessions;
+    delete ret.resetPasswordToken;
+    delete ret.resetPasswordExpires;
+    delete ret.securityCode;
+    return ret;
+  },
+});
 userSchema.set('toObject', { virtuals: true });
 
 const User = mongoose.model('User', userSchema);

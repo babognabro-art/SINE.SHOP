@@ -56,6 +56,7 @@ const submitAccountActionRequest = asyncHandler(async (req, res) => {
     // validation admin.
     user.accountStatus = 'pending_deletion';
     user.refreshToken = null;
+    user.refreshSessions = []; // ferme la session sur tous les appareils
     await user.save();
   } else if (requestType === 'hide_temporary') {
     // Corrigé : avant, RIEN ne se passait tant qu'un admin n'avait pas
@@ -66,6 +67,7 @@ const submitAccountActionRequest = asyncHandler(async (req, res) => {
     // n'intervenant qu'ensuite, si le délai est dépassé.
     user.accountStatus = 'hidden';
     user.refreshToken = null;
+    user.refreshSessions = []; // ferme la session sur tous les appareils
     await user.save();
   }
 
@@ -166,6 +168,7 @@ const reviewAccountActionRequest = asyncHandler(async (req, res) => {
     } else if (request.requestType === 'close') {
       user.accountStatus = 'closed';
       user.refreshToken = null;
+      user.refreshSessions = []; // ferme la session sur tous les appareils
       await user.save();
     } else if (request.requestType === 'hide_temporary') {
       user.accountStatus = 'hidden';

@@ -2681,17 +2681,8 @@
                     return false;
                 }
 
-                if (lastActivity) {
-                    const elapsed = Date.now() - parseInt(lastActivity);
-                    if (elapsed > SESSION_TIMEOUT) {
-                        localStorage.removeItem('sineUser');
-                        localStorage.removeItem('isLoggedIn');
-                        localStorage.removeItem('lastActivity');
-                        window.location.href = '/connexion?redirect=sineshopaffiliation&expired=1';
-                        return false;
-                    }
-                }
-
+                // Plus de déconnexion après 14 h d'inactivité : la session tient
+                // tant que le serveur la reconnaît (connexion persistante).
                 localStorage.setItem('lastActivity', Date.now().toString());
 
                 if (!currentUser) currentUser = user;

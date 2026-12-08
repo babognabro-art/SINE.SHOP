@@ -341,9 +341,7 @@
 
             document.getElementById('btnLogout').addEventListener('click', function() {
                 if (confirm('Se déconnecter ?')) {
-                    localStorage.removeItem('sineToken');
-                    localStorage.removeItem('sineUser');
-                    window.location.href = '/connexion';
+                    window.SineAPI.logout();
                 }
             });
 

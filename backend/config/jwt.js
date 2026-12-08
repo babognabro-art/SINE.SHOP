@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 
 // SÉCURITÉ CRITIQUE : ces valeurs de repli ne doivent JAMAIS servir en
 // production — elles sont visibles ici même, dans le code source. Si
@@ -38,7 +39,9 @@ const generateRefreshToken = (id) => {
     // vrai rafraîchissement automatique côté frontend (voir api.js), fait
     // qu'une session ne se termine jamais tant que l'app est utilisée au
     // moins une fois par an.
-    { expiresIn: '365d' }
+    // jwtid aléatoire : deux sessions ouvertes dans la même seconde
+    // (deux appareils, deux onglets) ont chacune un jeton distinct.
+    { expiresIn: '365d', jwtid: crypto.randomUUID() }
   );
 };
 

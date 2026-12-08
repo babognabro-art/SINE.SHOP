@@ -1,3 +1,4 @@
+const SessionService = require('../services/session.service');
 const crypto = require('crypto');
 const User = require('../models/User');
 const Affiliate = require('../models/Affiliate');
@@ -258,9 +259,8 @@ const register = asyncHandler(async (req, res) => {
   }
 
   const token = generateToken(user._id, user.role);
-  const refreshToken = generateRefreshToken(user._id);
-  user.refreshToken = refreshToken;
   await user.save();
+  const { refreshToken } = await SessionService.openSession(user, req);
 
   sendCreated(res, {
     user: {
@@ -327,9 +327,8 @@ const login = asyncHandler(async (req, res) => {
 
   user.lastLogin = new Date();
   const token = generateToken(user._id, user.role);
-  const refreshToken = generateRefreshToken(user._id);
-  user.refreshToken = refreshToken;
   await user.save();
+  const { refreshToken } = await SessionService.openSession(user, req);
 
   sendSuccess(res, {
     user: {
@@ -458,9 +457,8 @@ const verifySecurityOtp = asyncHandler(async (req, res) => {
 
   user.lastLogin = new Date();
   const token = generateToken(user._id, user.role);
-  const refreshToken = generateRefreshToken(user._id);
-  user.refreshToken = refreshToken;
   await user.save();
+  const { refreshToken } = await SessionService.openSession(user, req);
 
   sendSuccess(res, {
     user: {
@@ -598,9 +596,8 @@ const switchRole = asyncHandler(async (req, res) => {
   user.lastLogin = new Date();
 
   const token = generateToken(user._id, user.role);
-  const refreshToken = generateRefreshToken(user._id);
-  user.refreshToken = refreshToken;
   await user.save();
+  const { refreshToken } = await SessionService.openSession(user, req);
 
   sendSuccess(res, {
     user: user.getPublicProfile(),
@@ -635,9 +632,8 @@ const addRole = asyncHandler(async (req, res) => {
   user.lastLogin = new Date();
 
   const token = generateToken(user._id, user.role);
-  const refreshToken = generateRefreshToken(user._id);
-  user.refreshToken = refreshToken;
   await user.save();
+  const { refreshToken } = await SessionService.openSession(user, req);
 
   sendSuccess(res, {
     user: user.getPublicProfile(),
@@ -1012,6 +1008,7 @@ const resetPassword = asyncHandler(async (req, res) => {
 
   user.password = newPassword;
   user.passwordSetByUser = true;
+  user.refreshSessions = []; // mot de passe réinitialisé : toutes les sessions sont fermées
   await user.save();
 
   verification.isUsed = true;
@@ -1027,30 +1024,25 @@ const refreshToken = asyncHandler(async (req, res) => {
     throw new BadRequestError('Refresh token is required');
   }
 
-  const user = await User.findOne({ refreshToken: token });
-  if (!user) {
+  const result = await SessionService.rotateSession(token, req);
+  if (!result) {
     throw new UnauthorizedError('Invalid refresh token');
   }
 
-  const newToken = generateToken(user._id, user.role);
-  const newRefreshToken = generateRefreshToken(user._id);
-
-  user.refreshToken = newRefreshToken;
-  await user.save();
-
   sendSuccess(res, {
-    token: newToken,
-    refreshToken: newRefreshToken,
+    token: result.token,
+    // null pendant la courte tolérance après rotation : le client garde
+    // alors le jeton déjà remplacé par l'onglet qui a rafraîchi en premier.
+    refreshToken: result.refreshToken,
+    user: result.user,
   }, 'Token refreshed');
 });
 
+// Ne ferme que l'appareil courant (jeton envoyé par le client) ;
+// { allDevices: true } ferme toutes les sessions du compte.
 const logout = asyncHandler(async (req, res) => {
-  const user = await User.findById(req.user.id);
-  if (user) {
-    user.refreshToken = null;
-    await user.save();
-  }
-
+  const { refreshToken: token, allDevices } = req.body || {};
+  await SessionService.closeSession(req.user.id, token, !!allDevices);
   sendSuccess(res, null, 'Logged out successfully');
 });
 
@@ -1160,9 +1152,8 @@ const firebaseAuth = asyncHandler(async (req, res) => {
 
   user.lastLogin = new Date();
   const token = generateToken(user._id, user.role);
-  const refreshToken = generateRefreshToken(user._id);
-  user.refreshToken = refreshToken;
   await user.save();
+  const { refreshToken } = await SessionService.openSession(user, req);
 
   sendSuccess(res, {
     user: {

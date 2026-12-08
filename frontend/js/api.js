@@ -25,12 +25,41 @@
         return user ? JSON.parse(user) : null;
     }
 
+    // ---------------------------------------------------------
+    // Stockage natif (appli Android/iOS) : le WebView peut vider son
+    // localStorage quand le téléphone manque de place. Une copie du jeton de
+    // rafraîchissement est gardée dans les Préférences natives et restaurée
+    // au démarrage, pour que la connexion tienne (même idée que MyBrandE).
+    // ---------------------------------------------------------
+    function nativePrefs() {
+        const cap = window.Capacitor;
+        return cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Preferences
+            ? cap.Plugins.Preferences : null;
+    }
+    function mirrorRefreshToken(value) {
+        const p = nativePrefs();
+        if (!p) return;
+        (value ? p.set({ key: 'sineRefreshToken', value }) : p.remove({ key: 'sineRefreshToken' })).catch(() => {});
+    }
+    const nativeRestore = (async () => {
+        const p = nativePrefs();
+        if (!p || localStorage.getItem('sineRefreshToken')) return;
+        try {
+            const got = await p.get({ key: 'sineRefreshToken' });
+            if (got && got.value) {
+                localStorage.setItem('sineRefreshToken', got.value);
+                localStorage.setItem('isLoggedIn', 'true');
+            }
+        } catch (e) { /* sans gravité */ }
+    })();
+
     function setSession(user, token, refreshToken) {
         localStorage.setItem('sineToken', token);
-        localStorage.setItem('sineUser', JSON.stringify(user));
+        if (user) localStorage.setItem('sineUser', JSON.stringify(user));
         localStorage.setItem('isLoggedIn', 'true');
         if (refreshToken) {
             localStorage.setItem('sineRefreshToken', refreshToken);
+            mirrorRefreshToken(refreshToken);
         }
     }
 
@@ -39,45 +68,52 @@
         localStorage.removeItem('sineUser');
         localStorage.removeItem('sineRefreshToken');
         localStorage.setItem('isLoggedIn', 'false');
+        mirrorRefreshToken(null);
     }
 
-    // Rafraîchissement silencieux du token — jusqu'ici, le refreshToken
-    // était stocké à la connexion mais JAMAIS utilisé : la moindre expiration
-    // du token d'accès déconnectait l'utilisateur immédiatement, malgré
-    // l'existence de POST /auth/refresh-token côté backend. `refreshPromise`
-    // regroupe les appels concurrents en un seul (plusieurs requêtes API en
-    // parallèle qui expirent en même temps ne déclenchent qu'UN seul
-    // rafraîchissement, pas un par requête).
+    // Rafraîchissement silencieux du jeton d'accès.
+    //  - un seul rafraîchissement à la fois, y compris entre onglets
+    //    (navigator.locks) : sinon deux onglets s'invalidaient l'un l'autre ;
+    //  - si un autre onglet a déjà rafraîchi pendant l'attente, on reprend
+    //    simplement son jeton ;
+    //  - une coupure réseau ne déconnecte jamais : résultat 'offline'.
+    // Renvoie true, false (session vraiment expirée) ou 'offline'.
     let refreshPromise = null;
 
-    async function refreshSession() {
+    async function doRefresh(tokenBefore) {
+        await nativeRestore;
+        if (tokenBefore && localStorage.getItem('sineToken') !== tokenBefore) return true; // déjà fait ailleurs
         const storedRefreshToken = localStorage.getItem('sineRefreshToken');
         if (!storedRefreshToken) return false;
+        let response;
+        try {
+            response = await fetch(`${API_URL}/auth/refresh-token`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ refreshToken: storedRefreshToken })
+            });
+        } catch (e) {
+            return 'offline';
+        }
+        if (response.status >= 500) return 'offline';
+        if (!response.ok) return false;
+        let json = null;
+        try { json = await response.json(); } catch (e) { return 'offline'; }
+        const data = json && json.data ? json.data : json;
+        if (!data || !data.token) return false;
+        // refreshToken null = tolérance après rotation : on garde le nôtre
+        setSession(data.user || null, data.token, data.refreshToken || null);
+        return true;
+    }
 
+    async function refreshSession() {
         if (!refreshPromise) {
-            refreshPromise = (async () => {
-                try {
-                    const response = await fetch(`${API_URL}/auth/refresh-token`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ refreshToken: storedRefreshToken })
-                    });
-                    if (!response.ok) return false;
-                    const json = await response.json();
-                    const data = json && json.data ? json.data : json;
-                    if (!data || !data.token) return false;
-
-                    localStorage.setItem('sineToken', data.token);
-                    if (data.refreshToken) {
-                        localStorage.setItem('sineRefreshToken', data.refreshToken);
-                    }
-                    return true;
-                } catch (e) {
-                    return false;
-                } finally {
-                    refreshPromise = null;
-                }
-            })();
+            const tokenBefore = localStorage.getItem('sineToken');
+            const run = () => doRefresh(tokenBefore);
+            refreshPromise = (navigator.locks && navigator.locks.request
+                ? navigator.locks.request('sine-token-refresh', run)
+                : run()
+            ).finally(() => { refreshPromise = null; });
         }
         return await refreshPromise;
     }
@@ -110,8 +146,15 @@
         // elle-même, pour éviter toute boucle).
         if (response.status === 401 && !_isRetry && !endpoint.includes('/auth/refresh-token') && !endpoint.includes('/auth/login')) {
             const refreshed = await refreshSession();
-            if (refreshed) {
+            if (refreshed === true) {
                 return apiCall(endpoint, options, true);
+            }
+            if (refreshed === 'offline') {
+                // Serveur injoignable : on garde la session, on réessaiera plus tard
+                const offlineErr = new Error('Connexion au serveur impossible pour le moment. Réessayez dans un instant.');
+                offlineErr.status = 0;
+                offlineErr.transient = true;
+                throw offlineErr;
             }
         }
 
@@ -307,14 +350,18 @@
 
     async function logout() {
         try {
-            await apiCall('/auth/logout', { method: 'POST' });
+            // Le jeton de cet appareil : seul cet appareil est déconnecté
+            await apiCall('/auth/logout', {
+                method: 'POST',
+                body: JSON.stringify({ refreshToken: localStorage.getItem('sineRefreshToken') })
+            });
         } catch (e) { /* on nettoie la session locale même si l'appel échoue */ }
         clearSession();
         window.location.href = '/';
     }
 
     function isAuthenticated() {
-        return !!getToken();
+        return !!(getToken() || localStorage.getItem('sineRefreshToken'));
     }
 
     function getCurrentUser() {
@@ -325,7 +372,11 @@
     // seulement en local. Renvoie l'utilisateur à jour, ou null si le token
     // est absent/invalide/expiré (et nettoie alors la session locale).
     async function verifySession() {
-        if (!getToken()) return null;
+        await nativeRestore;
+        if (!getToken()) {
+            // Jeton d'accès perdu mais session encore valable : on la reprend
+            if (!localStorage.getItem('sineRefreshToken') || (await refreshSession()) !== true) return null;
+        }
         try {
             const data = await apiCall('/auth/me');
             const user = data.user || data;
@@ -334,8 +385,11 @@
         } catch (err) {
             if (err.status === 401 || err.status === 403) {
                 clearSession();
+                return null;
             }
-            return null;
+            // Réseau coupé ou serveur en veille : la session reste valable,
+            // on continue avec l'utilisateur connu localement.
+            return getUser();
         }
     }
 

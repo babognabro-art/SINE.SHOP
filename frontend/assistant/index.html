@@ -1051,7 +1051,10 @@
             // =========================================================
             // CONFIGURATION
             // =========================================================
-            const API_BASE = window.location.origin + '/api';
+            // L'API vit sur api.sineshophome.com (config.js), pas sur le domaine du site.
+            const API_BASE = (window.SINE && window.SINE.config && window.SINE.config.API_URL)
+                || (typeof SINE_CONFIG !== 'undefined' && SINE_CONFIG.API_URL)
+                || 'https://api.sineshophome.com/api';
             let currentUser = null;
             let conversations = [];
             let currentConvId = null;
@@ -1373,7 +1376,48 @@
                 return headers;
             }
 
+            // Les écrans de cette page parlent en "/ai/…" ; le backend expose
+            // /api/assistant/… (routes/assistant.routes.js). Traduction ici,
+            // + normalisation des conversations au format attendu par l'UI.
+            function normalizeConv(c) {
+                return {
+                    id: c._id || c.id,
+                    title: c.title || 'Discussion',
+                    pinned: !!c.isPinned,
+                    archived: !!c.isArchived,
+                    updatedAt: c.updatedAt || c.lastMessageAt || new Date().toISOString(),
+                    messages: (c.messages || []).map(m => ({
+                        id: m._id || ('msg_' + Math.random().toString(36).slice(2)),
+                        from: m.role === 'user' ? 'user' : 'ai',
+                        text: m.content || '',
+                        time: m.timestamp || c.updatedAt,
+                        intent: m.metadata && m.metadata.intent,
+                        suggestions: (m.metadata && m.metadata.suggestions) || []
+                    }))
+                };
+            }
+            function mapEndpoint(endpoint, method) {
+                let m;
+                if (endpoint === '/ai/context') return ['/assistant/context', 'GET'];
+                if (endpoint === '/ai/conversations') return ['/assistant/conversations', method];
+                if (endpoint === '/ai/chat') return ['/assistant/chat', 'POST'];
+                if (endpoint === '/ai/history') return ['/assistant/history', 'DELETE'];
+                if (endpoint === '/ai/archive-all') return ['/assistant/history/archive', 'POST'];
+                if ((m = endpoint.match(/^\/ai\/conversations\/([^/]+)\/archive$/))) return ['/assistant/conversation/' + m[1] + '/archive', 'PUT'];
+                if ((m = endpoint.match(/^\/ai\/conversations\/([^/]+)$/))) return ['/assistant/conversation/' + m[1], method];
+                return [endpoint, method];
+            }
             async function apiCall(endpoint, method = 'GET', body = null) {
+                const original = endpoint;
+                [endpoint, method] = mapEndpoint(endpoint, method);
+                const data = await rawApiCall(endpoint, method, body);
+                if (original === '/ai/conversations' && data && data.data) {
+                    if (Array.isArray(data.data.conversations)) data.data.conversations = data.data.conversations.map(normalizeConv);
+                    if (data.data.conversation) data.data = normalizeConv(data.data.conversation);
+                }
+                return data;
+            }
+            async function rawApiCall(endpoint, method = 'GET', body = null) {
                 const url = API_BASE + endpoint;
                 const options = {
                     method,
@@ -1820,7 +1864,10 @@
                     conv.messages.push(msgAI);
                     conv.updatedAt = new Date().toISOString();
                     
-                    if (result.conversationId && !conv.id.startsWith('local_')) {
+                    // Une discussion locale reçoit son identifiant serveur au 1er échange :
+                    // les messages suivants restent dans la même conversation.
+                    if (result.conversationId && conv.id !== result.conversationId) {
+                        if (currentConvId === conv.id) currentConvId = result.conversationId;
                         conv.id = result.conversationId;
                     }
 

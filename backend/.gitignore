@@ -43,4 +43,4 @@ coverage/
 # Build
 dist/
 build/
-*.tgz
+*.tgzadmin-credentials.local.txt

@@ -43,6 +43,12 @@ const conversationSchema = new mongoose.Schema({
     of: String,
     default: {},
   },
+  // Luminosité du fond de discussion, par participant : normal | light | dark
+  chatBrightness: {
+    type: Map,
+    of: String,
+    default: {},
+  },
   type: {
     type: String,
     enum: ['direct', 'group', 'support'],

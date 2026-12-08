@@ -469,7 +469,25 @@ const setChatBackground = asyncHandler(async (req, res) => {
   sendSuccess(res, { background: background || null }, 'Chat background updated');
 });
 
+// Luminosité du fond de discussion (par participant) — appelée par l'espace client.
+const setChatBrightness = asyncHandler(async (req, res) => {
+  const { conversationId } = req.params;
+  const { brightness } = req.body;
+  if (!['normal', 'light', 'dark'].includes(brightness)) {
+    throw new BadRequestError('Brightness must be normal, light or dark');
+  }
+  const conversation = await Conversation.findById(conversationId);
+  if (!conversation || !conversation.participants.some(p => p.toString() === req.user.id)) {
+    throw new NotFoundError('Conversation not found');
+  }
+  if (!conversation.chatBrightness) conversation.chatBrightness = new Map();
+  conversation.chatBrightness.set(req.user.id.toString(), brightness);
+  await conversation.save();
+  sendSuccess(res, { brightness }, 'Chat brightness updated');
+});
+
 module.exports = {
+  setChatBrightness,
   startConversation,
   getConversations,
   getMessages,

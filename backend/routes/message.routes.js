@@ -14,6 +14,7 @@ const {
   toggleBlockUser,
   deleteConversation,
   setChatBackground,
+  setChatBrightness,
 } = require('../controllers/message.controller');
 
 router.use(protect);
@@ -29,6 +30,7 @@ router.delete('/:messageId', deleteMessage);
 router.put('/conversation/:conversationId/archive', archiveConversation);
 router.delete('/conversation/:conversationId', deleteConversation);
 router.put('/conversation/:conversationId/background', setChatBackground);
+router.put('/conversation/:conversationId/brightness', setChatBrightness);
 router.put('/block/:userId', toggleBlockUser);
 
 module.exports = router;

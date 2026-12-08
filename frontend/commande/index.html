@@ -1289,7 +1289,8 @@
                 btn.disabled = true;
 
                 try {
-                    const resultat = await window.SineAPI.createOrder({
+                    const reservationId = sessionStorage.getItem('sineReservationToConvert') || undefined;
+                    const resultat = await window.SineAPI.createOrder({ reservationId,
                         paymentMethod: 'sinepay',
                         useCart: true,
                         shippingAddress: {
@@ -1301,6 +1302,7 @@
                         notes: document.getElementById('instructions').value,
                     });
 
+                    sessionStorage.removeItem('sineReservationToConvert');
                     // Un panier réparti entre plusieurs vendeurs crée plusieurs
                     // commandes reliées par orderGroup — on redirige toujours
                     // vers la vue groupée, qu'il y ait 1 ou plusieurs commandes.

@@ -4,6 +4,7 @@ const { protect } = require('../middlewares/auth.middleware');
 const {
   chat,
   getConversations,
+  createConversation,
   getMessages,
   deleteConversation,
   archiveConversation,
@@ -23,6 +24,7 @@ router.use(protect);
 // =========================================================
 router.post('/chat', chat);
 router.get('/conversations', getConversations);
+router.post('/conversations', createConversation);
 router.get('/conversation/:id/messages', getMessages);
 
 // =========================================================

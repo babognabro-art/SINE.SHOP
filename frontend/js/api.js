@@ -727,7 +727,7 @@
     }
 
     async function archiveConversation(id) {
-        return await apiCall(`/assistant/conversation/${id}/archive`, { method: 'POST' });
+        return await apiCall(`/assistant/conversation/${id}/archive`, { method: 'PUT' });
     }
 
     async function pinConversation(id, pinned) {
@@ -1030,6 +1030,32 @@
             method: 'PUT',
             body: JSON.stringify({ background })
         });
+    }
+
+    async function setChatBrightness(conversationId, brightness) {
+        return await apiCall(`/messages/conversation/${conversationId}/brightness`, {
+            method: 'PUT',
+            body: JSON.stringify({ brightness })
+        });
+    }
+
+    // =============================================
+    // ANNONCES VIDÉO (présentation affichée une fois par compte)
+    // =============================================
+    async function getActiveAnnouncement() {
+        return await apiCall('/announcements/active');
+    }
+    async function getAnnouncementsAdmin() {
+        return await apiCall('/announcements');
+    }
+    async function createAnnouncement(data) {
+        return await apiCall('/announcements', { method: 'POST', body: JSON.stringify(data) });
+    }
+    async function updateAnnouncement(id, data) {
+        return await apiCall(`/announcements/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+    }
+    async function deleteAnnouncement(id) {
+        return await apiCall(`/announcements/${id}`, { method: 'DELETE' });
     }
 
     async function toggleBlockUser(userId, blocked = true) {
@@ -1408,7 +1434,10 @@
         // Messages
         startConversation, getConversations, getMessages, sendMessage,
         deleteMessage, editMessage, reactToMessage, archiveMessageConversation, deleteMessageConversation, 
-        setChatBackground, toggleBlockUser,
+        setChatBackground, setChatBrightness, toggleBlockUser,
+        getActiveAnnouncement, getAnnouncementsAdmin, createAnnouncement, updateAnnouncement, deleteAnnouncement,
+        // Formulaire « Contacter le service vendeur » = ticket support avec pièces jointes
+        submitContactForm: createTicket,
         
         // Reservations
         createReservation, getMyReservations, getReservationDetails, cancelReservation, getSellerReservations, 

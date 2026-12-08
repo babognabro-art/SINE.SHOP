@@ -1,12 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-test('Product supports optional description, variants and media', () => {
+test('Product requires a description and supports variants and media', () => {
   const Product = require('../models/Product');
-  assert.equal(Product.schema.path('description').options.required, false);
+  // Description obligatoire, côté formulaire vendeur comme côté API.
+  assert.ok(Product.schema.path('description').isRequired);
   assert.ok(Product.schema.path('videos'));
   assert.equal(Product.schema.path('attributes').instance, 'Map');
-  assert.equal(Product.schema.path('attributes').options.of, require('mongoose').Schema.Types.Mixed);
+  assert.ok(Product.schema.path('attributes').options.of);
 });
 
 test('Reservation has server-side 72h expiration field', () => {

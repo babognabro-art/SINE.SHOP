@@ -3474,6 +3474,8 @@
                 }
                 try {
                     await window.SineAPI.addToCart(reservation.product._id, reservation.quantity || 1);
+                    // La commande passée ensuite clôture cette réservation (voir /commande)
+                    sessionStorage.setItem('sineReservationToConvert', reservationId);
                     showNotification('Produit ajouté au panier — direction commande...', 'success');
                     setTimeout(() => { window.location.href = '/commande'; }, 800);
                 } catch (e) {

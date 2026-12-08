@@ -41,6 +41,12 @@ const reservationSchema = new mongoose.Schema({
     type: Date,
     default: () => new Date(Date.now() + 72 * 60 * 60 * 1000),
   },
+  // Commande issue de cette réservation (client.html -> « Commander ») —
+  // une réservation convertie passe en "completed" et n'expire plus.
+  convertedToOrder: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Order',
+  },
   cancellationReason: String,
   notes: String,
 }, {

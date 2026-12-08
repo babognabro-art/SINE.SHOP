@@ -54,27 +54,32 @@ const chat = asyncHandler(async (req, res) => {
   });
 
   // 8. Sauvegarde le message utilisateur
+  // (format aligné sur models/AssistantConversation.js : role/content/metadata)
+  if (!conv.messages.length && message) {
+    conv.title = String(message).slice(0, 60);
+  }
   conv.messages.push({
-    from: 'user',
-    text: message,
-    media: media || null,
-    intent: detectedContext.intent,
+    role: 'user',
+    content: String(message || (media && media.name) || '…'),
+    metadata: { media: media || null, intent: detectedContext.intent },
     timestamp: new Date()
   });
 
   // 9. Sauvegarde la réponse AI
-  const aiMessage = {
-    from: 'ai',
-    text: response.content,
-    intent: response.intent || detectedContext.intent,
-    suggestions: response.suggestions || [],
-    action: response.action || null,
+  if (!response.content) {
+    response.content = "Je n'ai pas pu générer de réponse pour le moment. Réessayez dans un instant.";
+  }
+  conv.messages.push({
+    role: 'assistant',
+    content: response.content,
+    metadata: {
+      intent: response.intent || detectedContext.intent,
+      suggestions: response.suggestions || [],
+      action: response.action || null,
+    },
     timestamp: new Date()
-  };
-  conv.messages.push(aiMessage);
-  conv.lastActivity = new Date();
-  conv.messageCount += 1;
-  conv.topics = [...new Set([...conv.topics, detectedContext.intent])];
+  });
+  conv.lastMessageAt = new Date();
   await conv.save();
 
   // 10. Met à jour la mémoire sémantique (apprentissage)
@@ -139,7 +144,7 @@ async function getOrCreateConversation(userId, conversationId) {
     user: userId,
     title: 'Nouvelle conversation',
     messages: [],
-    lastActivity: new Date()
+    lastMessageAt: new Date()
   });
   await conv.save();
   return conv;
@@ -162,7 +167,7 @@ ${preferences.preferences ? JSON.stringify(preferences.preferences) : 'Non défi
 - Produits en vente: ${fullContext.products.length}
 
 ## HISTORIQUE DE LA CONVERSATION
-${conversationHistory.map(m => `${m.from}: ${m.text}`).join('\n')}
+${conversationHistory.map(m => `${m.role === 'user' ? 'Utilisateur' : 'Assistant'}: ${m.content}`).join('\n')}
 
 ## MESSAGE DE L'UTILISATEUR
 ${media ? `[${media.type}] ${media.name || ''}` : ''}
@@ -225,12 +230,11 @@ async function updatePreferences(userId, message, response, detectedContext) {
 const getConversations = asyncHandler(async (req, res) => {
   const { archived = 'false', limit = 20 } = req.query;
   const query = { user: req.user.id };
-  if (archived === 'true') query.archived = true;
-  else query.archived = false;
+  query.isArchived = archived === 'true';
 
   const conversations = await Conversation.find(query)
-    .sort({ lastActivity: -1 })
-    .limit(parseInt(limit));
+    .sort({ isPinned: -1, updatedAt: -1 })
+    .limit(Math.min(parseInt(limit, 10) || 20, 100));
 
   sendSuccess(res, { conversations });
 });
@@ -272,7 +276,7 @@ const archiveConversation = asyncHandler(async (req, res) => {
     return sendError(res, 'Conversation non trouvée', 404);
   }
 
-  conv.archived = true;
+  conv.isArchived = true;
   await conv.save();
   sendSuccess(res, null, 'Conversation archivée');
 });
@@ -288,25 +292,35 @@ const pinConversation = asyncHandler(async (req, res) => {
     return sendError(res, 'Conversation non trouvée', 404);
   }
 
-  conv.pinned = pinned !== undefined ? pinned : !conv.pinned;
+  conv.isPinned = pinned !== undefined ? !!pinned : !conv.isPinned;
   await conv.save();
-  sendSuccess(res, { pinned: conv.pinned });
+  sendSuccess(res, { pinned: conv.isPinned });
 });
 
 const clearHistory = asyncHandler(async (req, res) => {
   await Conversation.deleteMany({
     user: req.user.id,
-    archived: false
+    isArchived: false
   });
   sendSuccess(res, null, 'Historique effacé');
 });
 
 const archiveAll = asyncHandler(async (req, res) => {
   await Conversation.updateMany(
-    { user: req.user.id, archived: false },
-    { archived: true }
+    { user: req.user.id, isArchived: false },
+    { isArchived: true }
   );
   sendSuccess(res, null, 'Toutes les conversations ont été archivées');
+});
+
+// Crée une conversation vide (bouton « Nouvelle discussion »)
+const createConversation = asyncHandler(async (req, res) => {
+  const conv = await Conversation.create({
+    user: req.user.id,
+    title: String(req.body?.title || 'Nouvelle conversation').slice(0, 80),
+    messages: [],
+  });
+  sendSuccess(res, { conversation: conv }, 'Conversation créée', 201);
 });
 
 // NOUVEAU: Récupérer la mémoire utilisateur
@@ -342,6 +356,7 @@ const updateUserPreferencesEndpoint = asyncHandler(async (req, res) => {
 module.exports = {
   chat,
   getConversations,
+  createConversation,
   getMessages,
   deleteConversation,
   archiveConversation,

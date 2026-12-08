@@ -1201,8 +1201,10 @@
                     // NB: pas encore de sélecteur de moyen de paiement sur cette page ;
                     // 'sinepay' par défaut (voir enum backend/models/Order.js). Le choix
                     // du moyen de paiement se fait actuellement sur /paiement.
-                    const resultat = await window.SineAPI.createOrder({ paymentMethod: 'sinepay', useCart: true });
+                    const reservationId = sessionStorage.getItem('sineReservationToConvert') || undefined;
+                    const resultat = await window.SineAPI.createOrder({ reservationId, paymentMethod: 'sinepay', useCart: true });
 
+                    sessionStorage.removeItem('sineReservationToConvert');
                     // Le backend renvoie toujours { orders: [...], orderGroup } — une
                     // commande PAR vendeur, jamais un objet unique avec ._id à la racine.
                     // L'ancien code lisait commande._id (toujours undefined) et envoyait

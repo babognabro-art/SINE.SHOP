@@ -3,6 +3,7 @@ const Product = require('../models/Product');
 const Cart = require('../models/Cart');
 const Payment = require('../models/Payment');
 const User = require('../models/User');
+const Reservation = require('../models/Reservation');
 const { sendSuccess, sendCreated } = require('../utils/ApiResponse');
 const { asyncHandler } = require('../utils/asyncHandler');
 const { NotFoundError, BadRequestError } = require('../utils/ApiError');
@@ -24,7 +25,7 @@ const { creditReferralForOrder } = require('../services/affiliate.service');
 // Chaque vendeur ne voit et ne gère que SA propre commande — c'est ce qui
 // permet une répartition financière et un suivi correct par vendeur.
 const createOrder = asyncHandler(async (req, res) => {
-  const { paymentMethod, shippingAddress, notes, useCart = true } = req.body;
+  const { paymentMethod, shippingAddress, notes, useCart = true, reservationId } = req.body;
 
   // itemsBySeller: Map<sellerId, orderItem[]>
   const itemsBySeller = new Map();
@@ -179,6 +180,28 @@ const createOrder = asyncHandler(async (req, res) => {
       method: paymentMethod,
       status: 'pending',
     });
+  }
+
+  // Réservation transformée en commande : elle est clôturée (et ne sera plus
+  // annulée par le planificateur à l'échéance des 72h).
+  if (reservationId) {
+    try {
+      const reservation = await Reservation.findOne({
+        _id: reservationId,
+        user: req.user.id,
+        status: { $in: ['pending', 'confirmed'] },
+      });
+      if (reservation) {
+        const linkedOrder = createdOrders.find(o => o.items.some(i => i.product.toString() === reservation.product.toString()));
+        if (linkedOrder) {
+          reservation.status = 'completed';
+          reservation.convertedToOrder = linkedOrder._id;
+          await reservation.save();
+        }
+      }
+    } catch (error) {
+      logger.error('Error converting reservation to order:', error);
+    }
   }
 
   // Réduire les stocks (toutes commandes confondues)

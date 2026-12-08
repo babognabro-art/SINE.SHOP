@@ -6194,9 +6194,10 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 formData.append('subject', subject);
                 formData.append('motif', motif);
                 formData.append('message', message);
-                ['contactFile1', 'contactFile2', 'contactFile3'].forEach(id => {
+                // Le backend attend attachment1..3 (routes/ticket.routes.js)
+                ['contactFile1', 'contactFile2', 'contactFile3'].forEach((id, i) => {
                     const input = document.getElementById(id);
-                    if (input.files[0]) formData.append('attachments', input.files[0]);
+                    if (input && input.files[0]) formData.append('attachment' + (i + 1), input.files[0]);
                 });
 
                 await window.SineAPI.submitContactForm(formData);

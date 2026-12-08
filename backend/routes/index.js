@@ -45,6 +45,7 @@ const paymentMethodsRoutes = require('./paymentMethods.routes');
 const financeAdminRoutes = require('./financeAdmin.routes');
 const scanPayRoutes = require('./scanPay.routes');
 const whatsappRoutes = require('./whatsapp.routes');
+const announcementRoutes = require('./announcement.routes');
 
 router.use('/auth', authRoutes);
 router.use('/products', productRoutes);
@@ -84,6 +85,7 @@ router.use('/admin-invites', adminInviteRoutes);
 // Chemin volontairement discret — "officiel" n'apparaît sur AUCUN menu ni
 // AUCUNE page publique du site, exactement comme demandé.
 router.use('/official', officialRoutes);
+router.use('/announcements', announcementRoutes);
 router.use('/wallet', walletRoutes);
 router.use('/loyalty', loyaltyRoutes);
 router.use('/payment-methods', paymentMethodsRoutes);

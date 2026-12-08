@@ -6,7 +6,7 @@
  * - L'API (api.sineshophome.com) n'est JAMAIS mise en cache
  * Incrémentez VERSION à chaque déploiement pour rafraîchir les caches.
  * ===================================================== */
-const VERSION = 'v6-2026-12-08';
+const VERSION = 'v7-2026-12-08';
 const SHELL_CACHE = `sine-shell-${VERSION}`;
 const PAGE_CACHE = `sine-pages-${VERSION}`;
 const ASSET_CACHE = `sine-assets-${VERSION}`;

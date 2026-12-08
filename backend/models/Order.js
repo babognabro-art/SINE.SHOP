@@ -97,6 +97,8 @@ const orderSchema = new mongoose.Schema({
     phone: String,
   },
   trackingNumber: String,
+  // Message du vendeur au client lors d'un changement de statut
+  sellerNote: { type: String, maxlength: 500 },
   deliveryDate: Date,
   livreur: {
     type: mongoose.Schema.Types.ObjectId,

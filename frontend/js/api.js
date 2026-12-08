@@ -866,8 +866,19 @@
     // déjà et fonctionne (notification socket au livreur incluse), mais
     // aucune page ne l'appelait : impossible pour un vendeur d'assigner un
     // livreur à ses propres commandes depuis son espace.
-    async function getAvailableLivreurs() {
+    // Livreurs disponibles pour une livraison (isAvailable + actifs).
+    // Nom distinct : un doublon « getAvailableLivreurs » écrasait la
+    // recherche de livreurs utilisée par la messagerie client.
+    async function getDeliveryLivreurs() {
         return await apiCall('/livreurs/available');
+    }
+
+    // Faire avancer une commande côté vendeur : confirmed -> processing -> shipped
+    async function updateSellerOrderStatus(orderId, status, note = '') {
+        return await apiCall(`/orders/${orderId}/status`, {
+            method: 'PUT',
+            body: JSON.stringify({ status, note })
+        });
     }
 
     async function assignLivreurToOrder(orderId, livreurId) {
@@ -1413,7 +1424,7 @@
         
         // Seller
         getSellerProfile, updateSellerProfile, getSellerStats, getSellerOrders, getSellerDashboard,
-        getAvailableLivreurs, assignLivreurToOrder,
+        getDeliveryLivreurs, assignLivreurToOrder, updateSellerOrderStatus,
         
         // Admin
         getAdminDashboard, getAdminUsers, updateUserStatus, adminDeleteUser, getSystemStats, getAllOrdersAdmin,

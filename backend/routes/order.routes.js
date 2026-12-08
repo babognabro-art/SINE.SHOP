@@ -12,6 +12,7 @@ const {
   getOrderGroup,
   cancelOrder,
   getSellerOrders,
+  updateSellerOrderStatus,
 } = require('../controllers/order.controller');
 
 router.use(protect);
@@ -21,6 +22,7 @@ router.put('/:orderId/confirm', confirmOrder);
 router.get('/:orderId/track', trackOrder);
 router.put('/:orderId/delivery', authorize('livreur', 'admin', 'superadmin'), updateDeliveryStatus);
 router.get('/', getOrders);
+router.put('/:orderId/status', authorize('seller', 'admin', 'superadmin'), updateSellerOrderStatus);
 router.get('/seller/orders', authorize('seller'), getSellerOrders);
 router.get('/group/:orderGroup', getOrderGroup);
 router.get('/:orderId/invoice', getOrderInvoice);

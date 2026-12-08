@@ -86,7 +86,12 @@ const assignLivreurToOrder = asyncHandler(async (req, res) => {
     throw new NotFoundError('Order not found');
   }
 
-  if (order.status !== 'pending' && order.status !== 'confirmed') {
+  // Un vendeur ne peut assigner un livreur qu'à SES commandes
+  if (req.user.role === 'seller' && String(order.seller) !== String(req.user.id)) {
+    throw new BadRequestError('Access denied');
+  }
+
+  if (!['pending', 'confirmed', 'processing'].includes(order.status)) {
     throw new BadRequestError('Order cannot be assigned');
   }
 

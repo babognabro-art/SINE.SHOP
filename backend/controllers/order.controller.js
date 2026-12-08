@@ -753,7 +753,85 @@ const getSellerOrders = asyncHandler(async (req, res) => {
   }, 'Seller orders retrieved successfully');
 });
 
+// =========================================================
+// CIRCUIT VENDEUR — faire avancer une commande
+// ---------------------------------------------------------
+// pending   -> confirmed   (paiement à la livraison, ou paiement reçu)
+// confirmed -> processing  (en préparation)
+// processing-> shipped     (remise au livreur / expédiée)
+// pending|confirmed -> cancelled (rupture, refus) — remet le stock
+// La livraison (shipped -> delivered) reste au livreur ou à l'admin.
+// =========================================================
+const SELLER_TRANSITIONS = {
+  pending: ['confirmed', 'cancelled'],
+  confirmed: ['processing', 'cancelled'],
+  processing: ['shipped'],
+};
+
+const STATUS_LABELS = {
+  confirmed: 'confirmée par le vendeur',
+  processing: 'en préparation',
+  shipped: 'expédiée',
+  cancelled: 'annulée par le vendeur',
+};
+
+const updateSellerOrderStatus = asyncHandler(async (req, res) => {
+  const { orderId } = req.params;
+  const { status, note } = req.body || {};
+
+  const order = await Order.findById(orderId)
+    .populate('user', 'firstName lastName email phone preferredLanguage');
+  if (!order) throw new NotFoundError('Order not found');
+
+  const isAdmin = ['admin', 'superadmin'].includes(req.user.role);
+  if (!isAdmin && String(order.seller) !== String(req.user.id)) {
+    throw new BadRequestError('Access denied');
+  }
+
+  const allowed = SELLER_TRANSITIONS[order.status] || [];
+  if (!allowed.includes(status)) {
+    throw new BadRequestError(`Transition impossible : ${order.status} -> ${status}`);
+  }
+
+  if (status === 'confirmed' && order.paymentStatus !== 'paid' && order.paymentMethod !== 'cash_on_delivery') {
+    throw new BadRequestError('Le paiement de cette commande n\'est pas encore validé');
+  }
+
+  if (status === 'cancelled') {
+    for (const item of order.items || []) {
+      if (item.product) {
+        await Product.findByIdAndUpdate(item.product, { $inc: { stock: item.quantity || 0 } });
+      }
+    }
+  }
+
+  order.status = status;
+  if (note) order.sellerNote = String(note).slice(0, 500);
+  await order.save();
+
+  SocketService.notifyOrderUpdate(order.user._id, order);
+
+  try {
+    await NotificationService.send({
+      userId: order.user._id,
+      type: { confirmed: 'order_confirmed', processing: 'delivery_update', shipped: 'order_shipped', cancelled: 'order_cancelled' }[status],
+      title: `Commande #${order.orderNumber || order._id} ${STATUS_LABELS[status]}`,
+      message: note ? String(note).slice(0, 200) : `Votre commande est maintenant ${STATUS_LABELS[status]}.`,
+      data: { orderId: order._id, orderNumber: order.orderNumber, link: `/commande?id=${order._id}` },
+      priority: status === 'cancelled' ? 'high' : 'medium',
+      channels: ['in_app', 'push'],
+      eventId: order._id,
+      eventModel: 'Order',
+    });
+  } catch (err) {
+    logger.error('Notification statut commande: ' + err.message);
+  }
+
+  sendSuccess(res, order, 'Order status updated');
+});
+
 module.exports = {
+  updateSellerOrderStatus,
   createOrder,
   confirmOrder,
   trackOrder,

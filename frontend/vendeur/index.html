@@ -1880,6 +1880,7 @@
                 <div><strong>Total :</strong> <span id="orderModalTotal">—</span></div>
             </div>
             <div id="orderModalItems" style="margin-bottom:1rem;"></div>
+            <div id="orderModalActions" style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.75rem;"></div>
             <button id="btnFermerModalOrder" style="width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;">Fermer</button>
         </div>
     </div>
@@ -3904,8 +3905,8 @@ document.querySelectorAll('.menu-link').forEach(link => {
             allConversations = messagesRes.status === 'fulfilled' ? (messagesRes.value.conversations || []) : [];
             currentKyc = kycRes.status === 'fulfilled' ? kycRes.value : null;
             sellerBalance = balanceRes.status === 'fulfilled' ? balanceRes.value : null;
-            sellerWithdrawals = withdrawalsRes.status === 'fulfilled' ? (withdrawalsRes.value || []) : [];
-            sellerDisputes = disputesRes.status === 'fulfilled' ? (disputesRes.value || []) : [];
+            sellerWithdrawals = withdrawalsRes.status === 'fulfilled' ? asList(withdrawalsRes.value, 'withdrawals') : [];
+            sellerDisputes = disputesRes.status === 'fulfilled' ? asList(disputesRes.value, 'disputes') : [];
 
             updateUI();
             renderKycStatus();
@@ -4166,7 +4167,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     <div class="card-item">
                         <span class="title">#${o.orderNumber || o._id}</span>
                         <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
-                        <span class="status status-${o.status || 'pending'}">${o.status || 'En attente'}</span>
+                        <span class="status status-${o.status || 'pending'}">${(typeof ORDER_STATUS_FR !== 'undefined' && ORDER_STATUS_FR[o.status]) || o.status || 'En attente'}</span>
                         <span class="price">${formatPrice(o.total || 0)}</span>
                         <button class="btn-detail" onclick="viewOrder('${o._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></button>
                     </div>
@@ -4317,7 +4318,109 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     </div>
                 `).join('') || '<p style="color:#94a3b8;font-size:0.85rem;">Aucun article détaillé.</p>';
 
+            renderOrderActions(order);
             document.getElementById('modalOrderOverlay').classList.add('open');
+        };
+
+        // ---------------------------------------------------------
+        // Circuit commande vendeur : confirmer -> préparer -> expédier,
+        // assigner un livreur, annuler (le stock est remis).
+        // ---------------------------------------------------------
+        // Normalise une réponse API en tableau ([...] ou { <clé>: [...] })
+        function asList(v, key) {
+            if (Array.isArray(v)) return v;
+            if (v && Array.isArray(v[key])) return v[key];
+            return [];
+        }
+
+        function escapeHtml(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        var ORDER_STATUS_FR = {
+            pending: 'En attente', confirmed: 'Confirmée', processing: 'En préparation',
+            shipped: 'Expédiée', delivered: 'Livrée', cancelled: 'Annulée', refunded: 'Remboursée'
+        };
+        const ORDER_NEXT_ACTIONS = {
+            pending: [{ status: 'confirmed', label: 'Confirmer la commande', icon: 'circle-check' },
+                      { status: 'cancelled', label: 'Refuser / annuler', icon: 'circle-x', danger: true }],
+            confirmed: [{ status: 'processing', label: 'Passer en préparation', icon: 'package' },
+                        { status: 'cancelled', label: 'Annuler', icon: 'circle-x', danger: true }],
+            processing: [{ status: 'shipped', label: 'Marquer comme expédiée', icon: 'truck' }]
+        };
+        const actionBtnStyle = 'width:100%;padding:0.6rem;border-radius:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:0.4rem;border:none;cursor:pointer;';
+
+        function renderOrderActions(order) {
+            const box = document.getElementById('orderModalActions');
+            if (!box) return;
+            document.getElementById('orderModalStatus').textContent = ORDER_STATUS_FR[order.status] || order.status || 'En attente';
+            const actions = ORDER_NEXT_ACTIONS[order.status] || [];
+            let html = actions.map(a => `
+                <button type="button" style="${actionBtnStyle}background:${a.danger ? '#fee2e2;color:#b91c1c' : '#1f6fe0;color:#fff'};"
+                    onclick="changeOrderStatus('${order._id}','${a.status}')">
+                    <svg class="si" aria-hidden="true"><use href="/icons.svg#i-${a.icon}"></use></svg>${a.label}
+                </button>`).join('');
+            if (['pending', 'confirmed', 'processing'].includes(order.status)) {
+                html += order.livreur
+                    ? `<p style="font-size:0.85rem;color:#16a34a;display:flex;gap:0.3rem;align-items:center;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg>Livreur assigné</p>`
+                    : `<div style="display:flex;gap:0.4rem;">
+                        <select id="orderLivreurSelect" style="flex:1;padding:0.5rem;border-radius:10px;border:1px solid #cbd5e1;"><option value="">Choisir un livreur…</option></select>
+                        <button type="button" style="padding:0.5rem 0.8rem;border-radius:10px;background:#06142b;color:#fff;border:none;font-weight:600;" onclick="assignOrderLivreur('${order._id}')">Assigner</button>
+                       </div>`;
+            }
+            box.innerHTML = html;
+            if (!order.livreur && document.getElementById('orderLivreurSelect')) loadLivreursForOrder();
+        }
+
+        async function loadLivreursForOrder() {
+            const sel = document.getElementById('orderLivreurSelect');
+            try {
+                const data = await window.SineAPI.getDeliveryLivreurs();
+                const list = Array.isArray(data) ? data : (data?.livreurs || data?.data || []);
+                if (!list.length) {
+                    sel.innerHTML = '<option value="">Aucun livreur disponible</option>';
+                    return;
+                }
+                sel.innerHTML = '<option value="">Choisir un livreur…</option>' + list.map(l =>
+                    `<option value="${l._id}">${escapeHtml(`${l.firstName || ''} ${l.lastName || ''}`.trim())}${l.vehicleType ? ' · ' + escapeHtml(l.vehicleType) : ''}</option>`).join('');
+            } catch (e) {
+                sel.innerHTML = '<option value="">Livreurs indisponibles</option>';
+            }
+        }
+
+        function replaceOrder(updated) {
+            if (!updated || !updated._id) return null;
+            const i = allOrders.findIndex(o => o._id === updated._id);
+            if (i === -1) return null;
+            // garder les champs peuplés (client, produits)
+            allOrders[i] = { ...allOrders[i], status: updated.status, livreur: updated.livreur, sellerNote: updated.sellerNote };
+            displayOrders(allOrders);
+            return allOrders[i];
+        }
+
+        window.changeOrderStatus = async function(id, status) {
+            if (status === 'cancelled' && !confirm('Annuler cette commande ? Le stock sera remis en vente.')) return;
+            try {
+                const res = await window.SineAPI.updateSellerOrderStatus(id, status);
+                const order = replaceOrder(res?.data || res) || allOrders.find(o => o._id === id);
+                if (order) { order.status = status; renderOrderActions(order); displayOrders(allOrders); }
+                showNotification('Commande ' + (ORDER_STATUS_FR[status] || status).toLowerCase() + '.', 'success');
+            } catch (e) {
+                showNotification(e.message || 'Impossible de mettre à jour la commande.', 'error');
+            }
+        };
+
+        window.assignOrderLivreur = async function(id) {
+            const livreurId = document.getElementById('orderLivreurSelect')?.value;
+            if (!livreurId) { showNotification('Choisissez un livreur.', 'error'); return; }
+            try {
+                const res = await window.SineAPI.assignLivreurToOrder(id, livreurId);
+                const order = replaceOrder(res?.data || res) || allOrders.find(o => o._id === id);
+                if (order) { order.livreur = order.livreur || livreurId; renderOrderActions(order); }
+                showNotification('Livreur assigné, il a été notifié.', 'success');
+            } catch (e) {
+                showNotification(e.message || "Impossible d'assigner ce livreur.", 'error');
+            }
         };
 
         document.getElementById('btnFermerModalOrder').addEventListener('click', function() {
@@ -4815,7 +4918,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     window.SineAPI.getSellerWithdrawals(),
                 ]);
                 sellerBalance = balanceRes.status === 'fulfilled' ? balanceRes.value : sellerBalance;
-                sellerWithdrawals = withdrawalsRes.status === 'fulfilled' ? (withdrawalsRes.value || []) : sellerWithdrawals;
+                sellerWithdrawals = withdrawalsRes.status === 'fulfilled' ? asList(withdrawalsRes.value, 'withdrawals') : sellerWithdrawals;
                 renderSellerBalance();
             } catch (error) {
                 showNotification('' + (error.message || 'Erreur lors de la demande de retrait.'), 'error');

@@ -1460,6 +1460,9 @@
                                 <button class="btn-secondary" onclick="window.toggleFavori('${id}');fermerModal();" style="grid-column:1/-1;">
                                     ${estFavori ? '<svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Retirer des favoris' : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Ajouter aux favoris'}
                                 </button>
+                                <button type="button" class="sine-report-link" onclick="window.reportContent('product', '${id}')" style="grid-column:1/-1;">
+                                    <svg class="si" aria-hidden="true"><use href="/icons.svg#i-flag"></use></svg> Signaler ce produit
+                                </button>
                             </div>
                         </div>
                     </div>

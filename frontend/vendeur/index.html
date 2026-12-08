@@ -4137,15 +4137,15 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
             container.innerHTML = products.map(p => {
                 const stock = p.stock || 0;
-                const statusClass = stock === 0 ? 'outofstock' : (p.isAvailable ? 'published' : 'draft');
-                const statusLabel = stock === 0 ? 'Rupture' : (p.isAvailable ? 'Publié' : 'Brouillon');
+                const statusClass = p.removedByModeration ? 'cancelled' : stock === 0 ? 'outofstock' : (p.isAvailable ? 'published' : 'draft');
+                const statusLabel = p.removedByModeration ? 'Retiré par la modération' : stock === 0 ? 'Rupture' : (p.isAvailable ? 'Publié' : 'Brouillon');
                 const sold = salesCountByProduct[p._id] || 0;
                 const prixFinal = (p.discountedPrice && p.discountedPrice < p.price) ? p.discountedPrice : (p.price || 0);
                 return `
                         <div class="card-item">
                             <span class="title">${p.name || 'Produit'}</span>
                             <span class="subtitle">Stock: ${stock} · <svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> ${sold} vendu${sold > 1 ? 's' : ''}</span>
-                            <span class="status status-${statusClass}">${statusLabel}</span>
+                            <span class="status status-${statusClass}"${p.moderationNote ? ` title="${escapeHtml(p.moderationNote)}"` : ''}>${statusLabel}</span>
                             <span class="price">${formatPrice(prixFinal)}</span>
                             <button class="btn-detail" onclick="editProduct('${p._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg></button>
                             <button onclick="deleteProduct('${p._id}')" style="color:#ef4444;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg></button>

@@ -473,10 +473,10 @@
         return await apiCall(`/reports${params}`);
     }
 
-    async function reviewReport(id, status, resolutionNote) {
+    async function reviewReport(id, status, resolutionNote, removeContent = false) {
         return await apiCall(`/reports/${id}/review`, {
             method: 'PUT',
-            body: JSON.stringify({ status, resolutionNote })
+            body: JSON.stringify({ status, resolutionNote, removeContent: !!removeContent })
         });
     }
 

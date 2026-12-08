@@ -71,6 +71,13 @@ const productSchema = new mongoose.Schema({
     type: Boolean,
     default: true,
   },
+  // Retiré par la modération à la suite d'un signalement : invisible au
+  // public, et le vendeur ne peut pas le remettre en ligne lui-même.
+  removedByModeration: {
+    type: Boolean,
+    default: false,
+  },
+  moderationNote: String,
   isFeatured: {
     type: Boolean,
     default: false,

@@ -260,7 +260,8 @@ const getProduct = asyncHandler(async (req, res) => {
         .populate('category', 'name slug icon description')
         .populate('seller', 'firstName lastName storeName storeLogo storeBanner');
 
-    if (!product) {
+    // Un produit retiré par la modération n'est plus consultable publiquement
+    if (!product || product.removedByModeration) {
         throw new NotFoundError('Product not found');
     }
 
@@ -306,6 +307,14 @@ const updateProduct = asyncHandler(async (req, res) => {
     }
 
     const { dimensions, category, ...rest } = req.body;
+
+    // Champs calculés ou réservés : jamais modifiables par le vendeur
+    const isStaff = ['admin', 'superadmin'].includes(req.user.role);
+    for (const field of ['seller', 'rating', 'numReviews', 'views', 'sales', 'removedByModeration', 'moderationNote', '_id', 'createdAt', 'updatedAt']) {
+        if (!isStaff || ['_id', 'createdAt', 'updatedAt', 'seller'].includes(field)) delete rest[field];
+    }
+    if (!isStaff) delete rest.isFeatured;
+    if (product.removedByModeration && !isStaff) rest.isAvailable = false;
 
     // Résoudre la nouvelle catégorie si elle est fournie
     if (category) {

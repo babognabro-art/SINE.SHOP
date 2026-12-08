@@ -588,6 +588,7 @@
                                     <td>
                                         ${r.status === 'pending' ? `
                                             <button onclick="window.traiterSignalement('${r._id}', 'reviewed')" style="color:#16a34a;font-size:0.78rem;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> Traiter</button>
+                                            ${['product', 'review', 'message'].includes(r.targetType) ? `<button onclick="window.traiterSignalement('${r._id}', 'reviewed', true)" style="color:#b45309;font-size:0.78rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye-off"></use></svg> Retirer le contenu</button>` : ''}
                                             <button onclick="window.traiterSignalement('${r._id}', 'dismissed')" style="color:#dc2626;font-size:0.78rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg> Rejeter</button>
                                         ` : ''}
                                     </td>
@@ -598,11 +599,12 @@
                 `;
             }
 
-            window.traiterSignalement = async function(id, status) {
-                const note = status === 'reviewed' ? (prompt('Note de résolution (optionnel) :', '') || '') : '';
+            window.traiterSignalement = async function(id, status, removeContent = false) {
+                if (removeContent && !confirm('Retirer ce contenu ? Il ne sera plus visible et son auteur sera prévenu.')) return;
+                const note = status === 'reviewed' ? (prompt(removeContent ? 'Motif du retrait (communiqué à l\'auteur) :' : 'Note de résolution (optionnel) :', '') || '') : '';
                 try {
-                    await window.SineAPI.reviewReport(id, status, note);
-                    showNotification(status === 'reviewed' ? 'Signalement traité.' : 'Signalement rejeté.', 'success');
+                    await window.SineAPI.reviewReport(id, status, note, removeContent);
+                    showNotification(removeContent ? 'Contenu retiré.' : status === 'reviewed' ? 'Signalement traité.' : 'Signalement rejeté.', 'success');
                     const reports = await window.SineAPI.getAllReports('pending');
                     afficherSignalements(reports);
                 } catch (error) {

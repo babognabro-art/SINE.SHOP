@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>L'application • SINE.SHOP</title>
+    <meta name="description" content="Installez SINE.SHOP sur votre téléphone : Android (APK) ou iPhone (écran d'accueil). Plein écran, notifications, connexion gardée.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0b1937">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/app/favicon-32.png">
+    <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SINE.SHOP">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/sine-app.js"></script>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js"></script>
+    <style>
+        :root { --navy:#06142b; --navy2:#0b1937; --blue:#72b6ff; --blue2:#1f6fe0; --red:#ff2d55; --line:rgba(114,182,255,.18); --muted:rgba(255,255,255,.68); }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { -webkit-text-size-adjust:100%; background:#06142b; }
+        body { min-height:100vh; min-height:100dvh; font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif; color:#fff;
+            background:#06142b radial-gradient(120% 900px at 30% 0%,#13306a 0%,#0b1937 45%,#06142b 100%) no-repeat; line-height:1.5;
+            padding-bottom:env(safe-area-inset-bottom); }
+        a { color:inherit; }
+        .top { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:760px; margin:0 auto;
+            padding:calc(14px + env(safe-area-inset-top)) 18px 14px; }
+        .wordmark { font-family:"Cormorant Garamond",Georgia,serif; font-weight:700; font-size:1.55rem; letter-spacing:2px; text-decoration:none; }
+        .wordmark span { color:var(--blue); } .wordmark b { color:var(--red); }
+        .top a.back { display:inline-flex; gap:6px; align-items:center; color:var(--muted); text-decoration:none; font-size:.92rem; }
+        main { max-width:760px; margin:0 auto; padding:6px 16px 56px; }
+        .hero { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; padding:26px 22px; border-radius:24px;
+            background:linear-gradient(135deg,rgba(31,111,224,.35),rgba(11,25,55,.6)); border:1px solid var(--line);
+            box-shadow:0 18px 40px rgba(0,0,0,.35); margin-bottom:16px; }
+        .hero h1 { font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(1.7rem,5vw,2.3rem); line-height:1.1; margin-bottom:8px; }
+        .hero p { color:var(--muted); }
+        .hero img { width:84px; height:84px; border-radius:22px; box-shadow:0 10px 26px rgba(0,0,0,.45); }
+        .card { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:20px; padding:20px; margin-bottom:14px; }
+        .card h2 { font-family:"Cormorant Garamond",Georgia,serif; font-size:1.35rem; margin-bottom:12px; display:flex; gap:8px; align-items:center; }
+        .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+        .tab { border:1px solid var(--line); background:transparent; color:#fff; font:inherit; font-weight:600; padding:9px 14px; border-radius:999px; cursor:pointer;
+            display:inline-flex; gap:6px; align-items:center; }
+        .tab[aria-selected="true"] { background:var(--blue2); border-color:var(--blue2); }
+        .btn { display:flex; width:100%; align-items:center; justify-content:center; gap:10px; padding:15px 20px; border-radius:16px; border:0; cursor:pointer;
+            font:inherit; font-size:1.05rem; font-weight:700; color:#fff; text-decoration:none; background:linear-gradient(135deg,#1f6fe0,#5f94dc);
+            box-shadow:0 10px 28px rgba(31,111,224,.4); }
+        .btn.outline { background:transparent; border:1px solid var(--line); box-shadow:none; font-size:.95rem; padding:12px 16px; }
+        .btn[disabled] { opacity:.5; cursor:default; }
+        .note { color:var(--muted); font-size:.88rem; margin-top:10px; }
+        .meta { display:flex; flex-wrap:wrap; gap:6px 14px; color:var(--muted); font-size:.85rem; margin-top:10px; }
+        code { word-break:break-all; font-size:.78rem; color:#cfe4ff; }
+        .steps { list-style:none; display:grid; gap:12px; }
+        .steps li { display:flex; gap:12px; align-items:flex-start; }
+        .steps li > span:first-child { flex:0 0 30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--blue2); font-weight:800; }
+        .steps b { color:#fff; }
+        .ok { padding:14px 16px; border-radius:14px; background:rgba(34,197,94,.14); border:1px solid rgba(34,197,94,.35); font-weight:600;
+            display:flex; gap:8px; align-items:center; }
+        details { margin-top:14px; border-top:1px dashed var(--line); padding-top:12px; }
+        summary { cursor:pointer; font-weight:600; }
+        .qr-row { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; }
+        .app-qr { width:150px; height:150px; border-radius:14px; background:#fff; padding:6px; display:block; }
+        .perks { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+        .perks div { padding:14px; border:1px solid var(--line); border-radius:14px; font-size:.9rem; color:var(--muted); }
+        .perks b { display:flex; gap:6px; align-items:center; color:#fff; margin-bottom:4px; }
+        @media (max-width:520px) {
+            .hero { grid-template-columns:1fr; text-align:center; } .hero img { margin:0 auto; order:-1; }
+            .qr-row { grid-template-columns:1fr; justify-items:center; text-align:center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <a class="wordmark" href="/">SINE.<span>SH</span><b>♡</b>P</a>
+        <a class="back" href="/"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chevron-left"></use></svg> Accueil</a>
+    </header>
+    <main>
+        <section class="hero">
+            <div>
+                <h1>L'application SINE.SHOP</h1>
+                <p>Toute la boutique dans une vraie appli : icône sur l'écran d'accueil, plein écran, notifications, et votre connexion gardée.</p>
+            </div>
+            <img src="/images/app/icon-192.png" alt="" width="84" height="84">
+        </section>
+
+        <section class="card">
+            <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg> Installer</h2>
+            <div id="install"></div>
+        </section>
+
+        <section class="card">
+            <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-sparkles"></use></svg> Ce que vous gagnez</h2>
+            <div class="perks">
+                <div><b><svg class="si" aria-hidden="true"><use href="/icons.svg#i-zap"></use></svg> Plus rapide</b>Ouverture instantanée, pages gardées en mémoire.</div>
+                <div><b><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bell"></use></svg> Notifications</b>Commandes, messages, livraisons.</div>
+                <div><b><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> Plein écran</b>Sans barre d'adresse, comme une appli du store.</div>
+                <div><b><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> Toujours connecté</b>Votre session reste ouverte sur cet appareil.</div>
+                <div><b><svg class="si" aria-hidden="true"><use href="/icons.svg#i-wifi-off"></use></svg> Hors ligne</b>Les pages déjà vues restent disponibles.</div>
+                <div><b><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield-check"></use></svg> Sûr</b>Même compte, mêmes protections que le site.</div>
+            </div>
+        </section>
+    </main>
+
+    <template id="qr-tpl"><svg class="app-qr" viewBox="0 0 33 33" role="img" aria-label="QR code vers la page d'installation de SINE.SHOP" shape-rendering="crispEdges"><rect width="33" height="33" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM30 15h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM17 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1z" fill="#06142b"/></svg></template>
+    <script>
+    (function () {
+        'use strict';
+        var root = document.getElementById('install');
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isAndroid = /Android/i.test(ua);
+        var app = window.SineApp || {};
+        var standalone = !!app.isStandalone || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        var forced = (new URLSearchParams(location.search).get('os') || '').toLowerCase();
+        var os = ['android', 'ios', 'desktop'].indexOf(forced) >= 0 ? forced : isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
+        var apk = null;          // frontend/downloads/app.json (tools/apk-info.js)
+        var PAGE = 'https://www.sineshophome.com/application';
+        var I = function (n) { return '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-' + n + '"></use></svg>'; };
+        var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+        function apkBlock() {
+            if (!apk) return '<p class="note">Le fichier APK sera disponible ici très bientôt.</p>';
+            return '<a class="btn" href="' + esc(apk.url) + '" download="SINE.SHOP.apk">' + I('download') + ' Télécharger l\'APK · v' + esc(apk.version) + ' · ' + String(apk.sizeMb).replace('.', ',') + ' Mo</a>' +
+                '<details open><summary>Comment installer le fichier APK ?</summary><ol class="steps" style="margin-top:12px">' +
+                '<li><span>1</span><span>Ouvrez le fichier téléchargé (notification, ou <b>Fichiers › Téléchargements</b>).</span></li>' +
+                '<li><span>2</span><span>Si Android le demande : <b>Paramètres › Autoriser cette source</b> pour votre navigateur, puis revenez.</span></li>' +
+                '<li><span>3</span><span>Touchez <b>Installer</b>, puis <b>Ouvrir</b>. Connectez-vous une fois : la session reste ouverte.</span></li></ol>' +
+                '<div class="meta"><span>Mise à jour : ' + esc(apk.updatedAt) + '</span><span>Android 7 ou plus récent</span></div>' +
+                '<p class="note">Empreinte SHA-256 du fichier officiel : <code>' + esc(apk.sha256) + '</code></p>' +
+                '<p class="note">Téléchargez l\'APK uniquement depuis cette page : SINE.SHOP ne l\'envoie jamais par WhatsApp ou SMS.</p></details>';
+        }
+        function iosSteps() {
+            return '<ol class="steps">' +
+                '<li><span>1</span><span>Ouvrez <b>sineshophome.com</b> dans <b>Safari</b>.</span></li>' +
+                '<li><span>2</span><span>Touchez le bouton <b>Partager</b> ' + I('share') + ' en bas de l\'écran.</span></li>' +
+                '<li><span>3</span><span>Choisissez <b>« Sur l\'écran d\'accueil »</b> (faites défiler si besoin).</span></li>' +
+                '<li><span>4</span><span>Touchez <b>Ajouter</b> : l\'icône SINE.SHOP apparaît. Ouvrez-la et connectez-vous une fois.</span></li></ol>' +
+                '<p class="note">Sur iPhone, Apple n\'autorise pas l\'installation d\'applis hors App Store : l\'écran d\'accueil est la voie officielle (plein écran, notifications à partir d\'iOS 16.4).</p>' +
+                (isIOS && !/Safari/.test(ua) || /CriOS|FxiOS|EdgiOS/.test(ua) ? '<p class="note"><b>Vous n\'êtes pas dans Safari :</b> copiez le lien de cette page et ouvrez-le dans Safari.</p>' : '');
+        }
+        function qrBlock() {
+            return '<div class="qr-row">' + document.getElementById('qr-tpl').innerHTML +
+                '<div><b>Scannez avec votre téléphone</b><p class="note">L\'appareil photo ouvre cette page : Android télécharge l\'appli, iPhone affiche le guide.</p>' +
+                '<button type="button" class="btn outline" data-share style="margin-top:10px">' + I('share') + ' Envoyer le lien</button></div></div>';
+        }
+
+        function paint() {
+            if (standalone) {
+                root.innerHTML = '<div class="ok">' + I('circle-check') + ' Vous utilisez déjà l\'application SINE.SHOP.</div>';
+                return;
+            }
+            var tabs = [['android', 'Android', 'smartphone'], ['ios', 'iPhone / iPad', 'apple'], ['desktop', 'Ordinateur', 'monitor']];
+            var html = '<div class="tabs" role="tablist">' + tabs.map(function (t) {
+                return '<button type="button" class="tab" role="tab" aria-selected="' + (t[0] === os) + '" data-os="' + t[0] + '">' + I(t[2]) + t[1] + '</button>';
+            }).join('') + '</div>';
+            if (os === 'android') {
+                html += isAndroid || forced === 'android' ? apkBlock() : '<p class="note" style="margin:0 0 12px">Ouvrez cette page sur votre téléphone Android avec le QR code :</p>' + qrBlock();
+                if (isAndroid && app.canInstall && app.canInstall()) {
+                    html += '<details><summary>Ou installer depuis Chrome (sans APK)</summary><button type="button" class="btn outline" data-install style="margin-top:12px">' + I('square-plus') + ' Ajouter à l\'écran d\'accueil</button></details>';
+                }
+            } else if (os === 'ios') {
+                html += iosSteps();
+                if (!isIOS) html += '<div style="margin-top:16px">' + qrBlock() + '</div>';
+            } else {
+                html += qrBlock();
+                html += app.canInstall && app.canInstall()
+                    ? '<button type="button" class="btn" data-install style="margin-top:14px">' + I('download') + ' Installer sur cet ordinateur</button>'
+                    : '<p class="note">Sur ordinateur, Chrome et Edge proposent aussi l\'installation : icône à droite de la barre d\'adresse.</p>';
+            }
+            root.innerHTML = html;
+            root.querySelectorAll('[data-os]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    os = b.getAttribute('data-os');
+                    var u = new URL(location.href); u.searchParams.set('os', os); history.replaceState(null, '', u);
+                    paint();
+                });
+            });
+            var inst = root.querySelector('[data-install]');
+            if (inst) inst.addEventListener('click', function () {
+                Promise.resolve(app.promptInstall && app.promptInstall()).then(function (r) { if (r === 'accepted') paint(); });
+            });
+            var share = root.querySelector('[data-share]');
+            if (share) share.addEventListener('click', function () {
+                if (navigator.share) { navigator.share({ title: 'SINE.SHOP', text: 'Installe l\'application SINE.SHOP :', url: PAGE }).catch(function () {}); return; }
+                (navigator.clipboard ? navigator.clipboard.writeText(PAGE) : Promise.reject()).then(function () {
+                    share.innerHTML = I('circle-check') + ' Lien copié';
+                }).catch(function () { window.prompt('Copiez ce lien :', PAGE); });
+            });
+        }
+
+        window.addEventListener('beforeinstallprompt', function () { setTimeout(paint, 0); });
+        window.addEventListener('appinstalled', function () { standalone = true; paint(); });
+        paint();
+        fetch('/downloads/app.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { if (d && d.android) { apk = d.android; paint(); } }).catch(function () {});
+    })();
+    </script>
+</body>
+</html>

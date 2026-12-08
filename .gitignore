@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+
+# Pages embarquées dans l'appli (générées par tools/build-app.js)
+app-www/

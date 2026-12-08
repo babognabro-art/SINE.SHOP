@@ -1,0 +1,10 @@
+{
+  "android": {
+    "url": "/downloads/sine-shop.apk",
+    "version": "1.0.0",
+    "versionCode": 1,
+    "sizeMb": 7.7,
+    "sha256": "53919c3a78ce1dd6d6ae22df71df813c12fc12d1b53773bf1b394fd997364162",
+    "updatedAt": "2026-12-08"
+  }
+}

@@ -904,6 +904,7 @@
                 <a href="/cgv">Conditions de vente</a>
                 <a href="/confidentialite">Confidentialité</a>
                 <a href="/cookies">Cookies</a>
+                <a href="/application">Application</a>
             </nav>
         </div>
     </footer>
@@ -1023,8 +1024,9 @@
 
                     document.getElementById('btnOpenApp').addEventListener('click', function() {
                         if (!storeReady) {
-                            // Application web installable (PWA) : ajout à l'écran d'accueil.
-                            if (app) app.promptInstall();
+                            // Pas encore dans les stores : page d'installation
+                            // (APK Android, guide « écran d'accueil » iPhone).
+                            window.location.href = '/application';
                             return;
                         }
                         let redirected = false;

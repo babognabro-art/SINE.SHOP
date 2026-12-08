@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 // =====================================================
 // PRESTATAIRES DE PAIEMENT — un seul document par prestataire, avec un
-// simple interrupteur `enabled`. Permet d'afficher "🔒 Indisponible" sur
+// simple interrupteur `enabled`. Permet d'afficher "Indisponible" sur
 // Orange/MTN dès maintenant sans construire leur intégration, puis de les
 // activer d'un clic depuis admin-finance.html dès que les clés API sont
 // obtenues — SANS jamais retoucher le code frontend ni redéployer.

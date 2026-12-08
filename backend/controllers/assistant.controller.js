@@ -119,7 +119,7 @@ const chat = asyncHandler(async (req, res) => {
       cartItems: fullContext.cart?.totalItems || 0,
       hasDelayedOrders: fullContext.orders.some(o => o.isDelayed)
     },
-    memory: memory.length > 0 ? '🧠 Je me souviens de vous' : null,
+    memory: memory.length > 0 ? 'Je me souviens de vous' : null,
     preferences: preferences.preferences || {}
   });
 });

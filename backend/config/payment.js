@@ -17,9 +17,9 @@ const CINETPAY_CHECK_URL = 'https://api-checkout.cinetpay.com/v2/payment/check';
 
 if (paymentConfig.apiKey && paymentConfig.siteId) {
   paymentEnabled = true;
-  console.log('✅ Payment service (CinetPay) initialized successfully');
+  console.log('Payment service (CinetPay) initialized successfully');
 } else {
-  console.log('⚠️  Payment service (CinetPay) disabled (no credentials)');
+  console.log(' Payment service (CinetPay) disabled (no credentials)');
 }
 
 const SUPPORTED_CURRENCIES = ['XOF', 'XAF', 'CDF', 'GNF', 'USD'];
@@ -32,7 +32,7 @@ const createPaymentIntent = async (amount, currency = 'XOF', metadata = {}) => {
   const transactionId = metadata.orderId ? `SINE_${metadata.orderId}_${Date.now()}` : `SINE_${Date.now()}`;
 
   if (!paymentEnabled) {
-    console.log(`💰 [MOCK] CinetPay intent: ${amount} ${currency}`);
+    console.log(`[MOCK] CinetPay intent: ${amount} ${currency}`);
     return {
       id: transactionId,
       amount,
@@ -77,7 +77,7 @@ const createPaymentIntent = async (amount, currency = 'XOF', metadata = {}) => {
       payment_token: data.data.payment_token,
     };
   } catch (error) {
-    console.error('❌ CinetPay payment intent error:', error.message);
+    console.error('CinetPay payment intent error:', error.message);
     throw error;
   }
 };
@@ -85,7 +85,7 @@ const createPaymentIntent = async (amount, currency = 'XOF', metadata = {}) => {
 // Vérifie le statut réel d'un paiement auprès de CinetPay.
 const confirmPaymentIntent = async (paymentIntentId) => {
   if (!paymentEnabled) {
-    console.log(`💰 [MOCK] Confirm CinetPay payment: ${paymentIntentId}`);
+    console.log(`[MOCK] Confirm CinetPay payment: ${paymentIntentId}`);
     return { id: paymentIntentId, status: 'succeeded', mock: true };
   }
 
@@ -115,7 +115,7 @@ const confirmPaymentIntent = async (paymentIntentId) => {
       raw: data.data,
     };
   } catch (error) {
-    console.error('❌ CinetPay confirmation error:', error.message);
+    console.error('CinetPay confirmation error:', error.message);
     throw error;
   }
 };
@@ -124,7 +124,7 @@ const confirmPaymentIntent = async (paymentIntentId) => {
 // une transaction non payée expire simplement de son côté. On marque juste
 // l'état localement.
 const cancelPaymentIntent = async (paymentIntentId) => {
-  console.log(`💰 [INFO] CinetPay n'a pas d'API d'annulation — statut marqué localement: ${paymentIntentId}`);
+  console.log(`[INFO] CinetPay n'a pas d'API d'annulation — statut marqué localement: ${paymentIntentId}`);
   return { id: paymentIntentId, status: 'canceled', note: 'Annulé localement uniquement (pas d\'API CinetPay pour ça).' };
 };
 
@@ -133,7 +133,7 @@ const cancelPaymentIntent = async (paymentIntentId) => {
 // tableau de bord CinetPay. On enregistre l'intention pour garder une trace,
 // sans prétendre qu'un vrai remboursement a été déclenché.
 const createRefund = async (paymentIntentId, amount = null) => {
-  console.warn(`⚠️  CinetPay ne fournit pas d'API de remboursement automatique. Remboursement à faire manuellement depuis le tableau de bord CinetPay pour la transaction ${paymentIntentId}.`);
+  console.warn(` CinetPay ne fournit pas d'API de remboursement automatique. Remboursement à faire manuellement depuis le tableau de bord CinetPay pour la transaction ${paymentIntentId}.`);
   return {
     id: `manual_refund_${Date.now()}`,
     paymentIntent: paymentIntentId,

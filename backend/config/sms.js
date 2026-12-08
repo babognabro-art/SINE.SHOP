@@ -28,11 +28,11 @@ const smsConfig = {
 if (smsConfig.apiKey && smsConfig.baseUrl) {
   smsEnabled = true;
 
-  console.log('✅ SMS service (Infobip) initialized successfully');
-  console.log(`📡 Infobip endpoint: https://${smsConfig.baseUrl}`);
-  console.log(`📨 Sender ID: ${smsConfig.from}`);
+  console.log('SMS service (Infobip) initialized successfully');
+  console.log(`Infobip endpoint: https://${smsConfig.baseUrl}`);
+  console.log(`Sender ID: ${smsConfig.from}`);
 } else {
-  console.log('⚠️ SMS service (Infobip) disabled — credentials missing');
+  console.log('SMS service (Infobip) disabled — credentials missing');
 }
 
 // ============================================================
@@ -45,8 +45,8 @@ const sendSMS = async (to, message) => {
   // ----------------------------------------------------------
 
   if (!smsEnabled) {
-    console.log(`📱 [MOCK] SMS vers : ${to}`);
-    console.log(`💬 [MOCK] Message : ${message}`);
+    console.log(`[MOCK] SMS vers : ${to}`);
+    console.log(`[MOCK] Message : ${message}`);
 
     return {
       success: true,
@@ -150,11 +150,11 @@ const sendSMS = async (to, message) => {
     }
 
     console.log(
-      `📱 SMS envoyé à ${to} — messageId: ${result?.messageId || 'N/A'}`
+      `SMS envoyé à ${to} — messageId: ${result?.messageId || 'N/A'}`
     );
 
     console.log(
-      `📊 Statut Infobip: ${
+      `Statut Infobip: ${
         result?.status?.name ||
         result?.status?.description ||
         'PENDING'
@@ -172,7 +172,7 @@ const sendSMS = async (to, message) => {
 
   } catch (error) {
     console.error(
-      `❌ Erreur envoi SMS vers ${to}:`,
+      `Erreur envoi SMS vers ${to}:`,
       error.message
     );
 

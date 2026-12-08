@@ -87,7 +87,7 @@ class AgenticService {
     if (context.cart && context.cart.items.length > 0) {
       suggestions.push({
         type: 'action',
-        label: '🛒 Finaliser ma commande',
+        label: 'Finaliser ma commande',
         action: 'checkout',
         params: { cartId: context.cart._id }
       });
@@ -96,7 +96,7 @@ class AgenticService {
     if (context.orders && context.orders.some(o => o.isDelayed)) {
       suggestions.push({
         type: 'action',
-        label: '📦 Suivre ma commande en retard',
+        label: 'Suivre ma commande en retard',
         action: 'track_order',
         params: { orderId: context.orders.find(o => o.isDelayed)?._id }
       });
@@ -105,7 +105,7 @@ class AgenticService {
     if (context.products && context.products.length === 0) {
       suggestions.push({
         type: 'action',
-        label: '📦 Publier mon premier produit',
+        label: 'Publier mon premier produit',
         action: 'publish_product',
         params: {}
       });
@@ -113,7 +113,7 @@ class AgenticService {
     
     suggestions.push({
       type: 'question',
-      label: '💬 Parler à un conseiller',
+      label: 'Parler à un conseiller',
       action: 'contact_support',
       params: {}
     });

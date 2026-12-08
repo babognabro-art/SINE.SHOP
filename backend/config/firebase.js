@@ -22,19 +22,19 @@ if (firebaseConfig.projectId && firebaseConfig.clientEmail && firebaseConfig.pri
     });
     
     firebaseEnabled = true;
-    console.log('✅ Firebase service initialized successfully');
+    console.log('Firebase service initialized successfully');
   } catch (error) {
-    console.log('⚠️  Firebase service initialization error:', error.message);
+    console.log(' Firebase service initialization error:', error.message);
     firebaseEnabled = false;
   }
 } else {
-  console.log('⚠️  Firebase service disabled (no credentials)');
+  console.log(' Firebase service disabled (no credentials)');
 }
 
 const sendPushNotification = async (deviceToken, title, body, data = {}) => {
   if (!firebaseEnabled || !firebaseApp) {
-    console.log(`📱 [MOCK] Push notification to: ${deviceToken}`);
-    console.log(`📱 [MOCK] Title: ${title}, Body: ${body}`);
+    console.log(`[MOCK] Push notification to: ${deviceToken}`);
+    console.log(`[MOCK] Title: ${title}, Body: ${body}`);
     return {
       success: true,
       mock: true,
@@ -56,17 +56,17 @@ const sendPushNotification = async (deviceToken, title, body, data = {}) => {
     };
 
     const response = await admin.messaging().send(message);
-    console.log(`📱 Push notification sent: ${response}`);
+    console.log(`Push notification sent: ${response}`);
     return response;
   } catch (error) {
-    console.error('❌ Push notification error:', error.message);
+    console.error('Push notification error:', error.message);
     throw error;
   }
 };
 
 const sendMulticastPush = async (deviceTokens, title, body, data = {}) => {
   if (!firebaseEnabled || !firebaseApp) {
-    console.log(`📱 [MOCK] Multicast push to ${deviceTokens.length} devices`);
+    console.log(`[MOCK] Multicast push to ${deviceTokens.length} devices`);
     return {
       success: true,
       mock: true,
@@ -88,10 +88,10 @@ const sendMulticastPush = async (deviceTokens, title, body, data = {}) => {
     };
 
     const response = await admin.messaging().sendEachForMulticast(message);
-    console.log(`📱 Multicast push sent: ${response.successCount} successes, ${response.failureCount} failures`);
+    console.log(`Multicast push sent: ${response.successCount} successes, ${response.failureCount} failures`);
     return response;
   } catch (error) {
-    console.error('❌ Multicast push error:', error.message);
+    console.error('Multicast push error:', error.message);
     throw error;
   }
 };

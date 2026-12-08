@@ -136,10 +136,10 @@ exports.requestPhoneVerification = asyncHandler(async (req, res) => {
 
   try {
     // =========================================================
-    // ✅ WHATSAPP PRIORITY — Envoi du code de vérification
+    // WHATSAPP PRIORITY — Envoi du code de vérification
     // =========================================================
     await SMSService.sendVerification(user.phone, code, user.firstName);
-    logger.info(`📱 Code de validation envoyé à ${user.phone} (WhatsApp prioritaire)`);
+    logger.info(`Code de validation envoyé à ${user.phone} (WhatsApp prioritaire)`);
   } catch (error) {
     logger.error('Error sending verification SMS/WhatsApp:', error);
     throw new BadRequestError('Impossible d\'envoyer le code de validation. Vérifiez le numéro ou réessayez.');

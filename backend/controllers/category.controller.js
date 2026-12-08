@@ -11,39 +11,39 @@ const { slugify } = require('../utils/slugify');
 function getCategoryIcon(slug) {
     const icons = {
         // Catégories principales
-        'vetements': '👕', 'chaussures': '👟', 'electronique': '📱',
-        'montres': '⌚', 'maison': '🏠', 'sport': '⚽',
-        'beaute': '💄', 'alimentation': '🍎', 'automobile': '🚗',
-        'livres': '📚', 'jeux': '🎮', 'service': '🛠️', 'autre': '📦',
+        'vetements': 'shirt', 'chaussures': 'footprints', 'electronique': 'smartphone',
+        'montres': 'watch', 'maison': 'house', 'sport': 'volleyball',
+        'beaute': 'sparkles', 'alimentation': 'apple', 'automobile': 'car',
+        'livres': 'book-open', 'jeux': 'gamepad-2', 'service': 'wrench', 'autre': 'package',
         // Alimentation & Boissons
-        'panini': '🥪', 'glace': '🍦', 'fastfood': '🍔', 'burger': '🍔',
-        'pizza': '🍕', 'sushi': '🍣', 'boulangerie': '🥖', 'patisserie': '🎂',
-        'boisson': '🥤', 'sandwich': '🥪', 'salade': '🥗', 'soupe': '🍲',
+        'panini': 'sandwich', 'glace': 'ice-cream-cone', 'fastfood': 'hamburger', 'burger': 'hamburger',
+        'pizza': 'pizza', 'sushi': 'fish', 'boulangerie': 'croissant', 'patisserie': 'cake',
+        'boisson': 'cup-soda', 'sandwich': 'sandwich', 'salade': 'salad', 'soupe': 'utensils',
         // Électronique & Accessoires
-        'smartphone': '📱', 'tablette': '📱', 'ordinateur': '💻',
-        'accessoire': '🔌', 'audio': '🎧', 'tv': '📺', 'photo': '📷',
-        'gaming': '🎮', 'console': '🕹️', 'casque': '🎧', 'enceinte': '🔊',
+        'smartphone': 'smartphone', 'tablette': 'smartphone', 'ordinateur': 'laptop',
+        'accessoire': 'plug', 'audio': 'headphones', 'tv': 'tv', 'photo': 'camera',
+        'gaming': 'gamepad-2', 'console': 'gamepad-2', 'casque': 'headphones', 'enceinte': 'volume-2',
         // Maison & Jardin
-        'decoration': '🖼️', 'mobilier': '🪑', 'cuisine': '🍳',
-        'linge': '🧺', 'jardin': '🌱', 'bricolage': '🔧', 'luminaires': '💡',
+        'decoration': 'image', 'mobilier': 'armchair', 'cuisine': 'egg-fried',
+        'linge': 'shopping-basket', 'jardin': 'leaf', 'bricolage': 'wrench', 'luminaires': 'lightbulb',
         // Sport & Loisirs
-        'football': '⚽', 'basketball': '🏀', 'tennis': '🎾',
-        'running': '🏃', 'fitness': '💪', 'velo': '🚴', 'natation': '🏊',
-        'yoga': '🧘', 'randonnee': '🥾', 'escalade': '🧗',
+        'football': 'volleyball', 'basketball': 'volleyball', 'tennis': 'circle-dot',
+        'running': 'person-standing', 'fitness': 'biceps-flexed', 'velo': 'bike', 'natation': 'waves',
+        'yoga': 'person-standing', 'randonnee': 'footprints', 'escalade': 'mountain',
         // Beauté & Soins
-        'soins': '🧴', 'maquillage': '💄', 'parfum': '🌹',
-        'ongles': '💅', 'cheveux': '💇', 'corps': '🧖',
+        'soins': 'spray-can', 'maquillage': 'sparkles', 'parfum': 'flower',
+        'ongles': 'sparkles', 'cheveux': 'scissors', 'corps': 'bath',
         // Livres & Culture
-        'roman': '📖', 'science': '🔬', 'scolaire': '📚',
-        'bd': '📚', 'manga': '📚', 'art': '🎨', 'musique': '🎵',
+        'roman': 'book-open', 'science': 'microscope', 'scolaire': 'book-open',
+        'bd': 'book-open', 'manga': 'book-open', 'art': 'palette', 'musique': 'music',
         // Automobile
-        'voiture': '🚗', 'moto': '🏍️', 'pieces': '🔧',
-        'accessoires': '🛠️', 'pneus': '🏁',
+        'voiture': 'car', 'moto': 'bike', 'pieces': 'wrench',
+        'accessoires': 'wrench', 'pneus': 'flag',
         // Autres
-        'formation': '📚', 'coaching': '👨‍🏫', 'consulting': '💼',
-        'freelance': '💻', 'artisanat': '🔧', 'divers': '📦'
+        'formation': 'book-open', 'coaching': 'user', 'consulting': 'briefcase',
+        'freelance': 'laptop', 'artisanat': 'wrench', 'divers': 'package'
     };
-    return icons[slug] || '📦';
+    return icons[slug] || 'package';
 }
 
 // =========================================================
@@ -88,7 +88,7 @@ async function resolveCategoryId(categoryInput) {
         category = await Category.create({
             name: categoryInput,
             slug: slug,
-            icon: '📦',
+            icon: 'package',
             isSystem: false,
             createdBy: null,
             order: 999
@@ -113,37 +113,37 @@ module.exports.getCategoryIcon = getCategoryIcon;
 // =========================================================
 const SYSTEM_CATEGORIES = [
     // Catégories principales
-    { name: 'Vêtements', slug: 'vetements', icon: '👕', order: 10 },
-    { name: 'Chaussures', slug: 'chaussures', icon: '👟', order: 20 },
-    { name: 'Électronique', slug: 'electronique', icon: '📱', order: 30 },
-    { name: 'Montres', slug: 'montres', icon: '⌚', order: 40 },
-    { name: 'Maison', slug: 'maison', icon: '🏠', order: 50 },
-    { name: 'Sport', slug: 'sport', icon: '⚽', order: 60 },
-    { name: 'Beauté', slug: 'beaute', icon: '💄', order: 70 },
-    { name: 'Alimentation', slug: 'alimentation', icon: '🍎', order: 80 },
-    { name: 'Automobile', slug: 'automobile', icon: '🚗', order: 90 },
-    { name: 'Livres', slug: 'livres', icon: '📚', order: 100 },
-    { name: 'Jeux', slug: 'jeux', icon: '🎮', order: 110 },
-    { name: 'Service', slug: 'service', icon: '🛠️', order: 120 },
-    { name: 'Autre', slug: 'autre', icon: '📦', order: 999 },
+    { name: 'Vêtements', slug: 'vetements', icon: 'shirt', order: 10 },
+    { name: 'Chaussures', slug: 'chaussures', icon: 'footprints', order: 20 },
+    { name: 'Électronique', slug: 'electronique', icon: 'smartphone', order: 30 },
+    { name: 'Montres', slug: 'montres', icon: 'watch', order: 40 },
+    { name: 'Maison', slug: 'maison', icon: 'house', order: 50 },
+    { name: 'Sport', slug: 'sport', icon: 'volleyball', order: 60 },
+    { name: 'Beauté', slug: 'beaute', icon: 'sparkles', order: 70 },
+    { name: 'Alimentation', slug: 'alimentation', icon: 'apple', order: 80 },
+    { name: 'Automobile', slug: 'automobile', icon: 'car', order: 90 },
+    { name: 'Livres', slug: 'livres', icon: 'book-open', order: 100 },
+    { name: 'Jeux', slug: 'jeux', icon: 'gamepad-2', order: 110 },
+    { name: 'Service', slug: 'service', icon: 'wrench', order: 120 },
+    { name: 'Autre', slug: 'autre', icon: 'package', order: 999 },
     
     // Alimentation & Boissons
-    { name: 'Panini', slug: 'panini', icon: '🥪', order: 81 },
-    { name: 'Burger', slug: 'burger', icon: '🍔', order: 82 },
-    { name: 'Pizza', slug: 'pizza', icon: '🍕', order: 83 },
-    { name: 'Glace', slug: 'glace', icon: '🍦', order: 84 },
-    { name: 'Sushi', slug: 'sushi', icon: '🍣', order: 85 },
-    { name: 'Fast Food', slug: 'fastfood', icon: '🍟', order: 86 },
-    { name: 'Boulangerie', slug: 'boulangerie', icon: '🥖', order: 87 },
-    { name: 'Pâtisserie', slug: 'patisserie', icon: '🎂', order: 88 },
-    { name: 'Boisson', slug: 'boisson', icon: '🥤', order: 89 },
+    { name: 'Panini', slug: 'panini', icon: 'sandwich', order: 81 },
+    { name: 'Burger', slug: 'burger', icon: 'hamburger', order: 82 },
+    { name: 'Pizza', slug: 'pizza', icon: 'pizza', order: 83 },
+    { name: 'Glace', slug: 'glace', icon: 'ice-cream-cone', order: 84 },
+    { name: 'Sushi', slug: 'sushi', icon: 'fish', order: 85 },
+    { name: 'Fast Food', slug: 'fastfood', icon: 'utensils', order: 86 },
+    { name: 'Boulangerie', slug: 'boulangerie', icon: 'croissant', order: 87 },
+    { name: 'Pâtisserie', slug: 'patisserie', icon: 'cake', order: 88 },
+    { name: 'Boisson', slug: 'boisson', icon: 'cup-soda', order: 89 },
     
     // Électronique & Accessoires
-    { name: 'Smartphone', slug: 'smartphone', icon: '📱', order: 31 },
-    { name: 'Tablette', slug: 'tablette', icon: '📱', order: 32 },
-    { name: 'Ordinateur', slug: 'ordinateur', icon: '💻', order: 33 },
-    { name: 'Accessoire', slug: 'accessoire', icon: '🔌', order: 34 },
-    { name: 'Audio', slug: 'audio', icon: '🎧', order: 35 },
+    { name: 'Smartphone', slug: 'smartphone', icon: 'smartphone', order: 31 },
+    { name: 'Tablette', slug: 'tablette', icon: 'smartphone', order: 32 },
+    { name: 'Ordinateur', slug: 'ordinateur', icon: 'laptop', order: 33 },
+    { name: 'Accessoire', slug: 'accessoire', icon: 'plug', order: 34 },
+    { name: 'Audio', slug: 'audio', icon: 'headphones', order: 35 },
 ];
 
 async function ensureSystemCategories() {
@@ -219,7 +219,7 @@ const createCategory = asyncHandler(async (req, res) => {
         name,
         slug: slug,
         description,
-        icon: icon || '📦',
+        icon: icon || 'package',
         parentCategory: isAdmin ? (parentCategory || null) : null,
         level: isAdmin && parentCategory ? 1 : 0,
         image,

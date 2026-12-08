@@ -98,7 +98,7 @@ class NotificationService {
       }
 
       // 6. Log
-      console.log(`📨 Notification sent to ${user.email}: ${type} via ${sentChannels.join(', ')}`);
+      console.log(`Notification sent to ${user.email}: ${type} via ${sentChannels.join(', ')}`);
 
       return {
         success: true,
@@ -108,7 +108,7 @@ class NotificationService {
       };
 
     } catch (error) {
-      console.error('❌ Notification error:', error);
+      console.error('Notification error:', error);
       return {
         success: false,
         error: error.message,
@@ -135,7 +135,7 @@ class NotificationService {
 
       return { success: true };
     } catch (error) {
-      console.error('❌ In-app notification error:', error);
+      console.error('In-app notification error:', error);
       return { success: false, error: error.message };
     }
   }
@@ -147,7 +147,7 @@ class NotificationService {
       // (config/mail.js), jamais MAIL_USER/nodemailer classique.
       const { mailEnabled } = require('../config/mail');
       if (!mailEnabled) {
-        console.log('📧 Email service disabled');
+        console.log('Email service disabled');
         return { success: false, error: 'Email service disabled' };
       }
 
@@ -166,7 +166,7 @@ class NotificationService {
 
       return { success: true };
     } catch (error) {
-      console.error('❌ Email error:', error);
+      console.error('Email error:', error);
       notification.emailError = error.message;
       await notification.save();
       return { success: false, error: error.message };
@@ -211,7 +211,7 @@ class NotificationService {
       <body>
         <div class="container">
           <div class="header">
-            <div class="logo">🛍️</div>
+            <div class="logo"></div>
             <h1>${appName}</h1>
             <p style="margin: 5px 0 0 0; opacity: 0.9;">${notification.type.replace('_', ' ').toUpperCase()}</p>
           </div>
@@ -265,7 +265,7 @@ class NotificationService {
       // Le projet utilise Infobip (config/sms.js), jamais Twilio.
       const { smsEnabled } = require('../config/sms');
       if (!smsEnabled) {
-        console.log('📱 SMS service disabled');
+        console.log('SMS service disabled');
         return { success: false, error: 'SMS service disabled' };
       }
 
@@ -282,7 +282,7 @@ class NotificationService {
 
       return { success: true };
     } catch (error) {
-      console.error('❌ SMS error:', error);
+      console.error('SMS error:', error);
       notification.smsError = error.message;
       await notification.save();
       return { success: false, error: error.message };
@@ -318,7 +318,7 @@ class NotificationService {
 
       return { success: true, result: pushResult };
     } catch (error) {
-      console.error('❌ Push error:', error);
+      console.error('Push error:', error);
       notification.pushError = error.message;
       await notification.save();
       return { success: false, error: error.message };
@@ -332,7 +332,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'welcome',
-      title: `Bienvenue sur ${process.env.APP_NAME || 'SINE.SHOP'} ! 🎉`,
+      title: `Bienvenue sur ${process.env.APP_NAME || 'SINE.SHOP'} ! `,
       message: `Nous sommes ravis de vous compter parmi nous. Découvrez notre sélection de produits !`,
       data: { action: 'explore' },
       priority: 'high',
@@ -371,7 +371,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'order_created',
-      title: `Commande #${order.orderNumber} créée ✅`,
+      title: `Commande #${order.orderNumber} créée `,
       message: `Votre commande a été créée avec succès. Montant : ${order.total} ${order.currency}`,
       data: { orderId: order._id, orderNumber: order.orderNumber, total: order.total },
       priority: 'high',
@@ -386,7 +386,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'order_confirmed',
-      title: `Commande #${order.orderNumber} confirmée ✅`,
+      title: `Commande #${order.orderNumber} confirmée `,
       message: `Votre paiement a été validé. Votre commande est en préparation.`,
       data: { orderId: order._id, orderNumber: order.orderNumber },
       priority: 'high',
@@ -401,7 +401,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'order_shipped',
-      title: `Commande #${order.orderNumber} expédiée 📦`,
+      title: `Commande #${order.orderNumber} expédiée `,
       message: `Votre commande est en route ! Livreur : ${livreur.firstName} ${livreur.lastName}`,
       data: { orderId: order._id, orderNumber: order.orderNumber, livreur: livreur._id },
       priority: 'high',
@@ -416,7 +416,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'order_delivered',
-      title: `Commande #${order.orderNumber} livrée 🎉`,
+      title: `Commande #${order.orderNumber} livrée `,
       message: `Votre commande a été livrée avec succès. Nous espérons que vous êtes satisfait !`,
       data: { orderId: order._id, orderNumber: order.orderNumber },
       priority: 'high',
@@ -431,7 +431,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'payment_success',
-      title: `Paiement de ${payment.amount} ${payment.currency} validé 💳`,
+      title: `Paiement de ${payment.amount} ${payment.currency} validé `,
       message: `Votre paiement a été effectué avec succès. Référence : ${payment.reference}`,
       data: { paymentId: payment._id, amount: payment.amount, reference: payment.reference },
       priority: 'high',
@@ -446,7 +446,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'cart_reminder',
-      title: `🛒 Vos articles vous attendent !`,
+      title: `Vos articles vous attendent !`,
       message: `Vous avez ${cart.items.length} article(s) dans votre panier. Ne les laissez pas passer !`,
       data: { cartItems: cart.items.length, action: 'view_cart' },
       priority: 'medium',
@@ -459,7 +459,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'promotion',
-      title: `🔥 Promotion exceptionnelle !`,
+      title: `Promotion exceptionnelle !`,
       message: `Découvrez ${products.length} produits en promotion pour vous !`,
       data: { products, action: 'view_promotions' },
       priority: 'medium',
@@ -472,7 +472,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'message',
-      title: `💬 Nouveau message de ${sender.firstName} ${sender.lastName}`,
+      title: `Nouveau message de ${sender.firstName} ${sender.lastName}`,
       message: message.content.substring(0, 100) + (message.content.length > 100 ? '...' : ''),
       data: { messageId: message._id, sender: sender._id },
       priority: 'medium',
@@ -485,7 +485,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'delivery_update',
-      title: `📍 Mise à jour livraison #${order.orderNumber}`,
+      title: `Mise à jour livraison #${order.orderNumber}`,
       message: `Votre livreur est à ${location.distance} de votre adresse. Arrivée estimée : ${location.eta}`,
       data: { orderId: order._id, location },
       priority: 'high',
@@ -500,7 +500,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'security',
-      title: `🔒 Alerte de sécurité`,
+      title: `Alerte de sécurité`,
       message: alert.message,
       data: alert.data || {},
       priority: 'critical',
@@ -513,7 +513,7 @@ class NotificationService {
     return await this.send({
       userId: admin._id,
       type: 'fraud_alert',
-      title: `🚨 ALERTE FRAUDE DÉTECTÉE !`,
+      title: `ALERTE FRAUDE DÉTECTÉE !`,
       message: `Commande suspecte détectée. Score : ${alert.score}. ${alert.reasons.join(', ')}`,
       data: alert,
       priority: 'critical',
@@ -526,7 +526,7 @@ class NotificationService {
     return await this.send({
       userId: user._id,
       type: 'reservation',
-      title: `✅ Réservation confirmée`,
+      title: `Réservation confirmée`,
       message: `Votre réservation du ${new Date(reservation.startDate).toLocaleDateString()} est confirmée.`,
       data: { reservationId: reservation._id },
       priority: 'high',

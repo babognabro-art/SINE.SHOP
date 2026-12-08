@@ -16,18 +16,18 @@ if (cloudinaryConfig.cloudName && cloudinaryConfig.apiKey && cloudinaryConfig.ap
       api_secret: cloudinaryConfig.apiSecret,
     });
     cloudinaryEnabled = true;
-    console.log('✅ Cloudinary service initialized successfully');
+    console.log('Cloudinary service initialized successfully');
   } catch (error) {
-    console.log('⚠️  Cloudinary service initialization error:', error.message);
+    console.log(' Cloudinary service initialization error:', error.message);
     cloudinaryEnabled = false;
   }
 } else {
-  console.log('⚠️  Cloudinary service disabled (no credentials)');
+  console.log(' Cloudinary service disabled (no credentials)');
 }
 
 const uploadImage = async (file, options = {}) => {
   if (!cloudinaryEnabled) {
-    console.log(`📁 [MOCK] Upload to cloudinary: ${file}`);
+    console.log(`[MOCK] Upload to cloudinary: ${file}`);
     return {
       secure_url: `https://example.com/mock/${Date.now()}.jpg`,
       public_id: `mock_${Date.now()}`,
@@ -44,7 +44,7 @@ const uploadImage = async (file, options = {}) => {
     });
     return result;
   } catch (error) {
-    console.error('❌ Cloudinary upload error:', error.message);
+    console.error('Cloudinary upload error:', error.message);
     throw error;
   }
 };
@@ -60,7 +60,7 @@ const uploadMultipleImages = async (files, options = {}) => {
 
 const deleteImage = async (publicId) => {
   if (!cloudinaryEnabled) {
-    console.log(`🗑️ [MOCK] Delete: ${publicId}`);
+    console.log(`[MOCK] Delete: ${publicId}`);
     return { success: true, mock: true };
   }
 
@@ -68,7 +68,7 @@ const deleteImage = async (publicId) => {
     const result = await cloudinary.uploader.destroy(publicId);
     return result;
   } catch (error) {
-    console.error('❌ Cloudinary delete error:', error.message);
+    console.error('Cloudinary delete error:', error.message);
     throw error;
   }
 };
@@ -94,7 +94,7 @@ const getOptimizedUrl = (publicId, options = {}) => {
       ...options,
     });
   } catch (error) {
-    console.error('❌ Cloudinary URL generation error:', error.message);
+    console.error('Cloudinary URL generation error:', error.message);
     return publicId;
   }
 };

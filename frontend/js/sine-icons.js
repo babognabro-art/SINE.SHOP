@@ -107,7 +107,18 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  window.SineIcons = { scan: scan, svg: svg, strip: plain };
+  // Valeur d'icône venant de l'API (ex: catégorie) : nom d'icône du sprite
+  // ("shirt") ou ancien emoji en base — renvoie du HTML sûr dans les deux cas.
+  function html(value, fallback) {
+    var v = (value == null ? '' : String(value)).trim();
+    if (!v) return window.SineIcon(fallback || 'package');
+    if (/^[a-z0-9-]{2,40}$/.test(v)) return window.SineIcon(v);
+    var m = v.match(RE); RE.lastIndex = 0;
+    var r = m && resolve(m[0]);
+    if (r && r.icon) return window.SineIcon(r.icon, r.v);
+    return window.SineIcon(fallback || 'package');
+  }
+  window.SineIcons = { scan: scan, svg: svg, strip: plain, html: html };
   window.SineIcon = function (name, variant) {
     return '<svg class="si' + (variant ? ' si-' + variant : '') + '" aria-hidden="true"><use href="' + SPRITE + '#i-' + name + '"></use></svg>';
   };

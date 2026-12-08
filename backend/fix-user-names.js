@@ -1,12 +1,12 @@
 // fix-user-names.js
-// ⚠️ À exécuter une seule fois pour corriger les noms des utilisateurs Firebase
+// À exécuter une seule fois pour corriger les noms des utilisateurs Firebase
 
 // Charge les variables d'environnement depuis .env
 require('dotenv').config();
 
 const mongoose = require('mongoose');
 
-// 🔐 Utilise la variable d'environnement (NE PAS METTRE LE CODE EN DUR ICI)
+// Utilise la variable d'environnement (NE PAS METTRE LE CODE EN DUR ICI)
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/sineshop';
 
 // Définition du schéma User (au cas où le chemin d'importation pose problème)
@@ -27,7 +27,7 @@ async function fixUserNames() {
             useNewUrlParser: true,
             useUnifiedTopology: true
         });
-        console.log('✅ Connecté à MongoDB');
+        console.log('Connecté à MongoDB');
 
         // Trouve tous les utilisateurs avec le nom générique
         const users = await User.find({
@@ -36,10 +36,10 @@ async function fixUserNames() {
             firebaseUid: { $exists: true } // Seulement les comptes Google/Facebook
         });
 
-        console.log(`📊 ${users.length} utilisateurs à corriger...`);
+        console.log(`${users.length} utilisateurs à corriger...`);
 
         if (users.length === 0) {
-            console.log('ℹ️ Aucun utilisateur à corriger.');
+            console.log('Aucun utilisateur à corriger.');
             process.exit(0);
         }
 
@@ -61,15 +61,15 @@ async function fixUserNames() {
                 
                 await user.save();
                 count++;
-                console.log(`✅ ${count}. ${user.email} → ${user.firstName} ${user.lastName}`);
+                console.log(`${count}. ${user.email} → ${user.firstName} ${user.lastName}`);
             }
         }
 
-        console.log(`\n✅ ${count} utilisateurs mis à jour avec succès !`);
+        console.log(`\n${count} utilisateurs mis à jour avec succès !`);
         process.exit(0);
 
     } catch (error) {
-        console.error('❌ Erreur:', error);
+        console.error('Erreur:', error);
         process.exit(1);
     }
 }

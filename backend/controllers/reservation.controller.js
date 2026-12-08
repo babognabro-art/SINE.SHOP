@@ -75,7 +75,7 @@ const createReservation = asyncHandler(async (req, res) => {
     await NotificationService.send({
       userId: product.seller,
       type: 'reservation_created',
-      title: `📅 Nouvelle réservation`,
+      title: `Nouvelle réservation`,
       message: `${req.user.firstName} ${req.user.lastName} a réservé ${quantity} × ${product.name}.`,
       data: { reservationId: reservation._id, link: '/vendeur?section=reservations' },
       priority: 'high',
@@ -185,11 +185,11 @@ const updateReservationStatus = asyncHandler(async (req, res) => {
   // création : sans ça, un client absent au moment exact du changement de
   // statut ne le voyait jamais nulle part ensuite).
   try {
-    const statusLabels = { confirmed: 'confirmée ✅', cancelled: 'annulée ❌', completed: 'terminée 🎉', pending: 'en attente' };
+    const statusLabels = { confirmed: 'confirmée ', cancelled: 'annulée ', completed: 'terminée ', pending: 'en attente' };
     await NotificationService.send({
       userId: reservation.user,
       type: 'reservation_created',
-      title: `📅 Réservation ${statusLabels[status] || status}`,
+      title: `Réservation ${statusLabels[status] || status}`,
       message: `Votre réservation pour ${product.name} est désormais ${statusLabels[status] || status}.`,
       data: { reservationId: reservation._id, link: '/client?section=reservations' },
       priority: 'high',

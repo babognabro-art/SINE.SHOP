@@ -27,10 +27,10 @@ const initializeSocket = (server) => {
     registerSocketHandlers(io);
 
     socketEnabled = true;
-    console.log('✅ Socket.io initialized successfully');
+    console.log('Socket.io initialized successfully');
     return io;
   } catch (error) {
-    console.log('⚠️  Socket.io initialization error:', error.message);
+    console.log(' Socket.io initialization error:', error.message);
     socketEnabled = false;
     return null;
   }

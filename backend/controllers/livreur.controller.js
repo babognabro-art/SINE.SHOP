@@ -128,7 +128,7 @@ const assignLivreurToOrder = asyncHandler(async (req, res) => {
     await NotificationService.send({
       userId: livreurId,
       type: 'delivery_update',
-      title: `🚚 Nouvelle livraison à prendre en charge`,
+      title: `Nouvelle livraison à prendre en charge`,
       message: `Commande #${order.orderNumber || order._id} — ${order.total} ${order.currency}. Rendez-vous chez le vendeur pour la récupérer.`,
       data: { orderId: order._id, orderNumber: order.orderNumber, link: '/livreur?section=livraisons' },
       priority: 'high',
@@ -144,7 +144,7 @@ const assignLivreurToOrder = asyncHandler(async (req, res) => {
 });
 
 // Met à jour le statut d'une livraison — appelée par livreur.html à chaque
-// étape (📦 Livrer, etc.). Alignée sur la version plus complète de
+// étape (Livrer, etc.). Alignée sur la version plus complète de
 // order.controller.js:updateDeliveryStatus (email + SMS au client à chaque
 // étape clé) : jusqu'ici cette version-ci ne notifiait le client par
 // AUCUN canal, silencieusement — le client ne savait jamais que sa
@@ -209,7 +209,7 @@ const updateDeliveryStatus = asyncHandler(async (req, res) => {
       await NotificationService.send({
         userId: order.user._id,
         type: status === 'shipped' ? 'order_shipped' : 'order_delivered',
-        title: status === 'shipped' ? `Commande #${order.orderNumber} expédiée 📦` : `Commande #${order.orderNumber} livrée 🎉`,
+        title: status === 'shipped' ? `Commande #${order.orderNumber} expédiée ` : `Commande #${order.orderNumber} livrée `,
         message: status === 'shipped' ? 'Votre commande est en route !' : 'Votre commande a été livrée avec succès.',
         data: { orderId: order._id, orderNumber: order.orderNumber },
         priority: 'high',

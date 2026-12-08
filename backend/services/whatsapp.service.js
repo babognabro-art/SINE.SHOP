@@ -15,21 +15,21 @@ const AIService = require('./ai.service');
 const { sendWhatsAppText } = require('../config/whatsapp');
 const logger = require('../utils/logger');
 
-const WELCOME_MESSAGE = `👋 Bonjour et bienvenue chez SINE.SHOP !
+const WELCOME_MESSAGE = `Bonjour et bienvenue chez SINE.SHOP !
 
 Je ne retrouve pas de compte SINE.SHOP associé à ce numéro WhatsApp.
 
 Pour que je puisse vous aider avec vos commandes, réservations ou questions, connectez-vous ou créez un compte sur :
-👉 https://www.sineshophome.com
+https://www.sineshophome.com
 
-Une fois votre compte relié à ce numéro, je pourrai vous répondre personnellement ici même. 😊`;
+Une fois votre compte relié à ce numéro, je pourrai vous répondre personnellement ici même. `;
 
 // Traite un message WhatsApp entrant — identifie l'expéditeur, obtient une
 // réponse (IA si compte connu, accueil générique sinon), et la renvoie.
 // Ne lève jamais d'exception vers l'appelant (le webhook) — une erreur ici
 // ne doit jamais faire échouer l'accusé de réception à Infobip.
 async function handleIncomingMessage(from, text) {
-  logger.info(`📱 WhatsApp incoming message — From: ${from} — Message: ${text}`);
+  logger.info(`WhatsApp incoming message — From: ${from} — Message: ${text}`);
 
   try {
     const identifierQuery = buildIdentifierQuery(from);

@@ -17,7 +17,7 @@ router.get('/seller/:sellerId', getSellerProducts);
 router.get('/:id', getProduct);
 
 // Routes protégées
-// 🔴 'superadmin' manquait sur les 3 routes ci-dessous — authorize() n'a
+// 'superadmin' manquait sur les 3 routes ci-dessous — authorize() n'a
 // AUCUN passe-droit automatique pour superadmin (vérifié dans
 // auth.middleware.js), donc même le rôle le plus élevé ne pouvait pas
 // créer/modifier/supprimer un produit via ces routes tant qu'il n'était

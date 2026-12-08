@@ -59,7 +59,7 @@ const createProduct = asyncHandler(async (req, res) => {
         throw new BadRequestError('Tous les champs obligatoires doivent être remplis');
     }
 
-    // ✅ RÉSOUD LA CATÉGORIE avec la fonction améliorée
+    // RÉSOUD LA CATÉGORIE avec la fonction améliorée
     const categoryId = await resolveCategoryId(category);
     if (!categoryId) {
         throw new NotFoundError('Catégorie non trouvée ou invalide');

@@ -13,7 +13,7 @@ const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'sine_shop_refresh_
 const JWT_EXPIRE = process.env.JWT_EXPIRE || '30d';
 
 if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || !process.env.JWT_REFRESH_SECRET)) {
-  console.error('❌ ERREUR FATALE : JWT_SECRET et/ou JWT_REFRESH_SECRET ne sont pas définis en production.');
+  console.error('ERREUR FATALE : JWT_SECRET et/ou JWT_REFRESH_SECRET ne sont pas définis en production.');
   console.error('   L\'application refuse de démarrer avec le secret par défaut (visible dans le code source) —');
   console.error('   n\'importe qui pourrait forger un token admin valide. Définissez ces variables sur Render.');
   process.exit(1);

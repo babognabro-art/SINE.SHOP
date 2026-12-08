@@ -1,7 +1,7 @@
 const { ApiError } = require('../utils/ApiError');
 
 const errorHandler = (err, req, res, next) => {
-  console.error('❌ Error:', err);
+  console.error('Error:', err);
 
   // Erreur API personnalisée
   if (err instanceof ApiError) {
@@ -87,7 +87,7 @@ const errorHandler = (err, req, res, next) => {
   const statusCode = err.statusCode || 500;
   const message = err.message || 'Internal server error';
   
-  console.error('💥 Unhandled error:', err.stack);
+  console.error('Unhandled error:', err.stack);
   
   res.status(statusCode).json({
     success: false,

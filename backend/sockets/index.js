@@ -33,7 +33,7 @@ module.exports = (io) => {
 
     io.on('connection', (socket) => {
         const userId = socket.userId;
-        logger.info(`🔌 Socket connecté: ${userId}`);
+        logger.info(`Socket connecté: ${userId}`);
 
         // Room personnelle — utilisée par SocketService (config/socket.js)
         // pour cibler cet utilisateur depuis n'importe quel contrôleur
@@ -78,7 +78,7 @@ module.exports = (io) => {
                 socketId: socket.id
             });
             
-            logger.info(`📢 ${userId} a rejoint la salle ${roomId}`);
+            logger.info(`${userId} a rejoint la salle ${roomId}`);
         });
 
         // =============================================
@@ -93,7 +93,7 @@ module.exports = (io) => {
                 }
             }
             socket.to(roomId).emit('user-left', { userId });
-            logger.info(`📢 ${userId} a quitté la salle ${roomId}`);
+            logger.info(`${userId} a quitté la salle ${roomId}`);
         });
 
         // =============================================
@@ -112,7 +112,7 @@ module.exports = (io) => {
                 timestamp: new Date().toISOString()
             };
             io.to(roomId).emit('new-message', msg);
-            logger.info(`💬 Message dans ${roomId}: ${message}`);
+            logger.info(`Message dans ${roomId}: ${message}`);
         });
 
         // =============================================
@@ -141,7 +141,7 @@ module.exports = (io) => {
                 timestamp: new Date().toISOString()
             });
 
-            logger.info(`📞 Appel vocal ${userId} → ${targetUserId}`);
+            logger.info(`Appel vocal ${userId} → ${targetUserId}`);
         });
 
         // =============================================
@@ -164,7 +164,7 @@ module.exports = (io) => {
             io.to(callerSocket.socketId).emit('call-connected', { callId });
             socket.emit('call-connected', { callId });
 
-            logger.info(`📞 Appel accepté: ${callId}`);
+            logger.info(`Appel accepté: ${callId}`);
         });
 
         // =============================================
@@ -180,7 +180,7 @@ module.exports = (io) => {
             }
 
             callSessions.delete(callId);
-            logger.info(`📞 Appel refusé: ${callId}`);
+            logger.info(`Appel refusé: ${callId}`);
         });
 
         // =============================================
@@ -201,7 +201,7 @@ module.exports = (io) => {
             }
 
             callSessions.delete(callId);
-            logger.info(`📞 Appel terminé: ${callId}`);
+            logger.info(`Appel terminé: ${callId}`);
         });
 
         // =============================================
@@ -277,7 +277,7 @@ module.exports = (io) => {
         // 13. DÉCONNEXION
         // =============================================
         socket.on('disconnect', () => {
-            logger.info(`🔌 Socket déconnecté: ${userId}`);
+            logger.info(`Socket déconnecté: ${userId}`);
             
             // Supprimer l'utilisateur des salons
             for (const [roomId, users] of activeRooms) {

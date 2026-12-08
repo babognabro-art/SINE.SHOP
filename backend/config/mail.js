@@ -25,19 +25,19 @@ let mailConfig = {
 const BREVO_TEMPLATE_ID = process.env.BREVO_TEMPLATE_ID ? parseInt(process.env.BREVO_TEMPLATE_ID, 10) : null;
 
 if (process.env.BREVO_TEMPLATE_ID && !BREVO_TEMPLATE_ID) {
-  console.warn("⚠️ BREVO_TEMPLATE_ID est présent mais invalide. Utilisez uniquement l'ID numérique du template Brevo.");
+  console.warn("BREVO_TEMPLATE_ID est présent mais invalide. Utilisez uniquement l'ID numérique du template Brevo.");
 }
 
 const BREVO_SEND_URL = 'https://api.brevo.com/v3/smtp/email';
 
 if (mailConfig.apiKey) {
   mailEnabled = true;
-  console.log('✅ Mail service (Brevo) initialized successfully');
+  console.log('Mail service (Brevo) initialized successfully');
   console.log(BREVO_TEMPLATE_ID
-    ? `📧 Mode template Brevo actif (templateId=${BREVO_TEMPLATE_ID})`
-    : '📧 Mode HTML interne actif (BREVO_TEMPLATE_ID non défini)');
+    ? `Mode template Brevo actif (templateId=${BREVO_TEMPLATE_ID})`
+    : 'Mode HTML interne actif (BREVO_TEMPLATE_ID non défini)');
 } else {
-  console.log('⚠️  Mail service (Brevo) disabled (no credentials)');
+  console.log(' Mail service (Brevo) disabled (no credentials)');
 }
 
 // Indique au reste du backend quel mode est actif — utilisé par
@@ -48,8 +48,8 @@ const isTemplateModeEnabled = () => !!BREVO_TEMPLATE_ID;
 // tant que BREVO_TEMPLATE_ID n'est pas configuré).
 const sendMail = async (to, subject, html, from = mailConfig.fromEmail, fromName = mailConfig.fromName) => {
   if (!mailEnabled) {
-    console.log(`📧 [MOCK] Email to: ${to}, Subject: ${subject}`);
-    console.log(`📧 [MOCK] HTML: ${html ? html.substring(0, 100) + '...' : 'No HTML'}`);
+    console.log(`[MOCK] Email to: ${to}, Subject: ${subject}`);
+    console.log(`[MOCK] HTML: ${html ? html.substring(0, 100) + '...' : 'No HTML'}`);
     return {
       success: true,
       mock: true,
@@ -81,10 +81,10 @@ const sendMail = async (to, subject, html, from = mailConfig.fromEmail, fromName
       throw new Error(data.message || 'Erreur lors de l\'envoi de l\'email via Brevo');
     }
 
-    console.log(`📧 Email envoyé à ${to} (Brevo messageId: ${data.messageId})`);
+    console.log(`Email envoyé à ${to} (Brevo messageId: ${data.messageId})`);
     return data;
   } catch (error) {
-    console.error('❌ Email sending error:', error.message);
+    console.error('Email sending error:', error.message);
     throw error;
   }
 };
@@ -95,8 +95,8 @@ const sendMail = async (to, subject, html, from = mailConfig.fromEmail, fromName
 // même si le template a lui aussi un objet par défaut.
 const sendTemplateMail = async (to, params, from = mailConfig.fromEmail, fromName = mailConfig.fromName, subject) => {
   if (!mailEnabled) {
-    console.log(`📧 [MOCK] Template email to: ${to}, Subject: ${subject}`);
-    console.log(`📧 [MOCK] Params:`, params);
+    console.log(`[MOCK] Template email to: ${to}, Subject: ${subject}`);
+    console.log(`[MOCK] Params:`, params);
     return {
       success: true,
       mock: true,
@@ -130,14 +130,14 @@ const sendTemplateMail = async (to, params, from = mailConfig.fromEmail, fromNam
     const data = await response.json();
 
         if (!response.ok) {
-      console.error(`❌ Brevo a refusé l'envoi via template (HTTP ${response.status}) — réponse complète :`, JSON.stringify(data));
+      console.error(`Brevo a refusé l'envoi via template (HTTP ${response.status}) — réponse complète :`, JSON.stringify(data));
       throw new Error(data.message || `Erreur Brevo (HTTP ${response.status}) — voir les logs pour le détail complet.`);
     }
 
-    console.log(`📧 Email (template) envoyé à ${to} (Brevo messageId: ${data.messageId})`);
+    console.log(`Email (template) envoyé à ${to} (Brevo messageId: ${data.messageId})`);
     return data;
   } catch (error) {
-    console.error('❌ Template email sending error:', error.message);
+    console.error('Template email sending error:', error.message);
     throw error;
   }
 };

@@ -9,7 +9,7 @@ const logger = require('../utils/logger');
 // template Brevo hébergé (params) ; sinon, envoie le HTML généré en interne
 // (comportement historique, toujours disponible en repli).
 //
-// 🔴 Filet de sécurité ajouté — avant, si l'envoi via le template Brevo
+// Filet de sécurité ajouté — avant, si l'envoi via le template Brevo
 // échouait (mauvais ID, template supprimé/dépublié côté Brevo, erreur de
 // correspondance de variables...), l'exception remontait telle quelle et
 // l'email n'était JAMAIS envoyé, sans que l'utilisateur ne voie la moindre
@@ -224,10 +224,10 @@ class EmailService {
     // Liens signés sur notre propre domaine (voir adminApplication.controller.js)
     // — le clic ouvre le document directement, jamais l'URL Cloudinary brute.
     const docLinks = [];
-    if (application.cvUrl) docLinks.push(`<a href="${buildApplicationFileUrl(application._id, 'cv')}">📄 CV</a>`);
-    if (application.letterUrl) docLinks.push(`<a href="${buildApplicationFileUrl(application._id, 'letter')}">✉️ Lettre de motivation</a>`);
-    if (application.idUrl) docLinks.push(`<a href="${buildApplicationFileUrl(application._id, 'id')}">🪪 Pièce d'identité</a>`);
-    if (application.proofUrl) docLinks.push(`<a href="${buildApplicationFileUrl(application._id, 'proof')}">🏠 Justificatif de domicile</a>`);
+    if (application.cvUrl) docLinks.push(`<a href="${buildApplicationFileUrl(application._id, 'cv')}">CV</a>`);
+    if (application.letterUrl) docLinks.push(`<a href="${buildApplicationFileUrl(application._id, 'letter')}">Lettre de motivation</a>`);
+    if (application.idUrl) docLinks.push(`<a href="${buildApplicationFileUrl(application._id, 'id')}">Pièce d'identité</a>`);
+    if (application.proofUrl) docLinks.push(`<a href="${buildApplicationFileUrl(application._id, 'proof')}">Justificatif de domicile</a>`);
 
     const recipient = process.env.EMAIL_FROM_CONTACT || 'contact@sineshophome.com';
 

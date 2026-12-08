@@ -12,7 +12,7 @@ if (fs.existsSync(serviceAccountPath)) {
   try {
     serviceAccount = JSON.parse(fs.readFileSync(serviceAccountPath, 'utf8'));
   } catch (error) {
-    console.warn('⚠️ Firebase service-account.json illisible:', error.message);
+    console.warn('Firebase service-account.json illisible:', error.message);
   }
 }
 
@@ -37,12 +37,12 @@ if (serviceAccount && serviceAccount.project_id && serviceAccount.client_email &
           storageBucket: `${serviceAccount.project_id}.appspot.com`,
         });
     firebaseEnabled = true;
-    console.log(`✅ Firebase initialized: ${serviceAccount.project_id}`);
+    console.log(`Firebase initialized: ${serviceAccount.project_id}`);
   } catch (error) {
-    console.log('⚠️ Firebase initialization error:', error.message);
+    console.log('Firebase initialization error:', error.message);
   }
 } else {
-  console.log('⚠️ Firebase service disabled (credentials not provided)');
+  console.log('Firebase service disabled (credentials not provided)');
 }
 
 module.exports = {

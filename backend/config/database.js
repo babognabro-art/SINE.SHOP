@@ -5,7 +5,7 @@ let isConnected = false;
 const connectDB = async () => {
   try {
     if (!process.env.MONGODB_URI) {
-      console.log('⚠️  MONGODB_URI not configured. Running in memory mode.');
+      console.log(' MONGODB_URI not configured. Running in memory mode.');
       return null;
     }
 
@@ -16,11 +16,11 @@ const connectDB = async () => {
     });
     
     isConnected = true;
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
     return conn;
   } catch (error) {
-    console.error(`❌ MongoDB Connection Error: ${error.message}`);
-    console.log('⚠️  Running without database - using in-memory storage');
+    console.error(`MongoDB Connection Error: ${error.message}`);
+    console.log(' Running without database - using in-memory storage');
     isConnected = false;
     return null;
   }

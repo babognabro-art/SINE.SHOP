@@ -51,7 +51,7 @@ router.put(
 );
 
 // =========================================================
-// ✅ WHATSAPP PRIORITY — Les codes seront envoyés via WhatsApp d'abord
+// WHATSAPP PRIORITY — Les codes seront envoyés via WhatsApp d'abord
 // =========================================================
 router.post('/me/phone/request-verification', authenticateToken, sensitiveLimiter, requestPhoneVerification);
 router.post('/me/phone/confirm-verification', authenticateToken, confirmPhoneVerification);

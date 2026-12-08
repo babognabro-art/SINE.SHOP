@@ -5,7 +5,7 @@ const { sendSuccess } = require('../utils/ApiResponse');
 
 // GET /api/payment-methods — PUBLIC. Renvoie l'état actuel de chaque
 // prestataire (activé/désactivé) — le frontend (sinepay.html,
-// client.html) affiche "🔒 Indisponible" pour tout prestataire désactivé,
+// client.html) affiche "Indisponible" pour tout prestataire désactivé,
 // sans jamais coder ça en dur : le jour où Wave/Orange/MTN sont
 // réellement activés côté admin-finance.html, le bouton apparaît
 // automatiquement partout, sans toucher au code.

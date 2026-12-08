@@ -10,7 +10,7 @@ router.get('/', getMyWallet);
 router.get('/transactions', getWalletTransactions);
 router.post('/pay', sensitiveLimiter, payWithWallet);
 // Réservé finance_admin/superadmin — action financière, même logique que
-// financeAdmin.routes.js (matrice de permissions : Finances = ❌ pour un
+// financeAdmin.routes.js (matrice de permissions : Finances = pour un
 // admin général classique).
 router.post('/credit-manual', authorize('finance_admin', 'superadmin'), sensitiveLimiter, creditWalletManual);
 

@@ -243,7 +243,7 @@
         }
     </style>
     <link rel="stylesheet" href="/css/icons.css">
-    <script src="/js/sine-icons.js" defer></script>
+    <script src="/js/sine-icons.js"></script>
 </head>
 <body>
 
@@ -409,7 +409,7 @@
                     document.getElementById('catTitle').textContent = categorieActuelle.name;
                     document.title = categorieActuelle.name + ' • SINE.SHOP';
                     document.getElementById('catDescription').textContent = categorieActuelle.description || 'Découvrez notre sélection.';
-                    if (categorieActuelle.icon) document.getElementById('catIcon').textContent = categorieActuelle.icon;
+                    if (categorieActuelle.icon) document.getElementById('catIcon').innerHTML = window.SineIcons.html(categorieActuelle.icon);
                     produits = window.SINE.getProduitsParCategorie(categorieActuelle._id);
                 } else if (targetId || targetSlug) {
                     document.getElementById('catTitle').textContent = 'Catégorie introuvable';

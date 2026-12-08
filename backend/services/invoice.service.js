@@ -116,9 +116,9 @@ function renderInvoiceHTML(data) {
 </style></head>
 <body>
   <div class="invoice-actions">
-    <button class="btn-print" onclick="window.print()">🖨️ Imprimer</button>
-    <button class="btn-download" onclick="telechargerFacture()">⬇️ Télécharger</button>
-    <button class="btn-share" onclick="partagerFacture()">🔗 Partager</button>
+    <button class="btn-print" onclick="window.print()">Imprimer</button>
+    <button class="btn-download" onclick="telechargerFacture()">Télécharger</button>
+    <button class="btn-share" onclick="partagerFacture()">Partager</button>
   </div>
   <div class="header">
     <div class="logo">SINE.SH<span class="heart">♡</span>P</div>

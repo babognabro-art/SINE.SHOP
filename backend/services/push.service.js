@@ -4,7 +4,7 @@ class PushService {
   // ENVOYER UNE PUSH NOTIFICATION
   static async sendPush(deviceTokens, title, body, data = {}, priority = 'high') {
     if (!firebaseEnabled) {
-      console.log('📱 [MOCK] Push notification:', { title, body, tokens: deviceTokens?.length || 0 });
+      console.log('[MOCK] Push notification:', { title, body, tokens: deviceTokens?.length || 0 });
       return { success: true, mock: true };
     }
 
@@ -86,7 +86,7 @@ class PushService {
       return { success: false, error: 'Invalid tokens format' };
 
     } catch (error) {
-      console.error('❌ Push service error:', error);
+      console.error('Push service error:', error);
       return { success: false, error: error.message };
     }
   }
@@ -140,11 +140,11 @@ class PushService {
       }
 
       await preferences.save();
-      console.log(`📱 Device registered: ${platform} for user ${userId}`);
+      console.log(`Device registered: ${platform} for user ${userId}`);
       
       return { success: true, devices: preferences.devices };
     } catch (error) {
-      console.error('❌ Register device error:', error);
+      console.error('Register device error:', error);
       return { success: false, error: error.message };
     }
   }
@@ -165,7 +165,7 @@ class PushService {
       
       return { success: true, tokens };
     } catch (error) {
-      console.error('❌ Get user tokens error:', error);
+      console.error('Get user tokens error:', error);
       return { success: false, error: error.message, tokens: [] };
     }
   }
@@ -216,7 +216,7 @@ class PushService {
       
       return { success: result.modifiedCount > 0 };
     } catch (error) {
-      console.error('❌ Deactivate device error:', error);
+      console.error('Deactivate device error:', error);
       return { success: false, error: error.message };
     }
   }
@@ -232,7 +232,7 @@ class PushService {
       
       return { success: result.modifiedCount > 0 };
     } catch (error) {
-      console.error('❌ Remove device error:', error);
+      console.error('Remove device error:', error);
       return { success: false, error: error.message };
     }
   }

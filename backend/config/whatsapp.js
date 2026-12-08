@@ -25,11 +25,11 @@ const whatsappConfig = {
 
 if (whatsappConfig.apiKey && whatsappConfig.baseUrl && whatsappConfig.from) {
   whatsappEnabled = true;
-  console.log('✅ WhatsApp service (Infobip) initialized successfully');
-  console.log(`📡 Infobip endpoint: https://${whatsappConfig.baseUrl}`);
-  console.log(`📱 WhatsApp sender: ${whatsappConfig.from}`);
+  console.log('WhatsApp service (Infobip) initialized successfully');
+  console.log(`Infobip endpoint: https://${whatsappConfig.baseUrl}`);
+  console.log(`WhatsApp sender: ${whatsappConfig.from}`);
 } else {
-  console.log('⚠️ WhatsApp service (Infobip) disabled — credentials missing');
+  console.log('WhatsApp service (Infobip) disabled — credentials missing');
 }
 
 function normalizeMsisdn(phone) {
@@ -44,8 +44,8 @@ function normalizeMsisdn(phone) {
 // ============================================================
 const sendWhatsAppText = async (to, message) => {
   if (!whatsappEnabled) {
-    console.log(`📱 [MOCK] WhatsApp texte vers : ${to}`);
-    console.log(`💬 [MOCK] Message : ${message}`);
+    console.log(`[MOCK] WhatsApp texte vers : ${to}`);
+    console.log(`[MOCK] Message : ${message}`);
     return { success: true, mock: true, to, message };
   }
 
@@ -74,7 +74,7 @@ const sendWhatsAppText = async (to, message) => {
     throw new Error(errorMessage);
   }
 
-  console.log(`📱 WhatsApp envoyé à ${to} — messageId: ${data?.messages?.[0]?.messageId || 'N/A'}`);
+  console.log(`WhatsApp envoyé à ${to} — messageId: ${data?.messages?.[0]?.messageId || 'N/A'}`);
   return { success: true, to, message, raw: data };
 };
 
@@ -88,7 +88,7 @@ const sendWhatsAppText = async (to, message) => {
 // ============================================================
 const sendWhatsAppTemplate = async (to, templateName, language, placeholders = []) => {
   if (!whatsappEnabled) {
-    console.log(`📱 [MOCK] WhatsApp template "${templateName}" vers : ${to}`);
+    console.log(`[MOCK] WhatsApp template "${templateName}" vers : ${to}`);
     return { success: true, mock: true, to, templateName };
   }
 

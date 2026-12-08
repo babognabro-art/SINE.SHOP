@@ -24,7 +24,7 @@ const { listWithdrawals, markWithdrawalPaid, rejectWithdrawal } = require('../co
 // bord (qui ne montrent que LEURS chiffres, jamais la vue globale).
 // Réservé finance_admin/superadmin — c'est l'espace financier interne.
 // Matrice de permissions (document architecture admin) : un admin
-// "général" classique n'a PAS accès aux finances (❌), contrairement à ce
+// "général" classique n'a PAS accès aux finances (), contrairement à ce
 // qui était le cas avant cette correction — seul finance_admin et
 // superadmin y accèdent, jamais un vendeur/livreur/affilié même via leur
 // propre tableau de bord (qui ne montrent que LEURS chiffres).

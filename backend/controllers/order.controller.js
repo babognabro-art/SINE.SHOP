@@ -129,7 +129,7 @@ const createOrder = asyncHandler(async (req, res) => {
       await NotificationService.send({
         userId: sellerId,
         type: 'order_created',
-        title: `🛒 Nouvelle commande #${order.orderNumber || order._id}`,
+        title: `Nouvelle commande #${order.orderNumber || order._id}`,
         message: `Vous avez reçu une nouvelle commande de ${items.length} article(s) pour un total de ${total} ${currency}.`,
         data: { orderId: order._id, orderNumber: order.orderNumber, link: '/vendeur?section=commandes' },
         priority: 'high',
@@ -474,7 +474,7 @@ const updateDeliveryStatus = asyncHandler(async (req, res) => {
       await NotificationService.send({
         userId: order.user._id,
         type: status === 'shipped' ? 'order_shipped' : 'order_delivered',
-        title: status === 'shipped' ? `Commande #${order.orderNumber} expédiée 📦` : `Commande #${order.orderNumber} livrée 🎉`,
+        title: status === 'shipped' ? `Commande #${order.orderNumber} expédiée ` : `Commande #${order.orderNumber} livrée `,
         message: status === 'shipped' ? 'Votre commande est en route !' : 'Votre commande a été livrée avec succès.',
         data: { orderId: order._id, orderNumber: order.orderNumber },
         priority: 'high',

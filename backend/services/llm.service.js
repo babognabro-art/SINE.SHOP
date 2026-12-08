@@ -25,7 +25,7 @@ class LLMService {
 
     // Si aucune clé API n'est configurée, on simule une réponse
     if (!LLM_API_KEY) {
-      console.warn('⚠️ Aucune clé API LLM configurée. Utilisation du mode simulation.');
+      console.warn('Aucune clé API LLM configurée. Utilisation du mode simulation.');
       return this._simulateResponse(prompt);
     }
 
@@ -106,16 +106,16 @@ Si on te demande une action, propose toujours de l'aide.`,
     let intent = 'general';
 
     if (lower.includes('commande') || lower.includes('suivi') || lower.includes('livraison')) {
-      content = '📦 Je vais regarder le statut de vos commandes. Vous pouvez aussi consulter l\'onglet "Commandes" pour plus de détails.';
+      content = 'Je vais regarder le statut de vos commandes. Vous pouvez aussi consulter l\'onglet "Commandes" pour plus de détails.';
       intent = 'order';
     } else if (lower.includes('panier') || lower.includes('ajouter') || lower.includes('retirer')) {
-      content = '🛒 Je peux vous aider à gérer votre panier. Consultez-le directement dans l\'onglet "Panier".';
+      content = 'Je peux vous aider à gérer votre panier. Consultez-le directement dans l\'onglet "Panier".';
       intent = 'cart';
     } else if (lower.includes('produit') || lower.includes('cherche') || lower.includes('trouve')) {
-      content = '🔍 Je peux vous aider à trouver des produits. Utilisez la barre de recherche ou parcourez les catégories.';
+      content = 'Je peux vous aider à trouver des produits. Utilisez la barre de recherche ou parcourez les catégories.';
       intent = 'product';
     } else if (lower.includes('aide') || lower.includes('problème') || lower.includes('assistance')) {
-      content = '💬 Je suis là pour vous aider ! Consultez le centre d\'aide dans "Paramètres" ou contactez notre support.';
+      content = 'Je suis là pour vous aider ! Consultez le centre d\'aide dans "Paramètres" ou contactez notre support.';
       intent = 'support';
     }
 

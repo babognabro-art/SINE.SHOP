@@ -242,11 +242,11 @@ const register = asyncHandler(async (req, res) => {
   ]);
 
   // =========================================================
-  // ✅ WHATSAPP PRIORITY — Envoi du code de vérification
+  // WHATSAPP PRIORITY — Envoi du code de vérification
   // =========================================================
   try {
     await SMSService.sendVerification(normalizedPhone, code, firstName);
-    logger.info(`📱 Code de vérification envoyé à ${normalizedPhone} (WhatsApp prioritaire)`);
+    logger.info(`Code de vérification envoyé à ${normalizedPhone} (WhatsApp prioritaire)`);
   } catch (error) {
     logger.error('Error sending verification SMS/WhatsApp:', error);
   }
@@ -742,12 +742,12 @@ const verifyEmail = asyncHandler(async (req, res) => {
   await user.save();
 
   // =========================================================
-  // ✅ WHATSAPP PRIORITY — Envoi du code par SMS/WhatsApp
+  // WHATSAPP PRIORITY — Envoi du code par SMS/WhatsApp
   // =========================================================
   if (!isEmailIdentifier) {
     try {
       await SMSService.sendVerification(user.phone, code, user.firstName);
-      logger.info(`📱 Code de vérification renvoyé à ${user.phone} (WhatsApp prioritaire)`);
+      logger.info(`Code de vérification renvoyé à ${user.phone} (WhatsApp prioritaire)`);
     } catch (error) {
       logger.error('Error resending verification SMS/WhatsApp:', error);
     }
@@ -888,14 +888,14 @@ const resendVerification = asyncHandler(async (req, res) => {
       );
     } else {
       // =========================================================
-      // ✅ WHATSAPP PRIORITY — Envoi du code par SMS/WhatsApp
+      // WHATSAPP PRIORITY — Envoi du code par SMS/WhatsApp
       // =========================================================
       await SMSService.sendVerification(
         normalizedPhone,
         code,
         user.firstName
       );
-      logger.info(`📱 Code de vérification renvoyé à ${normalizedPhone} (WhatsApp prioritaire)`);
+      logger.info(`Code de vérification renvoyé à ${normalizedPhone} (WhatsApp prioritaire)`);
     }
   } catch (error) {
     console.error('Error sending verification code:', error);
@@ -962,10 +962,10 @@ const forgotPassword = asyncHandler(async (req, res) => {
       await EmailService.sendPasswordReset(user.email, code, user.firstName, user.preferredLanguage);
     } else if (user.phone) {
       // =========================================================
-      // ✅ WHATSAPP PRIORITY — Envoi du code par SMS/WhatsApp
+      // WHATSAPP PRIORITY — Envoi du code par SMS/WhatsApp
       // =========================================================
       await SMSService.sendPasswordReset(user.phone, code, user.firstName);
-      logger.info(`📱 Code de réinitialisation envoyé à ${user.phone} (WhatsApp prioritaire)`);
+      logger.info(`Code de réinitialisation envoyé à ${user.phone} (WhatsApp prioritaire)`);
     } else {
       throw new Error('No phone number on this account');
     }
@@ -1129,7 +1129,7 @@ const firebaseAuth = asyncHandler(async (req, res) => {
       });
 
       // =========================================================
-      // ✅ Envoyer un email de bienvenue pour le compte créé via social
+      // Envoyer un email de bienvenue pour le compte créé via social
       // =========================================================
       try {
         await EmailService.sendWelcome(

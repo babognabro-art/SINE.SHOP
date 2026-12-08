@@ -777,7 +777,7 @@
         .footer-content nav a:hover { color: white; }
     </style>
     <link rel="stylesheet" href="/css/icons.css">
-    <script src="/js/sine-icons.js" defer></script>
+    <script src="/js/sine-icons.js"></script>
 </head>
 <body>
 
@@ -1335,7 +1335,7 @@
 
                 sectionsWrapper.innerHTML = Array.from(groupes.values()).map(groupe => {
                     const nom = groupe.category?.name || 'Autres produits';
-                    const icone = groupe.category?.icon || '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg>';
+                    const icone = window.SineIcons.html(groupe.category?.icon);
                     const lien = groupe.category ? lienCategorie(groupe.category) : null;
                     const apercu = groupe.produits.slice(0, 12);
                     const minWidth = densiteGrille(apercu.length);

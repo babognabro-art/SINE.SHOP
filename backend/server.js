@@ -16,11 +16,11 @@ server.listen(PORT, () => {
   console.log(`
 ╔═══════════════════════════════════════════════════════════╗
 ║                                                           ║
-║   🚀 SINE.SHOP BACKEND                                   ║
-║   📡 Port: ${PORT}                                         ║
-║   🔗 http://localhost:${PORT}                              ║
-║   📝 Mode: ${process.env.NODE_ENV || 'development'}         ║
-║   📦 Version: 1.0.0                                      ║
+║   SINE.SHOP BACKEND                                   ║
+║   Port: ${PORT}                                         ║
+║   http://localhost:${PORT}                              ║
+║   Mode: ${process.env.NODE_ENV || 'development'}         ║
+║   Version: 1.0.0                                      ║
 ║                                                           ║
 ╚═══════════════════════════════════════════════════════════╝
   `);
@@ -30,20 +30,20 @@ server.listen(PORT, () => {
 
 // Gestion des erreurs non capturées
 process.on('unhandledRejection', (err) => {
-  console.error('❌ Unhandled Rejection:', err);
+  console.error('Unhandled Rejection:', err);
   server.close(() => process.exit(1));
 });
 
 process.on('uncaughtException', (err) => {
-  console.error('❌ Uncaught Exception:', err);
+  console.error('Uncaught Exception:', err);
   server.close(() => process.exit(1));
 });
 
 // Arrêt gracieux
 process.on('SIGTERM', () => {
-  console.log('👋 SIGTERM received. Shutting down gracefully...');
+  console.log('SIGTERM received. Shutting down gracefully...');
   SchedulerService.stop();
   server.close(() => {
-    console.log('💀 Process terminated!');
+    console.log('Process terminated!');
   });
 });

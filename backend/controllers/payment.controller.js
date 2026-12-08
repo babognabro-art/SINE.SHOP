@@ -253,7 +253,7 @@ const handleWebhook = async (req, res) => {
     // CinetPay attend une réponse 200 pour considérer la notification reçue.
     res.status(200).json({ success: true });
   } catch (error) {
-    console.error('❌ Erreur webhook CinetPay:', error.message);
+    console.error('Erreur webhook CinetPay:', error.message);
     res.status(200).json({ success: false }); // 200 quand même pour éviter les répétitions infinies de CinetPay
   }
 };

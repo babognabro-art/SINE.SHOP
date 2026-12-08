@@ -58,7 +58,7 @@ const submitAccountActionRequest = asyncHandler(async (req, res) => {
     user.refreshToken = null;
     await user.save();
   } else if (requestType === 'hide_temporary') {
-    // 🔴 Corrigé : avant, RIEN ne se passait tant qu'un admin n'avait pas
+    // Corrigé : avant, RIEN ne se passait tant qu'un admin n'avait pas
     // approuvé la demande — le compte restait pleinement actif en
     // attendant. Le système doit déconnecter IMMÉDIATEMENT à la demande
     // (l'utilisateur peut se reconnecter lui-même dans les 30 jours pour

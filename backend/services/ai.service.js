@@ -84,7 +84,7 @@ class AIService {
       // Vérifier le stock
       if (item.product.stock < 5) {
         analysis.urgency = 'high';
-        analysis.insights.push(`⚠️ Stock limité pour "${item.product.name}" ! Plus que ${item.product.stock} exemplaires.`);
+        analysis.insights.push(`Stock limité pour "${item.product.name}" ! Plus que ${item.product.stock} exemplaires.`);
       }
     }
 
@@ -122,14 +122,14 @@ class AIService {
         .slice(0, 2);
 
       if (mostFrequent.length > 0) {
-        analysis.insights.push(`📊 Vous achetez souvent "${mostFrequent[0][0]}". Voulez-vous le rajouter ?`);
+        analysis.insights.push(`Vous achetez souvent "${mostFrequent[0][0]}". Voulez-vous le rajouter ?`);
       }
     }
 
     // Calcul du meilleur moment pour acheter
     const hour = new Date().getHours();
     if (hour >= 20 || hour <= 6) {
-      analysis.insights.push('🌙 Profitez de notre offre de nuit : -10% sur votre commande !');
+      analysis.insights.push('Profitez de notre offre de nuit : -10% sur votre commande !');
     }
 
     return analysis;
@@ -169,14 +169,14 @@ class AIService {
     for (const item of order.items) {
       const product = await Product.findById(item.product);
       if (product && product.stock < 10) {
-        analysis.sellerTips.push(`⚠️ Stock bas pour "${product.name}" : ${product.stock} unités restantes.`);
+        analysis.sellerTips.push(`Stock bas pour "${product.name}" : ${product.stock} unités restantes.`);
       }
     }
 
     // Analyse du comportement d'achat
     const userOrders = await Order.find({ user: user.id });
     if (userOrders.length > 5) {
-      analysis.insights.push('🎯 Client fidèle ! Offrez-lui un code promo de 5% pour sa prochaine commande.');
+      analysis.insights.push('Client fidèle ! Offrez-lui un code promo de 5% pour sa prochaine commande.');
     }
 
     return analysis;
@@ -285,7 +285,7 @@ class AIService {
     await Notification.create({
       user: null, // Admin
       type: 'fraud_alert',
-      title: '🚨 Alerte Fraude',
+      title: 'Alerte Fraude',
       message: `Commande #${order.orderNumber} - Score: ${Math.round(score * 100)}%`,
       data: alertData,
       priority: 'high',
@@ -297,7 +297,7 @@ class AIService {
     // Socket pour les admins
     SocketService.sendToRoom('admin_room', 'fraud-alert', alertData);
 
-    console.log('🚨 FRAUD ALERT:', alertData);
+    console.log('FRAUD ALERT:', alertData);
   }
 
   // ANALYSE DE L'HISTORIQUE DES COMMANDES
@@ -328,11 +328,11 @@ class AIService {
       .slice(0, 1)[0];
 
     const insights = [
-      `📊 Vous avez passé ${totalOrders} commandes pour un total de ${totalSpent} ${orders[0]?.currency || 'XOF'}`,
+      `Vous avez passé ${totalOrders} commandes pour un total de ${totalSpent} ${orders[0]?.currency || 'XOF'}`,
     ];
 
     if (topCategory) {
-      insights.push(`🏷️ Vous aimez particulièrement la catégorie "${topCategory[0]}"`);
+      insights.push(`Vous aimez particulièrement la catégorie "${topCategory[0]}"`);
     }
 
     // Recommandations
@@ -387,20 +387,20 @@ class AIService {
       .slice(0, 5);
 
     const insights = [
-      `📊 Total des commandes : ${orders.length}`,
-      `💰 Revenus : ${totalRevenue} XOF`,
-      `📦 Commandes en attente : ${pendingOrders}`,
-      `✅ Commandes livrées : ${deliveredOrders}`,
+      `Total des commandes : ${orders.length}`,
+      `Revenus : ${totalRevenue} XOF`,
+      `Commandes en attente : ${pendingOrders}`,
+      `Commandes livrées : ${deliveredOrders}`,
     ];
 
     if (topProducts.length > 0) {
-      insights.push(`🏆 Produit le plus vendu : "${topProducts[0][0]}" (${topProducts[0][1]} unités)`);
+      insights.push(`Produit le plus vendu : "${topProducts[0][0]}" (${topProducts[0][1]} unités)`);
     }
 
     // Alertes
     const alerts = [];
     if (pendingOrders > 10) {
-      alerts.push(`⚠️ ${pendingOrders} commandes en attente de traitement !`);
+      alerts.push(`${pendingOrders} commandes en attente de traitement !`);
     }
 
     return {
@@ -431,11 +431,11 @@ class AIService {
 
     // Recommandations
     if (order.status === 'shipped') {
-      analysis.recommendations.push('📞 Appelez le client 15 minutes avant l\'arrivée.');
+      analysis.recommendations.push('Appelez le client 15 minutes avant l\'arrivée.');
     }
 
     if (order.status === 'delivered') {
-      analysis.recommendations.push('✅ Demandez une confirmation de réception au client.');
+      analysis.recommendations.push('Demandez une confirmation de réception au client.');
     }
 
     // Notification client
@@ -487,11 +487,11 @@ class AIService {
 
     // Recommandations
     if (order.status === 'shipped') {
-      analysis.recommendations.push('📱 Votre commande est en route ! Restez connecté pour le suivi en direct.');
+      analysis.recommendations.push('Votre commande est en route ! Restez connecté pour le suivi en direct.');
     }
 
     if (order.status === 'delivered') {
-      analysis.recommendations.push('⭐ N\'oubliez pas de noter votre expérience !');
+      analysis.recommendations.push('N\'oubliez pas de noter votre expérience !');
     }
 
     return analysis;
@@ -506,7 +506,7 @@ class AIService {
     if (cart && cart.items.length > 0) {
       suggestions.push({
         type: 'cart_reminder',
-        title: '🛒 Vous avez laissé des articles dans votre panier',
+        title: 'Vous avez laissé des articles dans votre panier',
         message: `Vous avez ${cart.items.length} article(s) en attente. Profitez-en avant qu'ils ne disparaissent !`,
         items: cart.items.map(i => i.product),
       });
@@ -534,7 +534,7 @@ class AIService {
       if (promoProducts.length > 0) {
         suggestions.push({
           type: 'personalized_promo',
-          title: '🔥 Promotions personnalisées',
+          title: 'Promotions personnalisées',
           message: 'Voici des offres spéciales sur des produits que vous aimez !',
           items: promoProducts,
         });
@@ -550,7 +550,7 @@ class AIService {
     if (popularProducts.length > 0) {
       suggestions.push({
         type: 'popular_products',
-        title: '🌟 Produits les plus populaires',
+        title: 'Produits les plus populaires',
         message: 'Découvrez ce que les autres clients achètent en ce moment !',
         items: popularProducts,
       });
@@ -566,7 +566,7 @@ class AIService {
     await Notification.create({
       user: userId,
       type: 'recommendation',
-      title: '💡 Nous avons des suggestions pour vous !',
+      title: 'Nous avons des suggestions pour vous !',
       message: `Découvrez ${recommendations.length} produits qui pourraient vous plaire.`,
       data: { recommendations },
       priority: 'medium',
@@ -619,10 +619,10 @@ class AIService {
       // réponse générique quand on peut répondre avec du concret.
       if (match.entry.cat === 'commande' && recentOrders.length) {
         const o = recentOrders[0];
-        response += `\n\n🔎 Votre commande la plus récente : #${o.orderNumber || '—'}, statut « ${o.status || 'inconnu'} », ${o.total ?? '—'} ${o.currency || userContext.preferredCurrency}.`;
+        response += `\n\nVotre commande la plus récente : #${o.orderNumber || '—'}, statut « ${o.status || 'inconnu'} », ${o.total ?? '—'} ${o.currency || userContext.preferredCurrency}.`;
       } else if (match.entry.cat === 'paiement' && recentPayments.length) {
         const p = recentPayments[0];
-        response += `\n\n🔎 Votre dernier paiement : ${p.amount ?? '—'} ${p.currency || userContext.preferredCurrency}, statut « ${p.status || 'inconnu'} ».`;
+        response += `\n\nVotre dernier paiement : ${p.amount ?? '—'} ${p.currency || userContext.preferredCurrency}, statut « ${p.status || 'inconnu'} ».`;
       }
     } else {
       // Aucune correspondance fiable — plutôt que d'inventer une réponse à
@@ -687,7 +687,7 @@ class AIService {
   }
 
   // Transcription d'un vocal enregistré dans le navigateur.
-  // ⚠️ La reconnaissance vocale (audio → texte) nécessite un vrai modèle
+  // La reconnaissance vocale (audio → texte) nécessite un vrai modèle
   // acoustique entraîné — ce n'est pas quelque chose qu'on peut
   // reconstruire à la main sans API tierce, contrairement au reste de
   // l'assistant. Solution retenue : le NAVIGATEUR sait déjà le faire
@@ -757,23 +757,23 @@ class AIService {
   // AIDE CONTEXTUELLE
   static getContextualHelp(context) {
     const helps = [
-      '💡 Je peux vous aider à trouver des produits.',
-      '📦 Je peux suivre vos commandes en temps réel.',
-      '🛒 Je peux gérer votre panier.',
-      '⭐ Je peux vous recommander des produits.',
-      '🔔 Je peux vous informer des promotions.',
+      'Je peux vous aider à trouver des produits.',
+      'Je peux suivre vos commandes en temps réel.',
+      'Je peux gérer votre panier.',
+      'Je peux vous recommander des produits.',
+      'Je peux vous informer des promotions.',
     ];
 
     if (context.totalOrders === 0) {
-      helps.push('🎯 Vous êtes nouveau, je vais vous guider !');
+      helps.push('Vous êtes nouveau, je vais vous guider !');
     }
 
     if (context.cartItems > 0) {
-      helps.push(`🛒 Vous avez ${context.cartItems} article(s) dans votre panier.`);
+      helps.push(`Vous avez ${context.cartItems} article(s) dans votre panier.`);
     }
 
     if (context.unreadNotifications > 0) {
-      helps.push(`🔔 Vous avez ${context.unreadNotifications} notification(s) non lues.`);
+      helps.push(`Vous avez ${context.unreadNotifications} notification(s) non lues.`);
     }
 
     return helps.join('\n');
@@ -793,7 +793,7 @@ class AIService {
         await Notification.create({
           user: user._id,
           type: 'cart_abandoned',
-          title: '🛒 Vous avez oublié des articles !',
+          title: 'Vous avez oublié des articles !',
           message: `Votre panier contient ${cart.items.length} article(s). Profitez-en avant qu'ils ne partent !`,
           data: { cartItems: cart.items.length },
           priority: 'medium',
@@ -813,7 +813,7 @@ class AIService {
         await Notification.create({
           user: user._id,
           type: 'order_delay',
-          title: '⏰ Retard de livraison',
+          title: 'Retard de livraison',
           message: `Votre commande #${order.orderNumber} accuse un retard. Nous nous excusons pour le désagrément.`,
           priority: 'high',
         });
@@ -832,7 +832,7 @@ class AIService {
         await Notification.create({
           user: user._id,
           type: 'ai_suggestion',
-          title: '💡 Découvrez nos suggestions',
+          title: 'Découvrez nos suggestions',
           message: 'Des produits et offres personnalisés vous attendent !',
           data: { suggestions },
           priority: 'medium',
@@ -840,7 +840,7 @@ class AIService {
       }
     }
 
-    console.log('🤖 Proactive AI analysis completed');
+    console.log('Proactive AI analysis completed');
   }
 
   // Analyse de sentiment simple par mots-clés (pas d'appel LLM externe configuré

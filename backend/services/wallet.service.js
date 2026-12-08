@@ -14,7 +14,7 @@ const { BadRequestError } = require('../utils/ApiError');
 // navigateur ne doit jamais pouvoir dire wallet_balance = wallet_balance
 // - 18500", tout se décide et s'exécute ici, côté serveur.
 //
-// ⚠️ Utilise des transactions MongoDB (session.withTransaction) pour que
+// Utilise des transactions MongoDB (session.withTransaction) pour que
 // la mise à jour du solde et l'écriture de la transaction soient
 // atomiques (les deux réussissent, ou aucune) — nécessite un MongoDB en
 // replica set (le cas par défaut sur MongoDB Atlas, y compris les

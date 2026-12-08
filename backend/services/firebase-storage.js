@@ -30,10 +30,10 @@ class FirebaseStorageService {
             this.db = getFirestore(app);
             this.initialized = true;
 
-            console.log('✅ Firebase Storage initialized');
+            console.log('Firebase Storage initialized');
             return true;
         } catch (error) {
-            console.error('❌ Firebase init error:', error);
+            console.error('Firebase init error:', error);
             // Fallback: utiliser localStorage
             this.initialized = false;
             return false;
@@ -77,7 +77,7 @@ class FirebaseStorageService {
                 id: docRef.id
             };
         } catch (error) {
-            console.error('❌ Upload error:', error);
+            console.error('Upload error:', error);
             return this.fallbackUpload(file, path);
         }
     }
@@ -113,7 +113,7 @@ class FirebaseStorageService {
 
             return { success: true };
         } catch (error) {
-            console.error('❌ Delete error:', error);
+            console.error('Delete error:', error);
             return { success: false, error: error.message };
         }
     }
@@ -173,7 +173,7 @@ class FirebaseStorageService {
             });
             return files;
         } catch (error) {
-            console.error('❌ Get user files error:', error);
+            console.error('Get user files error:', error);
             return [];
         }
     }
@@ -185,4 +185,4 @@ const firebaseStorage = new FirebaseStorageService();
 // Exposer globalement
 window.firebaseStorage = firebaseStorage;
 
-console.log('✅ Firebase Storage service loaded');
+console.log('Firebase Storage service loaded');

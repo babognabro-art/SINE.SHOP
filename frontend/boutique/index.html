@@ -242,7 +242,7 @@
 
             function afficherVendeur(seller) {
                 const nom = seller.storeName || `${seller.firstName || ''} ${seller.lastName || ''}`.trim() || 'Vendeur';
-                const photo = seller.storeLogo || seller.profilePicture || '/images/profil.png';
+                const photo = seller.storeLogo || seller.profilePicture || '/images/app/avatar.svg';
                 const localisation = [seller.city, seller.country].filter(Boolean).join(', ');
                 const membreDepuis = seller.memberSince ? new Date(seller.memberSince).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long' }) : '';
 
@@ -262,7 +262,7 @@
                 document.getElementById('vendeurHero').innerHTML = `
                     ${banniereHtml}
                     <div class="vendeur-card">
-                        <img class="vendeur-avatar" src="${photo}" alt="${nom}" onerror="this.src='/images/profil.png'">
+                        <img class="vendeur-avatar" src="${photo}" alt="${nom}" onerror="this.src='/images/app/avatar.svg'">
                         <div class="vendeur-info">
                             <h1>${nom} ${seller.isStoreVerified ? '<span class="badge-verified"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> Boutique vérifiée</span>' : ''}</h1>
                             ${seller.pseudo ? `<div class="pseudo">@${seller.pseudo}</div>` : ''}
@@ -310,10 +310,10 @@
                 grid.innerHTML = produits.map(p => {
                     const enPromo = p.discountedPrice && p.discountedPrice < p.price;
                     const prix = enPromo ? p.discountedPrice : (p.price || 0);
-                    const image = p.images?.[0]?.url || '/images/produit.png';
+                    const image = p.images?.[0]?.url || '/images/app/produit.svg';
                     return `
                         <div class="produit-mini" onclick="window.location.href='/collections?produit=${p._id}'">
-                            <img src="${image}" alt="${p.name || 'Produit'}" loading="lazy" onerror="this.src='/images/produit.png'">
+                            <img src="${image}" alt="${p.name || 'Produit'}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
                             <div class="info">
                                 <div class="nom">${p.name || 'Produit'}</div>
                                 <div class="prix">${formatPrix(prix)}</div>

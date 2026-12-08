@@ -1609,7 +1609,7 @@
                 } else {
                     container.innerHTML = items.map(item => `
                         <div class="produit-item">
-                            <img src="${item.product?.images?.[0]?.url || '/images/produit.png'}" alt="${item.product?.name || 'Produit'}" onerror="this.src='/images/produit.png'">
+                            <img src="${item.product?.images?.[0]?.url || '/images/app/produit.svg'}" alt="${item.product?.name || 'Produit'}" onerror="this.src='/images/app/produit.svg'">
                             <div class="info">
                                 <div class="nom">${item.product?.name || 'Produit'}</div>
                                 <div class="qte">Quantité: ${item.quantity || 1}</div>

@@ -1147,7 +1147,7 @@
                     const prix = item.price || 0;
                     const ancienPrix = enPromo ? produit.price : null;
                     const quantite = item.quantity || 1;
-                    const image = produit.images?.[0]?.url || '/images/produit.png';
+                    const image = produit.images?.[0]?.url || '/images/app/produit.svg';
                     const nom = produit.name || 'Produit';
                     const vendeur = produit.seller?.storeName || `${produit.seller?.firstName || ''} ${produit.seller?.lastName || ''}`.trim() || 'Vendeur';
                     const attributs = item.selectedAttributes || {};
@@ -1159,7 +1159,7 @@
                     return `
                         <div class="item-commande">
                             <div class="item-image">
-                                <img src="${image}" alt="${nom}" loading="lazy" onerror="this.src='/images/produit.png'">
+                                <img src="${image}" alt="${nom}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
                             </div>
                             <div class="item-infos">
                                 <h3>${nom}</h3>

@@ -833,7 +833,7 @@
             <span style="top:40%;left:88%;animation-delay:0.4s;"></span>
         </div>
         <div class="logo-area">
-            <img src="/images/logo.png.png" alt="SINE.SHOP" onerror="this.src='/images/logo.png.png'">
+            <img src="/images/app/icon-192.png" alt="SINE.SHOP" onerror="this.src='/images/app/icon-192.png'">
             <div>
                 <a class="sine-header-brand"><span class="sine-word-1">SINE.</span><span class="sine-word-2">SH</span><span class="sine-heart">♡</span><span class="sine-word-3">P</span></a><h1>AI</h1>
                 <small>Copilote intelligent • Connaît vos habitudes</small>
@@ -843,7 +843,7 @@
             <button id="btnNewChat" class="btn-primary"><i class="fa-solid fa-plus"></i> <span>Nouveau</span></button>
             <button id="btnClearHistory"><i class="fa-solid fa-trash-can"></i> <span>Effacer</span></button>
             <button id="btnOpenProfile" class="user-profile-btn">
-                <img id="headerAvatar" src="/images/profil.png" alt="Profil" onerror="this.src='/images/profil.png'">
+                <img id="headerAvatar" src="/images/app/avatar.svg" alt="Profil" onerror="this.src='/images/app/avatar.svg'">
                 <div class="user-info">
                     <div class="name" id="headerName">Chargement...</div>
                     <div class="status"><span id="userStatus">En ligne</span></div>
@@ -917,7 +917,7 @@
             <!-- Chat Header -->
             <header class="chat-header">
                 <div class="chat-user">
-                    <img id="chatAvatar" src="/images/logo.png.png" alt="AI" onerror="this.src='/images/logo.png.png'">
+                    <img id="chatAvatar" src="/images/app/icon-192.png" alt="AI" onerror="this.src='/images/app/icon-192.png'">
                     <div class="chat-user-info">
                         <div class="name" id="chatName">AI-SINE.SHOP</div>
                         <div class="status" id="chatStatus"><span id="chatStatusText"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-brain"></use></svg> Prêt à vous aider</span></div>
@@ -975,7 +975,7 @@
         <div class="modal-content">
             <h2><i class="fa-regular fa-user" style="color:var(--accent);"></i> Mon profil AI</h2>
             <div class="form-group" style="text-align:center;">
-                <img id="modalAvatar" src="/images/profil.png" alt="Avatar" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);margin-bottom:0.5rem;" onerror="this.src='/images/profil.png'">
+                <img id="modalAvatar" src="/images/app/avatar.svg" alt="Avatar" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);margin-bottom:0.5rem;" onerror="this.src='/images/app/avatar.svg'">
                 <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
                     <label for="modalAvatarInput" style="padding:0.3rem 1rem;border-radius:30px;background:rgba(0,0,0,0.04);cursor:pointer;font-size:0.8rem;">Changer</label>
                     <input type="file" id="modalAvatarInput" accept="image/*" style="display:none;">
@@ -1501,8 +1501,8 @@
                     if (userData) {
                         currentUser = userData;
                         document.getElementById('headerName').textContent = userData.firstName || 'Utilisateur';
-                        document.getElementById('headerAvatar').src = userData.profilePicture || '/images/profil.png';
-                        document.getElementById('modalAvatar').src = userData.profilePicture || '/images/profil.png';
+                        document.getElementById('headerAvatar').src = userData.profilePicture || '/images/app/avatar.svg';
+                        document.getElementById('modalAvatar').src = userData.profilePicture || '/images/app/avatar.svg';
                         document.getElementById('chatName').textContent = 'AI-SINE.SHOP';
                         // Charger le profil utilisateur depuis la mémoire
                         const memory = loadMemoryLocal();
@@ -1616,7 +1616,7 @@
                 }
                 container.innerHTML = active.map(c => `
                     <div class="conv-item ${c.id === currentConvId ? 'active' : ''}" data-id="${c.id}">
-                        <img src="/images/logo.png.png" alt="AI" onerror="this.src='/images/logo.png.png'">
+                        <img src="/images/app/icon-192.png" alt="AI" onerror="this.src='/images/app/icon-192.png'">
                         <div class="conv-info">
                             <div class="conv-name">
                                 ${c.title || 'Discussion'}
@@ -1660,7 +1660,7 @@
 
                 container.innerHTML = conv.messages.map(m => {
                     const isUser = m.from === 'user';
-                    const avatar = isUser ? (currentUser?.profilePicture || '/images/profil.png') : '/images/logo.png.png';
+                    const avatar = isUser ? (currentUser?.profilePicture || '/images/app/avatar.svg') : '/images/app/icon-192.png';
                     const name = isUser ? (currentUser?.firstName || 'Vous') : 'AI-SINE.SHOP';
                     const time = new Date(m.time).toLocaleString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 
@@ -2446,8 +2446,8 @@
                     });
 
                     document.getElementById('btnResetAvatar').addEventListener('click', function() {
-                        document.getElementById('modalAvatar').src = '/images/logo.png.png';
-                        document.getElementById('headerAvatar').src = '/images/logo.png.png';
+                        document.getElementById('modalAvatar').src = '/images/app/icon-192.png';
+                        document.getElementById('headerAvatar').src = '/images/app/icon-192.png';
                         document.getElementById('modalAvatarInput').value = '';
                         showToast('Avatar réinitialisé', 'info');
                     });

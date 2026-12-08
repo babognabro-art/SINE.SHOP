@@ -1072,7 +1072,7 @@
                         const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
                         return `
                         <div class="produit-item">
-                            <img src="${p.images?.[0]?.url || '/images/produit.png'}" alt="${p.name || 'Produit'}" onerror="this.src='/images/produit.png'">
+                            <img src="${p.images?.[0]?.url || '/images/app/produit.svg'}" alt="${p.name || 'Produit'}" onerror="this.src='/images/app/produit.svg'">
                             <div class="info">
                                 <div class="nom">${p.name || 'Produit'}</div>
                                 <div class="vendeur">${vendeur} · Qté: ${item.quantity || 1}</div>

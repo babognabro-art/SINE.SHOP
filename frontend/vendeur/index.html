@@ -3957,7 +3957,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             document.getElementById('nomProfil').textContent = displayName;
             document.getElementById('shopNameProfil').textContent = shopName;
 
-            const photo = currentUser.profilePicture || '/images/profil.png';
+            const photo = currentUser.profilePicture || '/images/app/avatar.svg';
             document.getElementById('headerAvatar').src = photo;
             document.getElementById('sidebarAvatar').src = photo;
             document.getElementById('photoProfil').src = photo;
@@ -4100,7 +4100,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     } else {
                         favContainer.innerHTML = favStats.map(f => `
                                 <div class="card-item">
-                                    <img src="${f.image || '/images/produit.png'}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.src='/images/produit.png'">
+                                    <img src="${f.image || '/images/app/produit.svg'}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.src='/images/app/produit.svg'">
                                     <span class="title">${f.productName}</span>
                                     <span class="price"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> ${f.favoriteCount}</span>
                                 </div>
@@ -5534,7 +5534,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
                 return `
                     <div class="chat-conv-item ${isActive ? 'active' : ''}" data-id="${conv._id}">
-                        <img src="${otherUser.profilePicture || '/images/profil.png'}" alt="" onerror="this.src='/images/profil.png'">
+                        <img src="${otherUser.profilePicture || '/images/app/avatar.svg'}" alt="" onerror="this.src='/images/app/avatar.svg'">
                         <div class="conv-info">
                             <div class="conv-name">${otherUser.firstName || otherUser.name || 'Utilisateur'}</div>
                             <div class="conv-preview">${lastMsg.length > 40 ? lastMsg.substring(0, 40) + '...' : lastMsg}</div>
@@ -5707,7 +5707,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
         function showCallNotification(caller, isVideo) {
             const notif = document.getElementById('callNotification');
-            document.getElementById('notifCallAvatar').src = caller.profilePicture || '/images/profil.png';
+            document.getElementById('notifCallAvatar').src = caller.profilePicture || '/images/app/avatar.svg';
             document.getElementById('notifCallName').textContent = caller.firstName || caller.name || 'Appelant';
             document.getElementById('notifCallStatus').textContent = isVideo ? 'Appel vidéo entrant...' : 'Appel vocal entrant...';
             notif.classList.add('show');
@@ -5783,7 +5783,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             const overlay = document.getElementById('callOverlay');
             overlay.classList.add('active');
 
-            document.getElementById('callAvatar').src = otherUser.profilePicture || '/images/profil.png';
+            document.getElementById('callAvatar').src = otherUser.profilePicture || '/images/app/avatar.svg';
             document.getElementById('callName').textContent = otherUser.firstName || otherUser.name || 'Utilisateur';
             document.getElementById('callStatus').textContent = 'Appel en cours...';
             document.getElementById('callIncomingActions').style.display = 'none';

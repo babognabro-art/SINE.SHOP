@@ -6,7 +6,7 @@
  * - L'API (api.sineshophome.com) n'est JAMAIS mise en cache
  * Incrémentez VERSION à chaque déploiement pour rafraîchir les caches.
  * ===================================================== */
-const VERSION = 'v3-2026-12-08';
+const VERSION = 'v4-2026-12-08';
 const SHELL_CACHE = `sine-shell-${VERSION}`;
 const PAGE_CACHE = `sine-pages-${VERSION}`;
 const ASSET_CACHE = `sine-assets-${VERSION}`;
@@ -26,7 +26,8 @@ const SHELL = [
   '/js/api.js',
   '/images/app/icon-192.png',
   '/images/app/icon-512.png',
-  '/images/logo.png.png',
+  '/images/app/avatar.svg',
+  '/images/app/produit.svg',
 ];
 
 self.addEventListener('install', (event) => {

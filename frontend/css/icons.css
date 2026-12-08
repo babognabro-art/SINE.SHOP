@@ -43,3 +43,18 @@
 }
 /* Boutons composés uniquement d'une icône : l'icône remplit le bouton */
 button > .si:only-child, a > .si:only-child { vertical-align: middle; }
+
+/* =========================================================
+   Marques tierces sans image : pastilles texte aux couleurs de chaque
+   marque (paiement, cartes, connexion sociale). Aucune image à charger.
+   ========================================================= */
+.brand-badge{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:30px;padding:0 8px;border-radius:8px;font:800 .72rem/1 'Outfit',system-ui,sans-serif;letter-spacing:.04em;background:#fff;border:1px solid #e2e8f0;white-space:nowrap}
+.brand-visa{color:#1a1f71;font-style:italic;font-size:.85rem}
+.brand-mastercard{color:#fff;background:linear-gradient(90deg,#eb001b 0 50%,#f79e1b 50% 100%);border-color:transparent;text-transform:lowercase}
+.brand-amex{color:#fff;background:#2e77bc;border-color:transparent}
+.brand-maestro{color:#fff;background:linear-gradient(90deg,#0099df 0 50%,#ed0006 50% 100%);border-color:transparent}
+.brand-discover{color:#231f20;background:linear-gradient(90deg,#fff 0 70%,#ff6000 70% 100%)}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font:800 .9rem/1 Arial,sans-serif;flex:0 0 22px}
+.brand-google{background:#fff;color:#4285f4;border:1px solid #dadce0}
+.brand-facebook{background:#1877f2;color:#fff;font-size:1rem}
+.bank-logo-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.92);color:#0b1937;font-size:1.4rem}

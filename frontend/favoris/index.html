@@ -770,16 +770,16 @@
                     const id = p._id;
                     const prix = p.discountedPrice || p.price || 0;
                     const ancienPrix = p.discountedPrice ? p.price : null;
-                    const image = p.images?.[0]?.url || '/images/produit.png';
+                    const image = p.images?.[0]?.url || '/images/app/produit.svg';
                     const nom = p.name || 'Produit';
                     const categorie = p.category?.name || 'Catégorie';
                     const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
-                    const vendeurPhoto = p.seller?.profilePicture || '/images/profil.png';
+                    const vendeurPhoto = p.seller?.profilePicture || '/images/app/avatar.svg';
 
                     return `
                         <div class="product-card" data-id="${id}">
                             <div class="image-wrapper">
-                                <img src="${image}" alt="${nom}" loading="lazy" onerror="this.src='/images/produit.png'">
+                                <img src="${image}" alt="${nom}" loading="lazy" onerror="this.src='/images/app/produit.svg'">
                                 <button class="remove-btn" onclick="retirerFavori('${id}')" title="Retirer des favoris">
                                     <i class="fa-solid fa-xmark"></i>
                                 </button>
@@ -792,7 +792,7 @@
                                     ${ancienPrix ? `<span class="old">${formatPrix(ancienPrix)}</span>` : ''}
                                 </div>
                                 <div class="vendeur">
-                                    <img src="${vendeurPhoto}" alt="${vendeur}" onerror="this.src='/images/profil.png'">
+                                    <img src="${vendeurPhoto}" alt="${vendeur}" onerror="this.src='/images/app/avatar.svg'">
                                     ${vendeur}
                                 </div>
                                 <div class="actions">

@@ -987,7 +987,7 @@
                 panierBody.innerHTML = items.map(item => {
                     const produit = item.product || {};
                     const totalItem = (item.price || 0) * (item.quantity || 1);
-                    const image = produit.images?.[0]?.url || '/images/produit.png';
+                    const image = produit.images?.[0]?.url || '/images/app/produit.svg';
                     const vendeurNom = produit.seller?.storeName || `${produit.seller?.firstName || ''} ${produit.seller?.lastName || ''}`.trim() || 'Vendeur';
 
                     // Variantes déjà choisies (taille/couleur/matière/etc., selon la
@@ -1000,7 +1000,7 @@
                         <tr data-id="${produit._id}">
                             <td>
                                 <div class="product-cell">
-                                    <img src="${image}" alt="${produit.name || 'Produit'}" onerror="this.src='/images/produit.png'">
+                                    <img src="${image}" alt="${produit.name || 'Produit'}" onerror="this.src='/images/app/produit.svg'">
                                     <div class="info">
                                         <div class="name">${produit.name || 'Produit'}</div>
                                         <div class="vendor"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> ${vendeurNom}</div>

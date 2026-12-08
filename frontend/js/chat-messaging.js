@@ -108,11 +108,11 @@
                 container.innerHTML = archivedConversationsCache.map(conv => {
                     const other = getOtherParticipant(conv);
                     const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
-                    const avatar = other?.profilePicture || '/images/profil.png';
+                    const avatar = other?.profilePicture || '/images/app/avatar.svg';
                     const preview = formatMessagePreview(conv.lastMessage);
                     return `
                         <div class="chat-conv-item">
-                            <img src="${avatar}" alt="" onerror="this.src='/images/profil.png'">
+                            <img src="${avatar}" alt="" onerror="this.src='/images/app/avatar.svg'">
                             <div class="conv-info">
                                 <div class="conv-name">${escapeHtml(name)}</div>
                                 <div class="conv-preview">${escapeHtml(preview)}</div>
@@ -132,13 +132,13 @@
             container.innerHTML = conversations.map(conv => {
                 const other = getOtherParticipant(conv);
                 const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
-                const avatar = other?.profilePicture || '/images/profil.png';
+                const avatar = other?.profilePicture || '/images/app/avatar.svg';
                 const preview = formatMessagePreview(conv.lastMessage);
                 const unread = getMyUnreadCount(conv);
                 const isActive = activeConversation && activeConversation._id === conv._id;
                 return `
                     <div class="chat-conv-item ${isActive ? 'active' : ''}" onclick="window.SineChatActive.openConversation('${conv._id}')">
-                        <img src="${avatar}" alt="" onerror="this.src='/images/profil.png'">
+                        <img src="${avatar}" alt="" onerror="this.src='/images/app/avatar.svg'">
                         <div class="conv-info">
                             <div class="conv-name">${escapeHtml(name)}</div>
                             <div class="conv-preview">${escapeHtml(preview)}</div>
@@ -201,7 +201,7 @@
 
             const other = getOtherParticipant(conv);
             document.getElementById('chatOtherName').textContent = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
-            document.getElementById('chatOtherAvatar').src = other?.profilePicture || '/images/profil.png';
+            document.getElementById('chatOtherAvatar').src = other?.profilePicture || '/images/app/avatar.svg';
             document.getElementById('chatOtherStatus').textContent = other?.role ? roleLabel(other.role) : '';
             updateOtherStatusDisplay();
 
@@ -295,7 +295,7 @@
                 }
                 list.innerHTML = livreurs.map(l => `
                     <div class="chat-conv-item" onclick="window.SineChatActive.sendLivreurSuggestion('${l._id}', '${escapeHtml(`${l.firstName || ''} ${l.lastName || ''}`.trim())}', '${l.profilePicture || ''}', '${l.vehicleType || ''}', '${l.address?.city || ''}')">
-                        <img src="${l.profilePicture || '/images/profil.png'}" alt="" onerror="this.src='/images/profil.png'">
+                        <img src="${l.profilePicture || '/images/app/avatar.svg'}" alt="" onerror="this.src='/images/app/avatar.svg'">
                         <div class="conv-info">
                             <div class="conv-name">${escapeHtml(`${l.firstName || ''} ${l.lastName || ''}`.trim())}</div>
                             <div class="conv-preview">${escapeHtml(l.vehicleType || '')} ${l.address?.city ? '· ' + escapeHtml(l.address.city) : ''}</div>
@@ -361,12 +361,12 @@
                 case 'share': {
                     const shareType = msg.metadata?.shareType;
                     const title = msg.metadata?.previewTitle || 'Élément partagé';
-                    const img = msg.metadata?.previewImage || '/images/produit.png';
+                    const img = msg.metadata?.previewImage || '/images/app/produit.svg';
                     if (shareType === 'livreur-suggestion') {
                         // Pas de page profil livreur publique — carte
                         // informative non cliquable (nom, véhicule, ville).
                         body = `<div class="chat-share-card">
-                                    <img src="${img || '/images/profil.png'}" alt="" onerror="this.src='/images/profil.png'">
+                                    <img src="${img || '/images/app/avatar.svg'}" alt="" onerror="this.src='/images/app/avatar.svg'">
                                     <div><div class="share-title">${escapeHtml(title)}</div><div class="share-sub"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bike"></use></svg> ${escapeHtml(msg.metadata?.vehicleType || 'Livreur')}${msg.metadata?.city ? ' · ' + escapeHtml(msg.metadata.city) : ''}</div></div>
                                 </div>`;
                         break;
@@ -377,7 +377,7 @@
                         ? `window.SineAPI.downloadOrderInvoice('${msg.metadata?.shareId}')`
                         : `window.location.href='${shareLinkFor(shareType, msg.metadata?.shareId, msg.metadata)}'`;
                     body = `<div class="chat-share-card" onclick="${clickAction}">
-                                <img src="${img}" alt="" onerror="this.src='/images/produit.png'">
+                                <img src="${img}" alt="" onerror="this.src='/images/app/produit.svg'">
                                 <div><div class="share-title">${escapeHtml(title)}</div><div class="share-sub">${shareLabelFor(shareType)}</div></div>
                             </div>`;
                     break;
@@ -554,7 +554,7 @@
                 const other = getOtherParticipant(conv);
                 const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
                 return `<div class="chat-conv-item" onclick="window.SineChatActive.confirmForward('${conv._id}')">
-                    <img src="${other?.profilePicture || '/images/profil.png'}" alt="" onerror="this.src='/images/profil.png'">
+                    <img src="${other?.profilePicture || '/images/app/avatar.svg'}" alt="" onerror="this.src='/images/app/avatar.svg'">
                     <div class="conv-info"><div class="conv-name">${escapeHtml(name)}</div></div>
                 </div>`;
             }).join('');
@@ -738,7 +738,7 @@
                 const other = getOtherParticipant(conv);
                 const name = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
                 return `<div class="chat-conv-item" onclick="window.SineChatActive.confirmShare('${conv._id}')">
-                    <img src="${other?.profilePicture || '/images/profil.png'}" alt="" onerror="this.src='/images/profil.png'">
+                    <img src="${other?.profilePicture || '/images/app/avatar.svg'}" alt="" onerror="this.src='/images/app/avatar.svg'">
                     <div class="conv-info"><div class="conv-name">${escapeHtml(name)}</div></div>
                 </div>`;
             }).join('');
@@ -865,7 +865,7 @@
             overlay.classList.add('active');
             overlay.classList.toggle('voice-mode', currentCallType !== 'video');
             document.getElementById('callName').textContent = currentCallPartner?.name || '—';
-            document.getElementById('callAvatar').src = currentCallPartner?.avatar || '/images/profil.png';
+            document.getElementById('callAvatar').src = currentCallPartner?.avatar || '/images/app/avatar.svg';
             document.getElementById('callIncomingActions').style.display = state === 'incoming' ? 'flex' : 'none';
             document.getElementById('callControls').style.display = (state === 'calling' || state === 'connecting') ? 'flex' : 'none';
             const labels = { calling: 'Appel en cours...', incoming: 'Appel entrant...', connecting: 'Connexion...' };
@@ -939,7 +939,7 @@
             if (!other) return;
 
             currentCallType = type;
-            currentCallPartner = { id: other._id, name: other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim(), avatar: other.profilePicture || '/images/profil.png' };
+            currentCallPartner = { id: other._id, name: other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim(), avatar: other.profilePicture || '/images/app/avatar.svg' };
             isCaller = true;
 
             try {
@@ -1068,7 +1068,7 @@
             document.getElementById('chatThreadDropdown').classList.remove('open');
             if (!activeConversation) return;
             const other = getOtherParticipant(activeConversation);
-            document.getElementById('aboutAvatar').src = other?.profilePicture || '/images/profil.png';
+            document.getElementById('aboutAvatar').src = other?.profilePicture || '/images/app/avatar.svg';
             document.getElementById('aboutName').textContent = other ? (other.storeName || `${other.firstName || ''} ${other.lastName || ''}`.trim()) : 'Utilisateur';
             document.getElementById('aboutRole').textContent = other?.role ? roleLabel(other.role) : '';
             document.getElementById('aboutMsgCount').textContent = chatMessages.length;
@@ -1251,8 +1251,8 @@
             currentCallType = data.callType || 'audio';
             const caller = getConversations().map(getOtherParticipant).find(p => p && p._id === data.callerId);
             currentCallPartner = caller
-                ? { id: caller._id, name: caller.storeName || `${caller.firstName || ''} ${caller.lastName || ''}`.trim(), avatar: caller.profilePicture || '/images/profil.png' }
-                : { id: data.callerId, name: data.callerName || 'Appel entrant', avatar: '/images/profil.png' };
+                ? { id: caller._id, name: caller.storeName || `${caller.firstName || ''} ${caller.lastName || ''}`.trim(), avatar: caller.profilePicture || '/images/app/avatar.svg' }
+                : { id: data.callerId, name: data.callerName || 'Appel entrant', avatar: '/images/app/avatar.svg' };
             showCallOverlay('incoming');
             playRingtone(currentCallType === 'video' ? 'incoming-video' : 'incoming-voice');
         });
@@ -1354,7 +1354,7 @@
                 list.innerHTML = produits.map(p => `
                     <label style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;">
                         <input type="checkbox" class="propose-product-check" value="${p._id}" style="width:18px;height:18px;">
-                        <img src="${p.images?.[0] || '/images/produit.png'}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.src='/images/produit.png'">
+                        <img src="${p.images?.[0] || '/images/app/produit.svg'}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.src='/images/app/produit.svg'">
                         <div style="flex:1;">
                             <div style="font-size:0.85rem;font-weight:600;">${escapeHtml(p.name || 'Produit')}</div>
                             <div style="font-size:0.75rem;color:#64748b;">${(p.price || 0).toLocaleString('fr-FR')} FCFA</div>

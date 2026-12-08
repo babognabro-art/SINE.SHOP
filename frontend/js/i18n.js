@@ -1,9 +1,9 @@
 /*======================================================
 SINE.SHOP - SYSTÈME DE TRADUCTION (i18n)
 Fournit window.SINE.translate(key, lang), appelé par les pages
-login.html / registerclient.html / registerdelivery.html /
-registervendeur.html / registersineshopaffiliation.html /
-registeradministrateur.html — qui l'appelaient déjà sans que
+/connexion / /inscription-client / /inscription-livreur /
+/inscription-vendeur / /inscription-affiliation /
+/inscription-admin — qui l'appelaient déjà sans que
 cette fonction n'ait jamais existé nulle part (le sélecteur de
 langue ne traduisait donc rien du tout).
 Charger ce fichier après config.js.
@@ -14,7 +14,7 @@ Charger ce fichier après config.js.
 const SINE_TRANSLATIONS = {
     "common.back": { fr: "Retour", en: "Back", es: "Volver", ar: "رجوع" },
 
-    // ---- AUTH (login.html) ----
+    // ---- AUTH (/connexion) ----
     "auth.login_title": { fr: "🔐 Connexion", en: "🔐 Login", es: "🔐 Iniciar sesión", ar: "🔐 تسجيل الدخول" },
     "auth.login_subtitle": { fr: "Accédez à votre espace personnel SINE.SHOP.", en: "Access your personal SINE.SHOP space.", es: "Accede a tu espacio personal de SINE.SHOP.", ar: "الوصول إلى مساحتك الشخصية في SINE.SHOP." },
     "auth.label_type": { fr: "Type de compte", en: "Account type", es: "Tipo de cuenta", ar: "نوع الحساب" },
@@ -36,7 +36,7 @@ const SINE_TRANSLATIONS = {
     "auth.btn_cancel": { fr: "Annuler", en: "Cancel", es: "Cancelar", ar: "إلغاء" },
     "auth.btn_reset": { fr: "📧 Envoyer le lien", en: "📧 Send the link", es: "📧 Enviar el enlace", ar: "📧 إرسال الرابط" },
 
-    // ---- CLIENT (registerclient.html) ----
+    // ---- CLIENT (/inscription-client) ----
     "client.register_title": { fr: "📝 Créer un compte client", en: "📝 Create a customer account", es: "📝 Crear una cuenta de cliente", ar: "📝 إنشاء حساب عميل" },
     "client.register_subtitle": { fr: "Inscrivez-vous pour acheter, réserver et suivre vos commandes.", en: "Sign up to buy, reserve and track your orders.", es: "Regístrate para comprar, reservar y seguir tus pedidos.", ar: "سجّل للشراء والحجز وتتبع طلباتك." },
     "client.label_firstname": { fr: "Prénom", en: "First name", es: "Nombre", ar: "الاسم الأول" },
@@ -53,7 +53,7 @@ const SINE_TRANSLATIONS = {
     "client.facebook": { fr: "Continuer avec Facebook", en: "Continue with Facebook", es: "Continuar con Facebook", ar: "المتابعة باستخدام Facebook" },
     "client.login_link": { fr: "Vous avez déjà un compte ?", en: "Already have an account?", es: "¿Ya tienes una cuenta?", ar: "لديك حساب بالفعل؟" },
 
-    // ---- DELIVERER (registerdelivery.html) ----
+    // ---- DELIVERER (/inscription-livreur) ----
     "deliverer.register_title": { fr: "🚚 Créer un compte livreur", en: "🚚 Create a courier account", es: "🚚 Crear una cuenta de repartidor", ar: "🚚 إنشاء حساب موصّل" },
     "deliverer.register_subtitle": { fr: "Inscrivez-vous pour effectuer des livraisons et gagner de l'argent.", en: "Sign up to make deliveries and earn money.", es: "Regístrate para hacer entregas y ganar dinero.", ar: "سجّل لتوصيل الطلبات وكسب المال." },
     "deliverer.label_firstname": { fr: "Prénom", en: "First name", es: "Nombre", ar: "الاسم الأول" },
@@ -78,7 +78,7 @@ const SINE_TRANSLATIONS = {
     "deliverer.google": { fr: "Continuer avec Google", en: "Continue with Google", es: "Continuar con Google", ar: "المتابعة باستخدام Google" },
     "deliverer.facebook": { fr: "Continuer avec Facebook", en: "Continue with Facebook", es: "Continuar con Facebook", ar: "المتابعة باستخدام Facebook" },
 
-    // ---- SELLER (registervendeur.html) ----
+    // ---- SELLER (/inscription-vendeur) ----
     "seller.register_title": { fr: "📦 Créer un compte vendeur", en: "📦 Create a seller account", es: "📦 Crear una cuenta de vendedor", ar: "📦 إنشاء حساب بائع" },
     "seller.register_subtitle": { fr: "Inscrivez-vous pour vendre vos produits sur SINE.SHOP.", en: "Sign up to sell your products on SINE.SHOP.", es: "Regístrate para vender tus productos en SINE.SHOP.", ar: "سجّل لبيع منتجاتك على SINE.SHOP." },
     "seller.label_firstname": { fr: "Prénom", en: "First name", es: "Nombre", ar: "الاسم الأول" },
@@ -111,7 +111,7 @@ const SINE_TRANSLATIONS = {
     "seller.btn_verify_code": { fr: "✅ Vérifier", en: "✅ Verify", es: "✅ Verificar", ar: "✅ تحقق" },
     "seller.resend": { fr: "📤 Renvoyer le code", en: "📤 Resend the code", es: "📤 Reenviar el código", ar: "📤 إعادة إرسال الرمز" },
 
-    // ---- AFFILIATE (registersineshopaffiliation.html) ----
+    // ---- AFFILIATE (/inscription-affiliation) ----
     "affiliate.title": { fr: "Devenir Partenaire SINE.SHOP", en: "Become a SINE.SHOP Partner", es: "Conviértete en socio de SINE.SHOP", ar: "كن شريكاً في SINE.SHOP" },
     "affiliate.subtitle": { fr: "Rejoignez le programme d'affiliation et gagnez des commissions sur chaque achat réalisé via vos codes promo.", en: "Join the affiliate program and earn commissions on every purchase made through your promo codes.", es: "Únete al programa de afiliados y gana comisiones por cada compra realizada con tus códigos promocionales.", ar: "انضم إلى برنامج الشراكة واكسب عمولات عن كل عملية شراء عبر أكوادك الترويجية." },
     "affiliate.benefit1": { fr: "Gagnez jusqu'à 0,35% sur les achats", en: "Earn up to 0.35% on purchases", es: "Gana hasta un 0,35% en las compras", ar: "اربح حتى 0.35% من المشتريات" },
@@ -158,7 +158,7 @@ const SINE_TRANSLATIONS = {
     "affiliate.btn_register": { fr: "Devenir partenaire", en: "Become a partner", es: "Convertirse en socio", ar: "كن شريكاً" },
     "affiliate.login_link": { fr: "Vous avez déjà un compte ?", en: "Already have an account?", es: "¿Ya tienes una cuenta?", ar: "لديك حساب بالفعل؟" },
 
-    // ---- ADMIN (registeradministrateur.html) ----
+    // ---- ADMIN (/inscription-admin) ----
     "admin.register_title": { fr: "🛡️ Créer un compte administrateur", en: "🛡️ Create an administrator account", es: "🛡️ Crear una cuenta de administrador", ar: "🛡️ إنشاء حساب مسؤول" },
     "admin.register_subtitle": { fr: "Inscrivez-vous pour gérer la plateforme SINE.SHOP.", en: "Sign up to manage the SINE.SHOP platform.", es: "Regístrate para administrar la plataforma SINE.SHOP.", ar: "سجّل لإدارة منصة SINE.SHOP." },
     "admin.label_firstname": { fr: "Prénom", en: "First name", es: "Nombre", ar: "الاسم الأول" },

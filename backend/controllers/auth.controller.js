@@ -530,7 +530,7 @@ const forgotSecurityCode = asyncHandler(async (req, res) => {
   if (user && PRIVILEGED_ROLES.includes(user.role) && user.securityCode) {
     const expiresAt = Date.now() + SECURITY_CODE_RESET_TTL_MS;
     const sig = signSecurityCodeResetToken(user._id, expiresAt);
-    const resetUrl = `${process.env.FRONTEND_URL || 'https://www.sineshophome.com'}/html/login.html?resetSecurityCode=1&uid=${user._id}&exp=${expiresAt}&sig=${sig}`;
+    const resetUrl = `${process.env.FRONTEND_URL || 'https://www.sineshophome.com'}/connexion?resetSecurityCode=1&uid=${user._id}&exp=${expiresAt}&sig=${sig}`;
 
     try {
       await EmailService.sendSecurityCodeResetLink(user.email, resetUrl, user.firstName, user.preferredLanguage);

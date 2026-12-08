@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 // Candidature "Demande d'accès Administrateur" soumise depuis
-// frontend/html/seler-page.html. Accessible sans compte connecté (le
+// frontend/inscription. Accessible sans compte connecté (le
 // candidat n'a pas forcément de compte SINE.SHOP au moment de postuler).
 const adminApplicationSchema = new mongoose.Schema({
   firstName: { type: String, required: true, trim: true },

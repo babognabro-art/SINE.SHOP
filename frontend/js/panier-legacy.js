@@ -893,7 +893,7 @@ function envoyerVersCommande(){
 
     window.location.href =
 
-    "../html/commande.html";
+    "/commande";
 
 }
 

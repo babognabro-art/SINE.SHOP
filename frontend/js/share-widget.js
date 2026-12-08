@@ -14,7 +14,7 @@
     }
 
     window.shareProduct = async function(id, cardEl) {
-        const url = `${window.location.origin}/html/collections.html?produit=${id}`;
+        const url = `${window.location.origin}/collections?produit=${id}`;
         // Le nom n'est jamais passé en argument (risque d'apostrophes dans le
         // titre du produit cassant l'attribut onclick) — récupéré depuis la
         // carte cliquée elle-même si possible, sinon titre générique.

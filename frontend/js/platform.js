@@ -9,9 +9,9 @@
   const role = () => user()?.role || 'client';
 
   const restrictedByRole = new Set([
-    'collections.html','search.html','panier.html','commande.html','confirmation.html',
-    'paiement.html','payment.html','reservation.html','sinepay.html','suivi.html',
-    'vetements.html','chaussures.html','montres.html','sport.html','maison.html',
+    '/collections','/recherche','/panier','/commande','/confirmation',
+    'paiement.html','/paiement','/reservation','/sinepay','/suivi',
+    '/vetements','/chaussures','/montres','/sport','maison.html',
     'electronique.html','beaute.html','alimentation.html','auto.html','livres.html','jeux.html'
   ]);
   function guardRole() {
@@ -19,13 +19,13 @@
     if (!['seller','livreur','affiliate'].includes(r)) return;
     const page = location.pathname.split('/').pop().toLowerCase();
     if (!restrictedByRole.has(page)) return;
-    const destinations = { seller:'vendeur.html', livreur:'livreur.html', affiliate:'sineshopaffiliation.html' };
+    const destinations = { seller:'/vendeur', livreur:'/livreur', affiliate:'/affiliation' };
     const target = destinations[r];
     if (target && !page.startsWith(target.replace('.html',''))) location.replace(`../html/${target}`);
   }
 
   function applyVitrineHeader() {
-    const commercePages = new Set(['panier.html','commande.html','confirmation.html','search.html','paiement.html','payment.html','reservation.html','sinepay.html','suivi.html']);
+    const commercePages = new Set(['/panier','/commande','/confirmation','/recherche','paiement.html','/paiement','/reservation','/sinepay','/suivi']);
     const page = location.pathname.split('/').pop().toLowerCase();
     document.querySelectorAll('header').forEach(h => h.classList.add('sine-theme-header'));
     if (commercePages.has(page)) document.querySelectorAll('header').forEach(h => h.classList.add('sine-platform-sky-header'));
@@ -81,7 +81,7 @@
   }
 
   function welcomeVoice() {
-    const params=new URLSearchParams(location.search); if(params.get('welcome')!=='1'||location.pathname.split('/').pop()!=='index.html') return;
+    const params=new URLSearchParams(location.search); if(params.get('welcome')!=='1'||location.pathname.split('/').pop()!=='/') return;
     const key='sineWelcomeVoicePlayed'; if(sessionStorage.getItem(key)) return; sessionStorage.setItem(key,'1');
     const u=user(); if(!u) return;
     const lang=(u.preferredLanguage||document.documentElement.lang||'fr').slice(0,2);
@@ -91,7 +91,7 @@
   }
 
   async function installProfileVisibilityControls(){
-    const page=location.pathname.split('/').pop().toLowerCase(); if(!['client.html','vendeur.html','livreur.html','sineshopaffiliation.html'].includes(page)||!user()||!window.SineAPI)return;
+    const page=location.pathname.split('/').pop().toLowerCase(); if(!['/client','/vendeur','/livreur','/affiliation'].includes(page)||!user()||!window.SineAPI)return;
     if($('#sineProfileVisibility'))return;
     const u=user(), sellerOrDriver=['seller','livreur'].includes(u.role), v=u.profileVisibility||{};
     const box=document.createElement('section'); box.id='sineProfileVisibility'; box.className='sine-profile-visibility';

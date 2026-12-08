@@ -167,7 +167,7 @@
         tray.classList.add('active');
         document.getElementById('cmpTrayCount').textContent = items.length;
         document.getElementById('cmpTrayThumbs').innerHTML = items.map(p =>
-            `<img src="${p.images?.[0]?.url || '../images/produit.png'}" alt="" onerror="this.src='../images/produit.png'">`
+            `<img src="${p.images?.[0]?.url || '/images/produit.png'}" alt="" onerror="this.src='/images/produit.png'">`
         ).join('');
         const btn = document.getElementById('cmpTrayBtn');
         btn.disabled = items.length < 2;
@@ -216,14 +216,14 @@
                     const isReco = p._id === reco.product._id;
                     const enPromo = p.discountedPrice && p.discountedPrice < p.price;
                     const prix = enPromo ? p.discountedPrice : (p.price || 0);
-                    const image = p.images?.[0]?.url || '../images/produit.png';
+                    const image = p.images?.[0]?.url || '/images/produit.png';
                     const estDispo = (p.stock || 0) > 0;
                     const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
                     return `
                         <div class="cmp-item ${isReco ? 'reco' : ''}">
                             ${isReco ? '<div class="cmp-badge">🏆 Recommandé</div>' : ''}
                             <button class="cmp-remove" onclick="window.ComparisonWidget.remove('${p._id}')"><i class="fa-solid fa-xmark"></i></button>
-                            <img src="${image}" alt="${p.name || 'Produit'}" onerror="this.src='../images/produit.png'">
+                            <img src="${image}" alt="${p.name || 'Produit'}" onerror="this.src='/images/produit.png'">
                             <h4>${p.name || 'Produit'}</h4>
                             <div class="cmp-price">${formatPrix(prix)}</div>
                             <div class="cmp-line"><span>Catégorie</span><span>${p.category?.name || '—'}</span></div>

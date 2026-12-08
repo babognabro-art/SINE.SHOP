@@ -1,8 +1,8 @@
 // =========================================================
 // SINE.SHOP — DÉTECTION DE CATÉGORIE + CHAMPS DE VARIANTES
-// Extrait de vendeur.html (formulaire de publication) pour être
+// Extrait de /vendeur (formulaire de publication) pour être
 // réutilisé partout où les mêmes champs doivent apparaître selon le
-// type de produit — notamment panier.html (modification des variantes
+// type de produit — notamment /panier (modification des variantes
 // d'un article déjà ajouté). Une seule source de vérité : si une
 // catégorie est ajoutée/modifiée ici, les deux pages en bénéficient.
 // =========================================================
@@ -29,8 +29,8 @@
     }
 
     // Champs spécifiques affichés selon le type de catégorie détecté —
-    // stockés dans Product.attributes côté fiche produit (vendeur.html),
-    // et dans Cart.items[].selectedAttributes côté panier (panier.html).
+    // stockés dans Product.attributes côté fiche produit (/vendeur),
+    // et dans Cart.items[].selectedAttributes côté panier (/panier).
     const CATEGORY_FIELDS = {
         vetements: [
             { key: 'taille', label: 'Taille(s) disponible(s)', type: 'select', multi: true, options: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Unique'] },

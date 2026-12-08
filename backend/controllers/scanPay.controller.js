@@ -27,7 +27,7 @@ function buildScanPayUrl(orderId) {
   const expiresAt = Date.now() + SCAN_PAY_TTL_MS;
   const sig = signScanPayToken(orderId, expiresAt);
   const base = process.env.FRONTEND_URL || 'https://www.sineshophome.com';
-  return `${base}/html/sinepay.html?scanpay=${orderId}&exp=${expiresAt}&sig=${sig}`;
+  return `${base}/sinepay?scanpay=${orderId}&exp=${expiresAt}&sig=${sig}`;
 }
 
 // GET /api/scan-pay/:orderId/link — réservé au livreur assigné à CETTE

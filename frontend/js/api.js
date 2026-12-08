@@ -15,7 +15,7 @@
     const API_URL = (window.SINE && window.SINE.config && window.SINE.config.API_URL) || 'https://api.sineshophome.com/api';
 
     // Clés localStorage — alignées sur celles déjà utilisées par
-    // index.html / login.html (sineToken / sineUser)
+    // / / /connexion (sineToken / sineUser)
     function getToken() {
         return localStorage.getItem('sineToken');
     }
@@ -310,7 +310,7 @@
             await apiCall('/auth/logout', { method: 'POST' });
         } catch (e) { /* on nettoie la session locale même si l'appel échoue */ }
         clearSession();
-        window.location.href = '../html/index.html';
+        window.location.href = '/';
     }
 
     function isAuthenticated() {
@@ -459,7 +459,7 @@
     }
 
     // Signalements — un vrai bouton "Signaler" existait déjà sur la
-    // messagerie (assistant-ai.html) mais n'envoyait rien réellement au
+    // messagerie (/assistant) mais n'envoyait rien réellement au
     // serveur, juste un message de confirmation trompeur.
     async function createReport(targetType, targetId, reason, details) {
         return await apiCall('/reports', {
@@ -542,7 +542,7 @@
         return json; // { url, public_id }
     }
 
-    // Candidature "Demande d'accès Administrateur" (seler-page.html) —
+    // Candidature "Demande d'accès Administrateur" (/inscription) —
     // publique, ne nécessite pas de session (le candidat n'a pas forcément
     // de compte SINE.SHOP au moment de postuler).
     async function submitAdminApplication(formData) {

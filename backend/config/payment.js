@@ -9,7 +9,7 @@ let paymentConfig = {
   apiKey: process.env.CINETPAY_APIKEY || '',
   siteId: process.env.CINETPAY_SITE_ID || '',
   notifyUrl: process.env.CINETPAY_NOTIFY_URL || `${process.env.SERVER_URL || 'http://localhost:5000'}/api/payments/webhook`,
-  returnUrl: process.env.CINETPAY_RETURN_URL || `${process.env.CLIENT_URL || 'http://localhost:5500'}/html/confirmation.html`,
+  returnUrl: process.env.CINETPAY_RETURN_URL || `${process.env.CLIENT_URL || 'http://localhost:5500'}/confirmation`,
 };
 
 const CINETPAY_PAYMENT_URL = 'https://api-checkout.cinetpay.com/v2/payment';

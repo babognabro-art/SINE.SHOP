@@ -71,7 +71,7 @@ class SMSService {
   }
 
   static async sendDeliveryInfo(to, orderId, livreurName) {
-    const message = `🚚 SINE.SHOP - ${livreurName} est en route pour livrer votre commande #${orderId}. Suivez-la en direct sur https://www.sineshophome.com/suivi.html?commande=${orderId}`;
+    const message = `🚚 SINE.SHOP - ${livreurName} est en route pour livrer votre commande #${orderId}. Suivez-la en direct sur https://www.sineshophome.com/suivi?commande=${orderId}`;
     return await this.sendSMS(to, message);
   }
 

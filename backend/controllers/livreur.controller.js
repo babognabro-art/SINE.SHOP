@@ -130,7 +130,7 @@ const assignLivreurToOrder = asyncHandler(async (req, res) => {
       type: 'delivery_update',
       title: `🚚 Nouvelle livraison à prendre en charge`,
       message: `Commande #${order.orderNumber || order._id} — ${order.total} ${order.currency}. Rendez-vous chez le vendeur pour la récupérer.`,
-      data: { orderId: order._id, orderNumber: order.orderNumber, link: '../html/livreur.html?section=livraisons' },
+      data: { orderId: order._id, orderNumber: order.orderNumber, link: '/livreur?section=livraisons' },
       priority: 'high',
       channels: ['in_app', 'push'],
       eventId: order._id,

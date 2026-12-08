@@ -35,7 +35,7 @@ const createAdminInvite = asyncHandler(async (req, res) => {
     createdBy: req.user.id,
   });
 
-  const inviteUrl = `${FRONTEND_URL}/html/registeradministrateur.html?invite=${token}`;
+  const inviteUrl = `${FRONTEND_URL}/inscription-admin?invite=${token}`;
 
   sendCreated(res, { invite, inviteUrl }, 'Lien d\'invitation généré avec succès');
 });

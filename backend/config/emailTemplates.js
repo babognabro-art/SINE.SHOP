@@ -449,8 +449,8 @@ body,.email-wrapper{background-color:#ffffff!important}
 <div style="margin-top:8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:rgba(255,255,255,.40);">${escapeHtml(t.footer_year || '')} &nbsp;•&nbsp; ${escapeHtml(t.footer_location || '')}</div>
 </td></tr>
 <tr><td align="center" bgcolor="#07152b" style="padding:14px 40px 22px;background-color:#07152b;border-top:1px solid rgba(255,255,255,.06);">
-<a href="${website}/html/cgu.html" style="color:rgba(255,255,255,.35);font-family:Arial,Helvetica,sans-serif;font-size:11px;margin:0 8px;">${escapeHtml(t.legal_cgu || '')}</a>
-<a href="${website}/html/privacy.html" style="color:rgba(255,255,255,.35);font-family:Arial,Helvetica,sans-serif;font-size:11px;margin:0 8px;">${escapeHtml(t.legal_privacy || '')}</a>
+<a href="${website}/cgu" style="color:rgba(255,255,255,.35);font-family:Arial,Helvetica,sans-serif;font-size:11px;margin:0 8px;">${escapeHtml(t.legal_cgu || '')}</a>
+<a href="${website}/confidentialite" style="color:rgba(255,255,255,.35);font-family:Arial,Helvetica,sans-serif;font-size:11px;margin:0 8px;">${escapeHtml(t.legal_privacy || '')}</a>
 </td></tr>
 </table></td></tr></table>
 </body></html>`;

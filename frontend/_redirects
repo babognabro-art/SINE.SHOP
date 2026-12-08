@@ -1,46 +1,33 @@
 # =====================================================
-# SINE.SHOP — URLs propres (Option A : réécriture serveur)
+# SINE.SHOP — URLs propres
 # =====================================================
-# Render Static Site supporte ce fichier nativement (même syntaxe que
-# Netlify) — DOIT être placé à la racine du dossier PUBLIÉ configuré dans
-# le tableau de bord Render (Settings > Publish Directory). Si ce dossier
-# est bien "frontend" (comme webDir dans capacitor.config.ts), ce fichier
-# est déjà au bon endroit. Sinon, à vérifier/ajuster côté Render.
+# Chaque page vit désormais dans son propre dossier (ex: /panier/index.html)
+# et s'ouvre donc à l'adresse /panier — sans extension .html — sur n'importe
+# quel hébergeur statique (Render, Netlify, Vercel, Cloudflare, nginx…),
+# ET dans l'application native (Capacitor), sans règle de réécriture.
 #
-# Chaque ligne réécrit une URL propre vers le VRAI fichier .html, SANS
-# changer l'URL affichée dans la barre d'adresse du navigateur (code 200,
-# pas une redirection 301/302 qui changerait l'URL) — aucun fichier
-# déplacé, aucun lien existant cassé, exactement l'Option A du document
-# ("le fichier reste cgu.html mais l'utilisateur voit /cgu").
-#
-# Format : /url-propre  /vrai/fichier.html  200
+# Les anciennes adresses /html/xxx.html restent valides : chaque fichier
+# de /html/ est une petite page qui redirige vers la nouvelle URL en gardant
+# les paramètres (?id=…, #section). Les règles ci-dessous font la même
+# chose côté serveur (301) pour les hébergeurs qui lisent ce fichier.
 
-# --- Pages légales ---
-/cgu                    /html/cgu.html                 200
-/cgv                     /html/cgv.html                  200
-/privacy                /html/privacy.html              200
-/cookies                /html/cookies.html              200
-
-# --- Authentification / inscription ---
-/login                  /html/login.html                200
-/register               /html/seler-page.html           200
-
-# --- Marketplace ---
-/collections            /html/collections.html          200
-/search                 /html/search.html               200
-/account                /html/client.html                200
-/pay                    /html/sinepay.html               200
-
-# --- Administration ---
-/admin/finance          /html/admin-finance.html         200
-
-# Note : pas de règle générique "/admin" — 4 espaces admin distincts
-# existent (superadministrateur.html / administrateur.html /
-# moderateur.html / support.html), le bon choix dépend du rôle de
-# l'utilisateur connecté, une décision que login.html gère déjà
-# lui-même après authentification — une réécriture statique ne peut
-# pas remplacer cette logique.
-
-# Toute autre URL non listée ci-dessus continue de fonctionner EXACTEMENT
-# comme avant (ex: /html/vendeur.html reste accessible tel quel) — ce
-# fichier n'ajoute que des raccourcis, il ne retire jamais rien.
+/html/index.html                      /                         301
+/html/login.html                      /connexion                301
+/html/seler-page.html                 /inscription              301
+/html/registerclient.html             /inscription-client       301
+/html/registervendeur.html            /inscription-vendeur      301
+/html/registerdelivery.html           /inscription-livreur      301
+/html/registersineshopaffiliation.html /inscription-affiliation 301
+/html/registeradministrateur.html     /inscription-admin        301
+/html/registerfinance-admin.html      /inscription-finance      301
+/html/sineshopaffiliation.html        /affiliation              301
+/html/sineshopofficiel.html           /officiel                 301
+/html/superadministrateur.html        /superadmin               301
+/html/administrateur.html             /admin                    301
+/html/vendeur-profil.html             /boutique                 301
+/html/payment.html                    /paiement                 301
+/html/visamastercard.html             /carte                    301
+/html/assistant-ai.html               /assistant                301
+/html/privacy.html                    /confidentialite          301
+/html/search.html                     /recherche                301
+/html/:page.html                      /:page                    301

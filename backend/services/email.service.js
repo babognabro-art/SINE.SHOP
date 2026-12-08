@@ -39,7 +39,7 @@ class EmailService {
       user_name: name,
       otp_code: code,
       expiry_minutes: '5 minutes',
-      button_url: `${FRONTEND_URL}/html/login.html?verify=1&identifier=${encodeURIComponent(to)}`,
+      button_url: `${FRONTEND_URL}/connexion?verify=1&identifier=${encodeURIComponent(to)}`,
     });
   }
 
@@ -48,7 +48,7 @@ class EmailService {
       user_name: name,
       otp_code: code,
       expiry_minutes: '48 heures',
-      button_url: `${FRONTEND_URL}/html/login.html?reset=1&identifier=${encodeURIComponent(to)}`,
+      button_url: `${FRONTEND_URL}/connexion?reset=1&identifier=${encodeURIComponent(to)}`,
     });
   }
 
@@ -72,7 +72,7 @@ class EmailService {
       user_name: `${order.user?.firstName || ''}`.trim() || 'Client',
       order_number: order.orderNumber || order._id,
       order_amount: `${(order.total || 0).toLocaleString()} ${order.currency || 'XOF'}`,
-      button_url: `${FRONTEND_URL}/html/confirmation.html?id=${order._id}&type=commande`,
+      button_url: `${FRONTEND_URL}/confirmation?id=${order._id}&type=commande`,
     });
   }
 
@@ -92,7 +92,7 @@ class EmailService {
       user_name: userName || 'Client',
       order_number: orderNumberLabel,
       order_amount: `${total.toLocaleString()} ${currency}`,
-      button_url: `${FRONTEND_URL}/html/confirmation.html?group=${orderGroup}&type=commande`,
+      button_url: `${FRONTEND_URL}/confirmation?group=${orderGroup}&type=commande`,
     });
   }
 
@@ -102,7 +102,7 @@ class EmailService {
       order_number: payment.orderNumber || payment.order,
       paid_amount: `${(payment.amount || 0).toLocaleString()} ${payment.currency || 'XOF'}`,
       payment_method: payment.method || 'N/A',
-      button_url: `${FRONTEND_URL}/html/suivi.html?commande=${payment.order}`,
+      button_url: `${FRONTEND_URL}/suivi?commande=${payment.order}`,
     });
   }
 
@@ -110,7 +110,7 @@ class EmailService {
     return await send('payment_failed', to, lang, {
       user_name: `${order.user?.firstName || ''}`.trim() || 'Client',
       order_number: order.orderNumber || order._id,
-      button_url: `${FRONTEND_URL}/html/payment.html?commande=${order._id}`,
+      button_url: `${FRONTEND_URL}/paiement?commande=${order._id}`,
     });
   }
 
@@ -120,7 +120,7 @@ class EmailService {
       order_number: order.orderNumber || order._id,
       carrier: order.livreur ? `${order.livreur.firstName} ${order.livreur.lastName}` : 'SINE.SHOP',
       estimated_delivery: order.estimatedTime || '2-3 jours',
-      button_url: `${FRONTEND_URL}/html/suivi.html?commande=${order._id}`,
+      button_url: `${FRONTEND_URL}/suivi?commande=${order._id}`,
     });
   }
 
@@ -128,7 +128,7 @@ class EmailService {
     return await send('delivered', to, lang, {
       user_name: `${order.user?.firstName || ''}`.trim() || 'Client',
       order_number: order.orderNumber || order._id,
-      button_url: `${FRONTEND_URL}/html/client.html?section=commandes`,
+      button_url: `${FRONTEND_URL}/client?section=commandes`,
     });
   }
 
@@ -137,7 +137,7 @@ class EmailService {
       user_name: 'Client',
       sender_name: senderName,
       message_preview: (preview || '').substring(0, 100),
-      button_url: `${FRONTEND_URL}/html/client.html?section=messages`,
+      button_url: `${FRONTEND_URL}/client?section=messages`,
     });
   }
 
@@ -145,7 +145,7 @@ class EmailService {
     return await send('new_seller', to, lang, {
       user_name: sellerName,
       seller_name: sellerName,
-      button_url: `${FRONTEND_URL}/html/vendeur.html`,
+      button_url: `${FRONTEND_URL}/vendeur`,
     });
   }
 
@@ -155,7 +155,7 @@ class EmailService {
       discount_percent: discountPercent,
       promo_code: promoCode,
       promo_end_date: endDate,
-      button_url: `${FRONTEND_URL}/html/collections.html`,
+      button_url: `${FRONTEND_URL}/collections`,
     });
   }
 
@@ -163,7 +163,7 @@ class EmailService {
     return await send('review', to, lang, {
       user_name: name || 'Client',
       product_name: productName || '',
-      button_url: `${FRONTEND_URL}/html/client.html?section=commandes`,
+      button_url: `${FRONTEND_URL}/client?section=commandes`,
     });
   }
 
@@ -172,7 +172,7 @@ class EmailService {
       user_name: name || 'Client',
       device: device || 'Appareil inconnu',
       alert_date: date || new Date().toLocaleString('fr-FR'),
-      button_url: `${FRONTEND_URL}/html/client.html?section=parametres`,
+      button_url: `${FRONTEND_URL}/client?section=parametres`,
     });
   }
 
@@ -182,7 +182,7 @@ class EmailService {
       product_name: reservation.productName || '',
       start_date: new Date(reservation.startDate).toLocaleDateString('fr-FR'),
       end_date: new Date(reservation.endDate).toLocaleDateString('fr-FR'),
-      button_url: `${FRONTEND_URL}/html/client.html?section=reservations`,
+      button_url: `${FRONTEND_URL}/client?section=reservations`,
     });
   }
 
@@ -195,7 +195,7 @@ class EmailService {
       affiliation_message: message,
       amount: amount || '',
       total_balance: totalBalance || '',
-      button_url: `${FRONTEND_URL}/html/sineshopaffiliation.html`,
+      button_url: `${FRONTEND_URL}/affiliation`,
     });
   }
 
@@ -208,7 +208,7 @@ class EmailService {
       user_name: 'Équipe SINE.SHOP',
       device: `Commande #${alertData.orderId} — ${alertData.userName} (${alertData.userEmail})`,
       alert_date: new Date().toLocaleString('fr-FR'),
-      button_url: `${FRONTEND_URL}/html/administrateur.html`,
+      button_url: `${FRONTEND_URL}/admin`,
     });
   }
   // Notifie contact@sineshophome.com d'une nouvelle candidature Administrateur
@@ -264,7 +264,7 @@ class EmailService {
   static async sendAdminApplicationConfirmation(application, lang) {
     return await send('application_received', application.email, lang, {
       user_name: `${application.firstName} ${application.lastName}`.trim(),
-      button_url: `${FRONTEND_URL}/html/index.html`,
+      button_url: `${FRONTEND_URL}/`,
     });
   }
 
@@ -276,7 +276,7 @@ class EmailService {
       user_name: product.sellerName || 'Vendeur',
       product_name: product.name || 'Produit',
       product_price: `${(product.price || 0).toLocaleString()} ${product.currency || 'XOF'}`,
-      button_url: `${FRONTEND_URL}/html/vendeur.html`,
+      button_url: `${FRONTEND_URL}/vendeur`,
     });
   }
 
@@ -289,7 +289,7 @@ class EmailService {
       user_name: 'Équipe SINE.SHOP',
       device: `Nouvelle demande de vérification d'identité — ${user.firstName} ${user.lastName} (${user.email}, rôle: ${user.role}). Document : ${docLabels[kyc.documentType] || kyc.documentType}.`,
       alert_date: new Date().toLocaleString('fr-FR'),
-      button_url: `${FRONTEND_URL}/html/administrateur.html`,
+      button_url: `${FRONTEND_URL}/admin`,
     });
   }
 
@@ -299,7 +299,7 @@ class EmailService {
   static async sendKycApproved(to, name, role, lang) {
     return await send('kyc_approved', to, lang, {
       user_name: name || 'Utilisateur',
-      button_url: `${FRONTEND_URL}/html/${spacePageForRole(role)}`,
+      button_url: `${FRONTEND_URL}/${spacePageForRole(role)}`,
     });
   }
 
@@ -309,7 +309,7 @@ class EmailService {
       review_note_html: reviewNote
         ? `<div style="background:#fef2f2;border-radius:12px;padding:14px 18px;"><p style="font-size:0.85rem;color:#991b1b;"><strong>Motif :</strong> ${reviewNote}</p></div>`
         : '',
-      button_url: `${FRONTEND_URL}/html/${spacePageForRole(role)}`,
+      button_url: `${FRONTEND_URL}/${spacePageForRole(role)}`,
     });
   }
 
@@ -324,7 +324,7 @@ class EmailService {
     return await send('account_action_submitted', user.email, user.preferredLanguage, {
       user_name: user.firstName || 'Utilisateur',
       action_label: labels[request.requestType] || request.requestType,
-      button_url: `${FRONTEND_URL}/html/login.html`,
+      button_url: `${FRONTEND_URL}/connexion`,
     });
   }
 
@@ -335,7 +335,7 @@ class EmailService {
       user_name: 'Équipe SINE.SHOP',
       device: `Nouvelle demande — ${labels[request.requestType] || request.requestType} — ${user.firstName} ${user.lastName} (${user.email}, rôle: ${user.role}).${request.reason ? ' Motif : ' + request.reason : ''}`,
       alert_date: new Date().toLocaleString('fr-FR'),
-      button_url: `${FRONTEND_URL}/html/administrateur.html`,
+      button_url: `${FRONTEND_URL}/admin`,
     });
   }
 
@@ -349,7 +349,7 @@ class EmailService {
     return await send(type, to, lang, {
       user_name: name || 'Utilisateur',
       action_label: labels[requestType] || requestType,
-      button_url: `${FRONTEND_URL}/html/index.html`,
+      button_url: `${FRONTEND_URL}/`,
     });
   }
 
@@ -370,7 +370,7 @@ class EmailService {
       user_name: 'Équipe SINE.SHOP',
       device: `Nouveau ticket — Objet : "${ticket.subject}" — Motif : ${motifLabels[ticket.motif] || ticket.motif} — De : ${requester?.firstName || ''} ${requester?.lastName || ''} (${requester?.email}, rôle : ${requester?.role}).\nMessage : ${ticket.message}\nPièces jointes : ${attachmentsList}`,
       alert_date: new Date().toLocaleString('fr-FR'),
-      button_url: `${FRONTEND_URL}/html/administrateur.html`,
+      button_url: `${FRONTEND_URL}/admin`,
     });
   }
 }
@@ -379,11 +379,11 @@ class EmailService {
 // pour que les liens d'email renvoient toujours au bon tableau de bord.
 function spacePageForRole(role) {
   const pages = {
-    client: 'client.html', seller: 'vendeur.html', livreur: 'livreur.html',
-    affiliate: 'sineshopaffiliation.html', admin: 'administrateur.html',
-    superadmin: 'superadministrateur.html', moderator: 'moderateur.html', support: 'support.html',
+    client: 'client', seller: 'vendeur', livreur: 'livreur',
+    affiliate: 'affiliation', admin: 'admin', finance_admin: 'admin-finance',
+    superadmin: 'superadmin', moderator: 'moderateur', support: 'support',
   };
-  return pages[role] || 'client.html';
+  return pages[role] || 'client';
 }
 
 function SendersFallback() {

@@ -131,7 +131,7 @@ const createOrder = asyncHandler(async (req, res) => {
         type: 'order_created',
         title: `🛒 Nouvelle commande #${order.orderNumber || order._id}`,
         message: `Vous avez reçu une nouvelle commande de ${items.length} article(s) pour un total de ${total} ${currency}.`,
-        data: { orderId: order._id, orderNumber: order.orderNumber, link: '../html/vendeur.html?section=commandes' },
+        data: { orderId: order._id, orderNumber: order.orderNumber, link: '/vendeur?section=commandes' },
         priority: 'high',
         channels: ['in_app', 'push'],
         eventId: order._id,

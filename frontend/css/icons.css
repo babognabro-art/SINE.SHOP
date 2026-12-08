@@ -58,3 +58,9 @@ button > .si:only-child, a > .si:only-child { vertical-align: middle; }
 .brand-google{background:#fff;color:#4285f4;border:1px solid #dadce0}
 .brand-facebook{background:#1877f2;color:#fff;font-size:1rem}
 .bank-logo-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.92);color:#0b1937;font-size:1.4rem}
+
+/* Icônes issues des anciennes classes Font Awesome */
+i[data-si] { font-style: normal; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.si-fill { fill: currentColor; }
+.si-spin { animation: si-spin 1s linear infinite; }
+@keyframes si-spin { to { transform: rotate(360deg); } }

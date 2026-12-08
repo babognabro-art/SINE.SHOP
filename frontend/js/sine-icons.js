@@ -86,11 +86,44 @@
       });
     }
   }
+
+  // Anciennes icônes Font Awesome (<i class="fa-solid fa-heart">) : le CSS
+  // externe n'est plus chargé (hors ligne / application) ; on garde l'élément
+  // <i> et on y place l'icône SVG équivalente du sprite.
+  var FA = {"apple-whole":"apple","arrow-left":"arrow-left","arrow-right":"arrow-right","arrow-right-to-bracket":"log-in","arrow-up-right-from-square":"external-link","ban":"ban","bell":"bell","bolt":"zap","book":"book","bookmark":"bookmark","box":"package","box-archive":"archive","box-open":"package-open","brain":"brain","building":"building-2","calendar":"calendar","calendar-check":"calendar-check","calendar-plus":"calendar-plus","camera":"camera","car":"car","cart-shopping":"shopping-cart","chart-line":"chart-line","chart-pie":"chart-pie","chart-simple":"chart-column","check":"check","check-circle":"circle-check","check-double":"check-check","chevron-down":"chevron-down","circle":"circle","circle-check":"circle-check","circle-info":"info","circle-question":"circle-help","clipboard":"clipboard","clock":"clock","clock-rotate-left":"history","cog":"settings","coins":"coins","comment":"message-circle","compress":"minimize","cookie":"cookie","cookie-bite":"cookie","copy":"copy","credit-card":"credit-card","crown":"crown","desktop":"monitor","download":"download","ellipsis-vertical":"ellipsis-vertical","envelope":"mail","exclamation-circle":"circle-alert","expand":"maximize","eye":"eye","eye-slash":"eye-off","face-smile":"smile","facebook":"thumbs-up","file":"file","file-contract":"file-signature","file-export":"file-output","file-invoice":"file-text","file-lines":"file-text","film":"film","flag":"flag","floppy-disk":"save","futbol":"volleyball","gamepad":"gamepad-2","gear":"settings","gem":"gem","globe":"globe","graduation-cap":"graduation-cap","hand-holding-hand":"hand-helping","handshake":"handshake","headset":"headset","heart":"heart","home":"house","hourglass-half":"hourglass","house":"house","id-card":"id-card","image":"image","images":"images","info-circle":"info","instagram":"camera","key":"key-round","language":"languages","lightbulb":"lightbulb","location-crosshairs":"locate-fixed","location-dot":"map-pin","lock":"lock","magnifying-glass":"search","message":"message-square","microphone":"mic","microphone-slash":"mic-off","mobile-screen":"smartphone","mobile-screen-button":"smartphone","money-bill-transfer":"arrow-left-right","money-bill-wave":"banknote","moon":"moon","motorcycle":"bike","paper-plane":"send","paperclip":"paperclip","pen":"pen","percent":"percent","phone":"phone","phone-slash":"phone-off","play":"play","plus":"plus","print":"printer","question-circle":"circle-help","receipt":"receipt","right-from-bracket":"log-out","rocket":"rocket","rotate":"refresh-cw","rotate-left":"rotate-ccw","sack-dollar":"hand-coins","save":"save","scale-balanced":"scale","share":"share","share-nodes":"share-2","shield-halved":"shield","shoe-prints":"footprints","shopping-cart":"shopping-cart","sign-out-alt":"log-out","sliders-h":"sliders-horizontal","spa":"flower-2","sparkles":"sparkles","spinner":"loader-circle","stop":"square","store":"store","sun":"sun","tag":"tag","thumbtack":"pin","ticket":"ticket","tiktok":"music-2","tools":"wrench","trash":"trash","trash-can":"trash-2","triangle-exclamation":"triangle-alert","truck":"truck","tshirt":"shirt","user":"user","user-plus":"user-plus","user-shield":"user-cog","users":"users","vault":"vault","video":"video","video-slash":"video-off","volume-high":"volume-2","wallet":"wallet","wand-magic-sparkles":"wand-sparkles","whatsapp":"message-circle","wifi":"wifi","xmark":"x"};
+  var FA_STYLE = /^fa-(solid|regular|brands|light|thin|duotone|sharp|fw|spin|pulse|beat|fade|flip|bounce|shake|lg|xs|sm|xl|2xs|2xl|[0-9]+x|rotate-[0-9]+|stack(-[0-9]x)?|border|inverse|li|ul)$/;
+  function faName(el) {
+    var cl = el.classList;
+    for (var i = 0; i < cl.length; i++) {
+      var c = cl[i];
+      if (c.indexOf('fa-') === 0 && !FA_STYLE.test(c) && FA[c.slice(3)]) return c.slice(3);
+    }
+    return null;
+  }
+  function faFix(el) {
+    var n = faName(el);
+    if (!n) return;
+    var solid = el.classList.contains('fa-solid') || el.classList.contains('fas');
+    var key = n + (solid ? ':s' : '');
+    if (el.getAttribute('data-si') === key && el.firstElementChild) return;
+    var s = svg(FA[n], '');
+    if (solid && /^(heart|star|circle|bookmark)$/.test(n)) s.setAttribute('class', 'si si-fill');
+    if (n === 'spinner' || el.classList.contains('fa-spin')) s.setAttribute('class', s.getAttribute('class') + ' si-spin');
+    el.setAttribute('data-si', key);
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = '';
+    el.appendChild(s);
+  }
+  function faScan(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.nodeName === 'I' && root.className && String(root.className).indexOf('fa') > -1) faFix(root);
+    if (root.querySelectorAll) root.querySelectorAll('i[class*="fa"]').forEach(faFix);
+  }
   var pending = [], scheduled = false;
   function flush() {
     scheduled = false;
     var batch = pending; pending = [];
-    batch.forEach(function (n) { if (n.isConnected) scan(n); });
+    batch.forEach(function (n) { if (n.isConnected) { scan(n); faScan(n); } });
   }
   function queue(n) {
     pending.push(n);
@@ -98,13 +131,15 @@
   }
   function start() {
     scan(document.body);
+    faScan(document.body);
     if (document.title && TEST.test(document.title)) document.title = plain(document.title).trim();
     new MutationObserver(function (muts) {
       muts.forEach(function (m) {
         if (m.type === 'characterData') queue(m.target);
+        else if (m.type === 'attributes') { if (m.target.nodeName === 'I') faFix(m.target); }
         else m.addedNodes.forEach(queue);
       });
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
   }
 
   // Valeur d'icône venant de l'API (ex: catégorie) : nom d'icône du sprite

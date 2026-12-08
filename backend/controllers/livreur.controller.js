@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const { checkDeliveryTransition, applyDelivered } = require('../utils/orderTransitions');
 const Order = require('../models/Order');
 const { sendSuccess } = require('../utils/ApiResponse');
 const { asyncHandler } = require('../utils/asyncHandler');
@@ -165,7 +166,7 @@ const updateDeliveryStatus = asyncHandler(async (req, res) => {
 
   // order.livreur peut être vide (commande jamais assignée) — l'appel sans
   // vérification faisait planter cette route avec une exception non gérée.
-  if (order.livreur?.toString() !== req.user.id && req.user.role !== 'admin') {
+  if (order.livreur?.toString() !== req.user.id && !['admin', 'superadmin'].includes(req.user.role)) {
     throw new BadRequestError('Access denied');
   }
 
@@ -174,10 +175,11 @@ const updateDeliveryStatus = asyncHandler(async (req, res) => {
     throw new BadRequestError('Invalid status');
   }
 
+  const transitionError = checkDeliveryTransition(order, status, req.user.role);
+  if (transitionError) throw new BadRequestError(transitionError);
+
   order.status = status;
-  if (status === 'delivered') {
-    order.deliveredAt = new Date();
-  }
+  if (status === 'delivered') applyDelivered(order);
 
   if (location) {
     await User.findByIdAndUpdate(req.user.id, {

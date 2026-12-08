@@ -1,4 +1,5 @@
 const Order = require('../models/Order');
+const { checkDeliveryTransition, applyDelivered } = require('../utils/orderTransitions');
 const Product = require('../models/Product');
 const Cart = require('../models/Cart');
 const Payment = require('../models/Payment');
@@ -453,7 +454,7 @@ const updateDeliveryStatus = asyncHandler(async (req, res) => {
     throw new NotFoundError('Order not found');
   }
 
-  if (order.livreur?.toString() !== req.user.id && req.user.role !== 'admin') {
+  if (order.livreur?.toString() !== req.user.id && !['admin', 'superadmin'].includes(req.user.role)) {
     throw new BadRequestError('Access denied');
   }
 
@@ -462,10 +463,11 @@ const updateDeliveryStatus = asyncHandler(async (req, res) => {
     throw new BadRequestError('Invalid status');
   }
 
+  const transitionError = checkDeliveryTransition(order, status, req.user.role);
+  if (transitionError) throw new BadRequestError(transitionError);
+
   order.status = status;
-  if (status === 'delivered') {
-    order.deliveredAt = new Date();
-  }
+  if (status === 'delivered') applyDelivered(order);
 
   if (location) {
     await User.findByIdAndUpdate(req.user.id, {

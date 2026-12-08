@@ -1067,6 +1067,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -1132,7 +1134,7 @@
     <!-- ===================================================== -->
     <section id="liste-vetements" class="section-produits">
         <div class="section-header">
-            <h2>👕 Vêtements</h2>
+            <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shirt"></use></svg> Vêtements</h2>
             <a href="/vetements" class="btn-section">Voir toute la collection</a>
         </div>
         <div class="products-grid" id="conteneurVetements"></div>
@@ -1140,7 +1142,7 @@
 
     <section id="liste-sport" class="section-produits">
         <div class="section-header">
-            <h2>⚽ Sport</h2>
+            <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-volleyball"></use></svg> Sport</h2>
             <a href="/sport" class="btn-section">Voir toute la collection</a>
         </div>
         <div class="products-grid" id="conteneurSport"></div>
@@ -1148,7 +1150,7 @@
 
     <section id="liste-chaussures" class="section-produits">
         <div class="section-header">
-            <h2>👟 Chaussures</h2>
+            <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-footprints"></use></svg> Chaussures</h2>
             <a href="/chaussures" class="btn-section">Voir toute la collection</a>
         </div>
         <div class="products-grid" id="conteneurChaussures"></div>
@@ -1156,7 +1158,7 @@
 
     <section id="liste-montres" class="section-produits">
         <div class="section-header">
-            <h2>⌚ Montres</h2>
+            <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-watch"></use></svg> Montres</h2>
             <a href="/montres" class="btn-section">Voir toute la collection</a>
         </div>
         <div class="products-grid" id="conteneurMontres"></div>
@@ -1164,7 +1166,7 @@
 
     <section id="liste-sineguy" class="section-produits">
         <div class="section-header">
-            <h2>💎 L’♡ Be You</h2>
+            <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-gem"></use></svg> L’♡ Be You</h2>
             <a href="/sineguy" class="btn-section">Voir toute la collection</a>
         </div>
         <div class="products-grid" id="conteneurSineguy"></div>
@@ -1187,7 +1189,7 @@
     <!-- PROMOTION - CONSERVÉ -->
     <!-- ===================================================== -->
     <div id="promoLivraison" class="promo-glass">
-        <div class="promo-icon">🎁</div>
+        <div class="promo-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-gift"></use></svg></div>
         <div>
             <strong>Livraison offerte</strong>
             <span>Dès 15 000 FCFA d'achat.</span>
@@ -1198,7 +1200,7 @@
     <!-- MINI PANIER - CONSERVÉ -->
     <!-- ===================================================== -->
     <div id="miniPanier" onclick="ouvrirPanier()">
-        🛒
+        <svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg>
         <span id="miniCompteur">0</span>
     </div>
 
@@ -1383,13 +1385,13 @@
                         <div class="product" data-id="${id}" data-categorie="${p.category?.name || 'general'}" ${ref ? `data-ref="${ref}"` : ''}>
                             <div class="product-media">
                                 <div class="media-scroll" onclick="voirProduit('${id}')">${mediaHtml}</div>
-                                ${totalMedias > 1 ? `<span class="media-count">📷 ${totalMedias}</span>` : ''}
-                                ${videos.length > 0 ? `<span class="media-video-badge">🎥</span>` : ''}
+                                ${totalMedias > 1 ? `<span class="media-count"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-camera"></use></svg> ${totalMedias}</span>` : ''}
+                                ${videos.length > 0 ? `<span class="media-video-badge"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-video"></use></svg></span>` : ''}
                                 <div class="product-badges">
                                     ${enPromo ? `<span class="badge badge-promo">-${Math.round((1 - prix/ancienPrix) * 100)}%</span>` : ''}
                                     ${!estDispo ? '<span class="badge badge-stock">Rupture</span>' : ''}
                                 </div>
-                                <button class="favori ${estFavori ? 'active' : ''}" onclick="event.stopPropagation();toggleFavori('${id}')" aria-label="Ajouter aux favoris">❤️</button>
+                                <button class="favori ${estFavori ? 'active' : ''}" onclick="event.stopPropagation();toggleFavori('${id}')" aria-label="Ajouter aux favoris"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg></button>
                                 <button class="btn-share-icon" onclick="event.stopPropagation();window.shareProduct('${id}', this)" title="Partager"><i class="fa-solid fa-share-nodes"></i></button>
                             </div>
                             <div class="product-body">
@@ -1399,7 +1401,7 @@
                                     <span class="new-price">${formatPrix(prix)}</span>
                                 </div>
                                 <div class="stock-info ${estDispo ? 'disponible' : 'rupture'}">
-                                    ${estDispo ? '✅ En stock' : '❌ Rupture de stock'}
+                                    ${estDispo ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> En stock' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Rupture de stock'}
                                 </div>
                                 <div class="vendeur" onclick="voirVendeur('${p.seller?._id || ''}')">
                                     <img src="${vendeurPhoto}" alt="${vendeur}" onerror="this.src='/images/profil.png'">
@@ -1407,11 +1409,11 @@
                                 </div>
                             </div>
                             <div class="product-actions">
-                                <button class="btn-ajouter" onclick="ajouterAuPanier('${id}')">🛒 Ajouter</button>
-                                <button class="btn-reserver" onclick="reserverProduit('${id}')">📅 Réserver</button>
-                                <button class="btn-voir" onclick="voirProduit('${id}')">👁 Aperçu</button>
-                                <button class="btn-comparer ${enComparaison ? 'active' : ''}" onclick="ajouterComparaison('${id}')">⚖ Comparer</button>
-                                <button class="btn-avis" onclick="ouvrirAvis('${id}')">⭐ Avis</button>
+                                <button class="btn-ajouter" onclick="ajouterAuPanier('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter</button>
+                                <button class="btn-reserver" onclick="reserverProduit('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver</button>
+                                <button class="btn-voir" onclick="voirProduit('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> Aperçu</button>
+                                <button class="btn-comparer ${enComparaison ? 'active' : ''}" onclick="ajouterComparaison('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> Comparer</button>
+                                <button class="btn-avis" onclick="ouvrirAvis('${id}')"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> Avis</button>
                             </div>
                         </div>
                     `;
@@ -1445,7 +1447,7 @@
                 section.className = 'section-produits';
                 section.innerHTML = `
                     <div class="section-header">
-                        <h2>📦 ${category.name}</h2>
+                        <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> ${category.name}</h2>
                         <a href="/categorie?slug=${category.slug}" class="btn-section">Voir toute la collection</a>
                     </div>
                     <div class="products-grid" id="${containerId}"></div>
@@ -1504,7 +1506,7 @@
                 cats.forEach((nom, id) => {
                     const opt = document.createElement('option');
                     opt.value = id;
-                    opt.textContent = '📦 ' + nom;
+                    opt.textContent = '' + nom;
                     filtreCategorie.appendChild(opt);
                 });
 
@@ -1677,7 +1679,7 @@
                         }
                     });
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur favoris.'));
+                    showNotification('' + (error.message || 'Erreur favoris.'));
                 }
             };
 
@@ -1698,10 +1700,10 @@
                     const data = await window.SineAPI.getCart();
                     panierItems = (data.cart || data)?.items || [];
                     updateCounters();
-                    showNotificationPanier('🛒 Produit ajouté au panier');
+                    showNotificationPanier('Produit ajouté au panier');
                 } catch (error) {
                     console.error('Erreur ajout panier (/recherche) :', error);
-                    showNotificationPanier('❌ ' + (error?.message || 'Erreur lors de l\'ajout au panier.'));
+                    showNotificationPanier((error?.message || 'Erreur lors de l\'ajout au panier.'));
                 }
             };
 
@@ -1711,7 +1713,7 @@
             window.voirProduit = function(id) {
                 const produit = tousProduits.find(p => p._id === id);
                 if (!produit) {
-                    showNotification('❌ Produit non trouvé');
+                    showNotification('Produit non trouvé');
                     return;
                 }
                 const popup = document.getElementById('popupProduit');
@@ -1730,12 +1732,12 @@
                 thumbnailsHtml += videos.map(vid => `
                     <div class="popup-thumb-video" onclick="window.showPopupVideo('${vid}')">
                         <video src="${vid}" muted preload="metadata"></video>
-                        <span class="play-icon">▶</span>
+                        <span class="play-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg></span>
                     </div>
                 `).join('');
 
                 content.innerHTML = `
-                    <button class="popup-close" onclick="fermerPopup()">✕</button>
+                    <button class="popup-close" onclick="fermerPopup()"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
                     <div class="popup-layout">
                         <div class="popup-gallery">
                             <div class="popup-main-media">
@@ -1759,12 +1761,12 @@
                                 ${produit.weight ? `<div class="popup-info"><strong>Poids</strong><span>${produit.weight} kg</span></div>` : ''}
                             </div>
                             <div class="popup-actions">
-                                <button class="btn-ajouter" onclick="ajouterAuPanier('${id}');fermerPopup();">🛒 Ajouter au panier</button>
-                                <button class="btn-acheter" onclick="reserverProduit('${id}');fermerPopup();">📅 Réserver</button>
+                                <button class="btn-ajouter" onclick="ajouterAuPanier('${id}');fermerPopup();"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter au panier</button>
+                                <button class="btn-acheter" onclick="reserverProduit('${id}');fermerPopup();"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver</button>
                             </div>
                             <div style="margin-top:8px;">
                                 <button onclick="toggleFavori('${id}');fermerPopup();" style="color:${estFavori ? '#ff4d80' : '#c4b5d4'};background:none;border:none;font-size:0.9rem;cursor:pointer;">
-                                    ${estFavori ? '❤️ Retirer des favoris' : '🤍 Ajouter aux favoris'}
+                                    ${estFavori ? '<svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Retirer des favoris' : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Ajouter aux favoris'}
                                 </button>
                             </div>
                         </div>
@@ -1818,11 +1820,11 @@
                 try {
                     const result = await window.SineAPI.toggleComparison(id);
                     comparaisonIds = (result.comparisonList || []).map(cid => cid.toString ? cid.toString() : cid);
-                    showNotification(result.added ? '⚖ Produit ajouté à la comparaison' : '⚖ Produit retiré de la comparaison', result.added ? 'success' : 'info');
+                    showNotification(result.added ? 'Produit ajouté à la comparaison' : 'Produit retiré de la comparaison', result.added ? 'success' : 'info');
                     applyFilters();
                     if (window.ComparisonWidget) window.ComparisonWidget.refresh();
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors de la mise à jour de la comparaison.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors de la mise à jour de la comparaison.'), 'error');
                 }
             };
 
@@ -1837,7 +1839,7 @@
                 }
                 const produit = tousProduits.find(p => p._id === id);
                 if (!produit) {
-                    showNotification('❌ Produit non trouvé', 'error');
+                    showNotification('Produit non trouvé', 'error');
                     return;
                 }
                 const note = prompt('Votre note sur 5 :', '5');
@@ -1850,9 +1852,9 @@
                 const commentaire = prompt('Votre commentaire (optionnel) :', '');
                 try {
                     await window.SineAPI.addReview(id, numNote, commentaire || '');
-                    showNotification('✅ Avis envoyé, merci !', 'success');
+                    showNotification('Avis envoyé, merci !', 'success');
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors de l\'envoi de l\'avis.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors de l\'envoi de l\'avis.'), 'error');
                 }
             };
 
@@ -1867,11 +1869,11 @@
                 }
                 const produit = tousProduits.find(p => p._id === id);
                 if (!produit) {
-                    showNotification('❌ Produit non trouvé', 'error');
+                    showNotification('Produit non trouvé', 'error');
                     return;
                 }
                 if ((produit.stock || 0) <= 0) {
-                    showNotification('❌ Produit en rupture de stock', 'error');
+                    showNotification('Produit en rupture de stock', 'error');
                     return;
                 }
 
@@ -1890,12 +1892,12 @@
                         totalPrice: produit.discountedPrice || produit.price || 0,
                     });
 
-                    showNotification('📅 Réservation effectuée !', 'success');
+                    showNotification('Réservation effectuée !', 'success');
                     setTimeout(() => {
                         window.location.href = '/confirmation?id=' + reservation._id + '&type=reservation';
                     }, 1000);
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors de la réservation.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors de la réservation.'), 'error');
                 }
             };
 
@@ -1957,7 +1959,7 @@
                 }, 8000);
             }, 2000);
 
-            console.log('✅ Recherche SINE.SHOP initialisée avec succès');
+            console.log('Recherche SINE.SHOP initialisée avec succès');
         })();
     </script>
 

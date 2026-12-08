@@ -73,11 +73,11 @@
         function formatMessagePreview(msg) {
             if (!msg) return '';
             switch (msg.type) {
-                case 'image': return '📷 Photo';
-                case 'video': return '🎬 Vidéo';
-                case 'file': return '📎 Fichier';
-                case 'location': return '📍 Localisation';
-                case 'share': return '🔗 Partage';
+                case 'image': return 'Photo';
+                case 'video': return 'Vidéo';
+                case 'file': return 'Fichier';
+                case 'location': return 'Localisation';
+                case 'share': return 'Partage';
                 default: return (msg.content || '').substring(0, 40);
             }
         }
@@ -102,7 +102,7 @@
 
             if (vueArchivesActive) {
                 if (!archivedConversationsCache.length) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">📦</span>Aucune conversation archivée</div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>Aucune conversation archivée</div>';
                     return;
                 }
                 container.innerHTML = archivedConversationsCache.map(conv => {
@@ -126,7 +126,7 @@
 
             const conversations = getConversations();
             if (!conversations.length) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">💬</span>Aucune conversation</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg></span>Aucune conversation</div>';
                 return;
             }
             container.innerHTML = conversations.map(conv => {
@@ -171,7 +171,7 @@
             try {
                 await window.SineAPI.archiveMessageConversation(convId, false);
                 archivedConversationsCache = archivedConversationsCache.filter(c => c._id !== convId);
-                notify('📤 Conversation désarchivée.', 'success');
+                notify('Conversation désarchivée.', 'success');
                 renderConversationList();
                 refreshConversationList();
             } catch (e) {
@@ -269,7 +269,7 @@
                 chatMessages.push(msg);
                 renderMessages();
                 refreshConversationList();
-                notify('🛒 Proposition envoyée.', 'success');
+                notify('Proposition envoyée.', 'success');
             } catch (e) {
                 notify(e.message || 'Erreur lors de l\'envoi de la proposition.', 'error');
             }
@@ -326,7 +326,7 @@
                 chatMessages.push(msg);
                 renderMessages();
                 refreshConversationList();
-                notify('🚴 Livreur suggéré.', 'success');
+                notify('Livreur suggéré.', 'success');
             } catch (e) {
                 notify(e.message || 'Erreur lors de l\'envoi.', 'error');
             }
@@ -367,7 +367,7 @@
                         // informative non cliquable (nom, véhicule, ville).
                         body = `<div class="chat-share-card">
                                     <img src="${img || '/images/profil.png'}" alt="" onerror="this.src='/images/profil.png'">
-                                    <div><div class="share-title">${escapeHtml(title)}</div><div class="share-sub">🚴 ${escapeHtml(msg.metadata?.vehicleType || 'Livreur')}${msg.metadata?.city ? ' · ' + escapeHtml(msg.metadata.city) : ''}</div></div>
+                                    <div><div class="share-title">${escapeHtml(title)}</div><div class="share-sub"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bike"></use></svg> ${escapeHtml(msg.metadata?.vehicleType || 'Livreur')}${msg.metadata?.city ? ' · ' + escapeHtml(msg.metadata.city) : ''}</div></div>
                                 </div>`;
                         break;
                     }
@@ -461,7 +461,7 @@
             const msg = findMessage(id);
             if (!msg) return;
             navigator.clipboard.writeText(msg.content || '').then(() => {
-                notify('📋 Message copié.', 'success');
+                notify('Message copié.', 'success');
             }).catch(() => notify('Impossible de copier.', 'error'));
         }
 
@@ -574,7 +574,7 @@
                     metadata: original?.metadata,
                     forwardedFrom: pendingForwardId,
                 });
-                notify('↪️ Message transféré.', 'success');
+                notify('Message transféré.', 'success');
                 if (activeConversation && activeConversation._id === conversationId) {
                     refreshConversationList();
                     openConversation(conversationId);
@@ -667,7 +667,7 @@
                 ${miniature}
                 <span style="flex:1;font-size:0.85rem;font-weight:600;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${file.name}</span>
                 <button type="button" id="btnEnvoyerPieceJointe" style="padding:6px 14px;border-radius:20px;background:#2d73ff;color:#fff;font-weight:600;font-size:0.8rem;">Envoyer</button>
-                <button type="button" id="btnAnnulerPieceJointe" style="padding:6px 10px;border-radius:20px;background:#e2e8f0;color:#334155;font-weight:600;font-size:0.8rem;">✕</button>
+                <button type="button" id="btnAnnulerPieceJointe" style="padding:6px 10px;border-radius:20px;background:#e2e8f0;color:#334155;font-weight:600;font-size:0.8rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
             `;
             apercu.style.display = 'flex';
             document.getElementById('btnEnvoyerPieceJointe').onclick = async function() {
@@ -688,7 +688,7 @@
         async function sendAttachment(file, type) {
             if (!file || !activeConversation) return;
             try {
-                notify('📤 Envoi en cours...', 'info');
+                notify('Envoi en cours...', 'info');
                 const res = await window.SineAPI.uploadFile(file, 'messages');
                 const msg = await window.SineAPI.sendMessage({
                     conversationId: activeConversation._id,
@@ -760,7 +760,7 @@
                         previewImage: pendingShare.previewImage || ''
                     }
                 });
-                notify('✅ Partagé !', 'success');
+                notify('Partagé !', 'success');
                 if (activeConversation && activeConversation._id === conversationId) {
                     const data = await window.SineAPI.getMessages(conversationId);
                     chatMessages = data.messages || [];
@@ -1033,7 +1033,7 @@
                 activeConversation.chatBackgrounds[myId()] = value;
                 applyChatBackground(activeConversation);
                 document.getElementById('bgConvModal').classList.remove('open');
-                notify('🖼️ Fond mis à jour.', 'success');
+                notify('Fond mis à jour.', 'success');
             } catch (e) {
                 notify(e.message || 'Erreur lors du changement de fond.', 'error');
             }
@@ -1042,14 +1042,14 @@
         async function uploadCustomBg(file) {
             if (!file || !activeConversation) return;
             try {
-                notify('📤 Envoi de la photo...', 'info');
+                notify('Envoi de la photo...', 'info');
                 const res = await window.SineAPI.uploadFile(file, 'chat-backgrounds');
                 await window.SineAPI.setChatBackground(activeConversation._id, res.url);
                 if (!activeConversation.chatBackgrounds) activeConversation.chatBackgrounds = {};
                 activeConversation.chatBackgrounds[myId()] = res.url;
                 applyChatBackground(activeConversation);
                 document.getElementById('bgConvModal').classList.remove('open');
-                notify('🖼️ Fond mis à jour.', 'success');
+                notify('Fond mis à jour.', 'success');
             } catch (e) {
                 notify(e.message || 'Erreur lors de l\'envoi de la photo.', 'error');
             }
@@ -1088,7 +1088,7 @@
             if (!activeConversation) return;
             try {
                 await window.SineAPI.archiveMessageConversation(activeConversation._id, true);
-                notify('📦 Conversation archivée.', 'success');
+                notify('Conversation archivée.', 'success');
                 closeThreadMobile();
                 setConversations(getConversations().filter(c => c._id !== activeConversation._id));
                 renderConversationList();
@@ -1104,7 +1104,7 @@
             if (!confirm('Supprimer cette discussion de votre liste ? Votre interlocuteur continuera de la voir normalement.')) return;
             try {
                 await window.SineAPI.deleteMessageConversation(activeConversation._id);
-                notify('🗑️ Discussion supprimée de votre liste.', 'success');
+                notify('Discussion supprimée de votre liste.', 'success');
                 closeThreadMobile();
                 setConversations(getConversations().filter(c => c._id !== activeConversation._id));
                 renderConversationList();
@@ -1123,7 +1123,7 @@
             if (!confirm(`Bloquer ${name} ? Vous ne pourrez plus échanger de messages tant que vous ne le débloquez pas.`)) return;
             try {
                 await window.SineAPI.toggleBlockUser(other._id, true);
-                notify(`🚫 ${name} a été bloqué(e).`, 'success');
+                notify(`${name} a été bloqué(e).`, 'success');
             } catch (e) {
                 notify(e.message || 'Erreur lors du blocage.', 'error');
             }
@@ -1186,7 +1186,7 @@
             const statusEl = document.getElementById('chatOtherStatus');
             if (!statusEl) return;
             const enLigne = onlineUserIds.has((other._id || '').toString());
-            statusEl.textContent = enLigne ? '🟢 En ligne' : roleLabel(other.role);
+            statusEl.textContent = enLigne ? 'En ligne' : roleLabel(other.role);
         }
 
         window.SineSocket.on('online-users-list', function(list) {
@@ -1222,7 +1222,7 @@
                 chatMessages.push(data.message);
                 renderMessages();
             } else {
-                notify('💬 Nouveau message', 'info');
+                notify('Nouveau message', 'info');
             }
             refreshConversationList();
         });
@@ -1312,7 +1312,7 @@
         });
 
         // Sélecteur d'emojis — palette simple insérée dans le champ de texte.
-        const EMOJI_LIST = ['😀','😂','😍','😘','🥰','😎','🤔','😢','😭','😡','👍','👎','🙏','👏','💪','🔥','❤️','💯','🎉','✅','❌','⭐','😅','😉','🙌','👋','🤝','😴','🥳','😱'];
+        const EMOJI_LIST = []; // sélecteur d'emojis retiré : icônes SVG uniquement
         const emojiPicker = document.getElementById('chatEmojiPicker');
         const btnEmoji = document.getElementById('btnEmoji');
         if (emojiPicker && btnEmoji) {

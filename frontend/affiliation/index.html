@@ -1466,12 +1466,14 @@
             .about-section .commission-scale { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
     <!-- VIDÉO DE BIENVENUE -->
     <div id="welcomeVideoOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999999;align-items:center;justify-content:center;padding:20px;">
         <div style="position:relative;max-width:640px;width:100%;">
-            <button id="btnCloseWelcomeVideo" style="position:absolute;top:-40px;right:0;background:rgba(255,255,255,0.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;">✕</button>
+            <button id="btnCloseWelcomeVideo" style="position:absolute;top:-40px;right:0;background:rgba(255,255,255,0.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
             <video id="welcomeVideoPlayer" src="" controls autoplay style="width:100%;border-radius:16px;background:#000;"></video>
         </div>
     </div>
@@ -1500,7 +1502,7 @@
             </a>
         </div>
         <div class="header-search">
-            <input type="search" id="globalSearch" placeholder="🔍 Rechercher...">
+            <input type="search" id="globalSearch" placeholder="Rechercher...">
             <button id="btnGlobalSearch"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
         <div class="header-actions">
@@ -1515,7 +1517,7 @@
             </div>
         </div>
         <div class="affiliate-mini-profile" id="miniProfile">
-            <span class="profile-placeholder" id="profilePlaceholder">👤</span>
+            <span class="profile-placeholder" id="profilePlaceholder"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg></span>
             <img id="profileAvatar" src="" alt="Profil" style="display:none;">
             <div class="affiliate-mini-info">
                 <div class="name-row">
@@ -1535,7 +1537,7 @@
         <!-- SIDEBAR -->
         <aside class="affiliate-sidebar">
             <div class="sidebar-profile-card">
-                <div class="avatar-placeholder" id="sidebarAvatarPlaceholder">👤</div>
+                <div class="avatar-placeholder" id="sidebarAvatarPlaceholder"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg></div>
                 <img class="avatar" id="sidebarAvatar" src="" alt="Profil" style="display:none;">
                 <h3 id="sidebarName">Partenaire</h3>
                 <p id="sidebarId">ID: ---</p>
@@ -1573,7 +1575,7 @@
             <section id="dashboard" class="affiliate-page active-page">
                 <div class="page-header">
                     <div>
-                        <h2 id="dashTitle">📊 <span data-translate="section.dashboard">Tableau de bord</span></h2>
+                        <h2 id="dashTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg> <span data-translate="section.dashboard">Tableau de bord</span></h2>
                         <p id="dashSubtitle" data-translate="affiliate.dashSubtitle">Bienvenue dans votre espace partenaire SINE.SHOP</p>
                     </div>
                     <div class="page-actions">
@@ -1583,23 +1585,23 @@
                 </div>
 
                 <div class="kpi-grid" id="kpiGrid">
-                    <div class="kpi-card"><span class="icon">💰</span><div class="value" id="kpiBalance">0 FCFA</div><div class="label" data-translate="affiliate.availableBalance">Solde disponible</div></div>
-                    <div class="kpi-card"><span class="icon">👥</span><div class="value" id="kpiReferrals">0</div><div class="label" data-translate="affiliate.referrals">Référents</div></div>
-                    <div class="kpi-card"><span class="icon">📈</span><div class="value" id="kpiEarnings">0 FCFA</div><div class="label" data-translate="affiliate.totalEarnings">Gains totaux</div></div>
-                    <div class="kpi-card"><span class="icon">🏆</span><div class="value" id="kpiRank">#0</div><div class="label" data-translate="affiliate.ranking">Classement</div></div>
-                    <div class="kpi-card"><span class="icon">📊</span><div class="value" id="kpiConversion">0%</div><div class="label" data-translate="affiliate.conversionRate">Taux de conversion</div></div>
-                    <div class="kpi-card"><span class="icon">⏳</span><div class="value" id="kpiActiveDays">0j</div><div class="label" data-translate="affiliate.activeDays">Jours actifs</div></div>
+                    <div class="kpi-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg></span><div class="value" id="kpiBalance">0 FCFA</div><div class="label" data-translate="affiliate.availableBalance">Solde disponible</div></div>
+                    <div class="kpi-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg></span><div class="value" id="kpiReferrals">0</div><div class="label" data-translate="affiliate.referrals">Référents</div></div>
+                    <div class="kpi-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trending-up"></use></svg></span><div class="value" id="kpiEarnings">0 FCFA</div><div class="label" data-translate="affiliate.totalEarnings">Gains totaux</div></div>
+                    <div class="kpi-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trophy"></use></svg></span><div class="value" id="kpiRank">#0</div><div class="label" data-translate="affiliate.ranking">Classement</div></div>
+                    <div class="kpi-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg></span><div class="value" id="kpiConversion">0%</div><div class="label" data-translate="affiliate.conversionRate">Taux de conversion</div></div>
+                    <div class="kpi-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-hourglass"></use></svg></span><div class="value" id="kpiActiveDays">0j</div><div class="label" data-translate="affiliate.activeDays">Jours actifs</div></div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>📋 <span data-translate="affiliate.recentCommissions">Dernières commissions</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="affiliate.recentCommissions">Dernières commissions</span></h3>
                     <div id="recentCommissions" style="min-height:100px;">
                         <p class="text-muted" style="color:var(--text-muted);" data-translate="affiliate.noCommissionsYet">Aucune commission pour le moment</p>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>🎯 <span data-translate="affiliate.monthlyGoals">Objectifs du mois</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-target"></use></svg> <span data-translate="affiliate.monthlyGoals">Objectifs du mois</span></h3>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                         <div style="background:var(--bg-body);border-radius:12px;padding:12px;text-align:center;border:1px solid var(--border-color);">
                             <div style="font-size:1.2rem;font-weight:700;color:var(--gold);" id="targetReferrals">0/10</div>
@@ -1623,7 +1625,7 @@
             <section id="codes" class="affiliate-page">
                 <div class="page-header">
                     <div>
-                        <h2 id="codesTitle">🏷️ <span data-translate="affiliate.promoCodes">Codes promo</span></h2>
+                        <h2 id="codesTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-tag"></use></svg> <span data-translate="affiliate.promoCodes">Codes promo</span></h2>
                         <p id="codesSubtitle" data-translate="affiliate.codesSubtitle">Générez et gérez vos codes promo</p>
                     </div>
                     <div class="page-actions">
@@ -1633,7 +1635,7 @@
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>📋 <span data-translate="affiliate.myPromoCodes">Mes codes promo</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="affiliate.myPromoCodes">Mes codes promo</span></h3>
                     <div id="codesList" style="min-height:100px;">
                         <p class="text-muted" style="color:var(--text-muted);" data-translate="affiliate.noPromoCodes">Aucun code promo généré</p>
                     </div>
@@ -1642,7 +1644,7 @@
                 <!-- Modal code personnalisé -->
                 <div id="customCodeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;padding:20px;">
                     <div style="background:var(--bg-card);border-radius:20px;padding:24px;max-width:450px;width:100%;border:1px solid var(--border-color);">
-                        <h3 style="margin-bottom:12px;">✏️ <span data-translate="affiliate.customCode">Code personnalisé</span></h3>
+                        <h3 style="margin-bottom:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> <span data-translate="affiliate.customCode">Code personnalisé</span></h3>
                         <div class="form-group" style="margin-bottom:12px;">
                             <label data-translate="affiliate.enterPromoCode">Entrez votre code promo</label>
                             <input type="text" id="customCodeInput" placeholder="Ex: PARTENAIRE2026" style="text-transform:uppercase;">
@@ -1660,7 +1662,7 @@
             <section id="commissions" class="affiliate-page">
                 <div class="page-header">
                     <div>
-                        <h2 id="commTitle">💰 <span data-translate="affiliate.commissions">Commissions</span></h2>
+                        <h2 id="commTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="affiliate.commissions">Commissions</span></h2>
                         <p id="commSubtitle" data-translate="affiliate.commissionsHistory">Historique de vos commissions</p>
                     </div>
                     <div class="page-actions">
@@ -1706,7 +1708,7 @@
             <section id="referrals" class="affiliate-page">
                 <div class="page-header">
                     <div>
-                        <h2 id="refTitle">👥 <span data-translate="affiliate.referrals">Référents</span></h2>
+                        <h2 id="refTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg> <span data-translate="affiliate.referrals">Référents</span></h2>
                         <p id="refSubtitle" data-translate="affiliate.refSubtitle">Les utilisateurs qui utilisent vos codes promo</p>
                     </div>
                 </div>
@@ -1736,13 +1738,13 @@
             <section id="withdraw" class="affiliate-page">
                 <div class="page-header">
                     <div>
-                        <h2 id="withdrawTitle">💳 <span data-translate="affiliate.withdraw">Retrait</span></h2>
+                        <h2 id="withdrawTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-credit-card"></use></svg> <span data-translate="affiliate.withdraw">Retrait</span></h2>
                         <p id="withdrawSubtitle" data-translate="affiliate.withdrawSubtitle">Retirez vos gains</p>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>💼 <span data-translate="affiliate.availableBalance">Solde disponible</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-briefcase"></use></svg> <span data-translate="affiliate.availableBalance">Solde disponible</span></h3>
                     <div style="font-size:2.5rem;font-weight:700;color:var(--gold);margin:8px 0;" id="withdrawBalance">0 FCFA</div>
                     <div style="font-size:0.85rem;color:var(--text-secondary);">
                         <span id="withdrawMin">Retrait minimum: 65 000 FCFA</span> • 
@@ -1751,27 +1753,27 @@
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>📋 <span data-translate="affiliate.withdrawConditions">Conditions de retrait</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="affiliate.withdrawConditions">Conditions de retrait</span></h3>
                     <div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.8;">
-                        <div>✅ <span id="condition1" data-translate="affiliate.condition1">Compte actif depuis au moins 90 jours</span></div>
-                        <div>✅ <span id="condition2" data-translate="affiliate.condition2">Minimum 6 référents actifs</span></div>
-                        <div>✅ <span id="condition3" data-translate="affiliate.condition3">Solde minimum: 65 000 FCFA</span></div>
-                        <div>✅ <span id="condition4" data-translate="affiliate.condition4">Retrait maximum: 20% du solde tous les 15 jours</span></div>
-                        <div>✅ <span id="condition5" data-translate="affiliate.condition5">Solde minimum requis: 32 500 FCFA</span></div>
+                        <div><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> <span id="condition1" data-translate="affiliate.condition1">Compte actif depuis au moins 90 jours</span></div>
+                        <div><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> <span id="condition2" data-translate="affiliate.condition2">Minimum 6 référents actifs</span></div>
+                        <div><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> <span id="condition3" data-translate="affiliate.condition3">Solde minimum: 65 000 FCFA</span></div>
+                        <div><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> <span id="condition4" data-translate="affiliate.condition4">Retrait maximum: 20% du solde tous les 15 jours</span></div>
+                        <div><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> <span id="condition5" data-translate="affiliate.condition5">Solde minimum requis: 32 500 FCFA</span></div>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>🏦 <span data-translate="affiliate.withdrawMethod">Moyen de retrait</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-landmark"></use></svg> <span data-translate="affiliate.withdrawMethod">Moyen de retrait</span></h3>
                     <div class="form-grid">
                         <div class="form-group">
                             <label data-translate="affiliate.method">Méthode</label>
                             <select id="withdrawMethod">
-                                <option value="wave">🌊 Wave</option>
-                                <option value="mtn">📱 MTN MoMo</option>
-                                <option value="orange">🍊 Orange Money</option>
-                                <option value="paypal">💳 PayPal</option>
-                                <option value="bank" data-translate="affiliate.bankTransfer">🏦 Virement bancaire</option>
+                                <option value="wave">Wave</option>
+                                <option value="mtn">MTN MoMo</option>
+                                <option value="orange">Orange Money</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="bank" data-translate="affiliate.bankTransfer">Virement bancaire</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -1783,7 +1785,7 @@
                             <input type="number" id="withdrawAmount" placeholder="0" min="0">
                         </div>
                         <div class="form-group" style="display:flex;align-items:flex-end;">
-                            <button class="btn-primary" id="btnWithdraw" style="width:100%;padding:12px;">📤 <span data-translate="affiliate.withdrawBtn">Retirer</span></button>
+                            <button class="btn-primary" id="btnWithdraw" style="width:100%;padding:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> <span data-translate="affiliate.withdrawBtn">Retirer</span></button>
                         </div>
                     </div>
                     <div style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">
@@ -1796,7 +1798,7 @@
             <section id="profil" class="affiliate-page">
                 <div class="page-header">
                     <div>
-                        <h2 id="profilTitle">👤 <span data-translate="section.profile">Mon profil</span> <span id="affiliateFlag"></span> <span id="verifiedBadge" style="display:none;color:var(--success);font-size:0.8rem;font-weight:700;">✔️ <span data-translate="seller.verified">Vérifié</span></span></h2>
+                        <h2 id="profilTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> <span data-translate="section.profile">Mon profil</span> <span id="affiliateFlag"></span> <span id="verifiedBadge" style="display:none;color:var(--success);font-size:0.8rem;font-weight:700;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> <span data-translate="seller.verified">Vérifié</span></span></h2>
                         <p id="profilSubtitle" data-translate="affiliate.profilSubtitle">Gérez vos informations personnelles. Le nom et le téléphone deviennent définitifs une fois enregistrés. Le pays et la ville restent modifiables à tout moment.</p>
                     </div>
                     <div class="page-actions">
@@ -1818,43 +1820,43 @@
                             <label data-translate="seller.country">Pays</label>
                             <select id="profileCountry">
                                 <option value="" data-translate="kyc.choose">Choisir</option>
-                                <option value="CI">🇨🇮 Côte d'Ivoire</option>
-                                <option value="SN">🇸🇳 Sénégal</option>
-                                <option value="MA">🇲🇦 Maroc</option>
-                                <option value="FR">🇫🇷 France</option>
-                                <option value="US">🇺🇸 États-Unis</option>
-                                <option value="GB">🇬🇧 Royaume-Uni</option>
-                                <option value="DE">🇩🇪 Allemagne</option>
-                                <option value="IT">🇮🇹 Italie</option>
-                                <option value="ES">🇪🇸 Espagne</option>
-                                <option value="PT">🇵🇹 Portugal</option>
-                                <option value="BE">🇧🇪 Belgique</option>
-                                <option value="CH">🇨🇭 Suisse</option>
-                                <option value="CA">🇨🇦 Canada</option>
-                                <option value="NG">🇳🇬 Nigeria</option>
-                                <option value="GH">🇬🇭 Ghana</option>
-                                <option value="CM">🇨🇲 Cameroun</option>
-                                <option value="BJ">🇧🇯 Bénin</option>
-                                <option value="TG">🇹🇬 Togo</option>
-                                <option value="BF">🇧🇫 Burkina Faso</option>
-                                <option value="ML">🇲🇱 Mali</option>
-                                <option value="NE">🇳🇪 Niger</option>
-                                <option value="GN">🇬🇳 Guinée</option>
-                                <option value="ZA">🇿🇦 Afrique du Sud</option>
-                                <option value="EG">🇪🇬 Égypte</option>
-                                <option value="AE">🇦🇪 Émirats Arabes Unis</option>
-                                <option value="SA">🇸🇦 Arabie Saoudite</option>
-                                <option value="IN">🇮🇳 Inde</option>
-                                <option value="CN">🇨🇳 Chine</option>
-                                <option value="JP">🇯🇵 Japon</option>
-                                <option value="BR">🇧🇷 Brésil</option>
+                                <option value="CI">Côte d'Ivoire</option>
+                                <option value="SN">Sénégal</option>
+                                <option value="MA">Maroc</option>
+                                <option value="FR">France</option>
+                                <option value="US">États-Unis</option>
+                                <option value="GB">Royaume-Uni</option>
+                                <option value="DE">Allemagne</option>
+                                <option value="IT">Italie</option>
+                                <option value="ES">Espagne</option>
+                                <option value="PT">Portugal</option>
+                                <option value="BE">Belgique</option>
+                                <option value="CH">Suisse</option>
+                                <option value="CA">Canada</option>
+                                <option value="NG">Nigeria</option>
+                                <option value="GH">Ghana</option>
+                                <option value="CM">Cameroun</option>
+                                <option value="BJ">Bénin</option>
+                                <option value="TG">Togo</option>
+                                <option value="BF">Burkina Faso</option>
+                                <option value="ML">Mali</option>
+                                <option value="NE">Niger</option>
+                                <option value="GN">Guinée</option>
+                                <option value="ZA">Afrique du Sud</option>
+                                <option value="EG">Égypte</option>
+                                <option value="AE">Émirats Arabes Unis</option>
+                                <option value="SA">Arabie Saoudite</option>
+                                <option value="IN">Inde</option>
+                                <option value="CN">Chine</option>
+                                <option value="JP">Japon</option>
+                                <option value="BR">Brésil</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label data-translate="seller.city">Ville</label>
                             <div style="display:flex;gap:0.5rem;">
                                 <input type="text" id="profileCity" style="flex:1;min-width:0;">
-                                <button type="button" id="btnDetecterLocalisationAffiliate" style="padding:0.5rem 0.8rem;border-radius:12px;background:var(--bg-body);border:1px solid var(--border-color);font-weight:600;font-size:0.8rem;white-space:nowrap;">📍</button>
+                                <button type="button" id="btnDetecterLocalisationAffiliate" style="padding:0.5rem 0.8rem;border-radius:12px;background:var(--bg-body);border:1px solid var(--border-color);font-weight:600;font-size:0.8rem;white-space:nowrap;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg></button>
                             </div>
                         </div>
                         <div class="form-group"><label data-translate="seller.address">Adresse</label><input type="text" id="profileAddress"></div>
@@ -1864,7 +1866,7 @@
                         <div class="form-group full"><label data-translate="livreur.bio">Bio</label><textarea id="profileBio" rows="2" placeholder="Une courte présentation de vous"></textarea></div>
                     </div>
                     <div style="margin-top:12px;padding:12px;background:var(--bg-body);border-radius:12px;border:1px solid var(--border-color);">
-                        <h4 style="font-size:0.9rem;font-weight:600;margin-bottom:8px;">🔗 <span data-translate="seller.socialLinks">Réseaux sociaux</span></h4>
+                        <h4 style="font-size:0.9rem;font-weight:600;margin-bottom:8px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg> <span data-translate="seller.socialLinks">Réseaux sociaux</span></h4>
                         <div class="form-grid">
                             <div class="form-group"><label><i class="fa-brands fa-instagram"></i> Instagram</label><input type="text" id="profileInsta" placeholder="https://instagram.com/..."></div>
                             <div class="form-group"><label><i class="fa-brands fa-facebook"></i> Facebook</label><input type="text" id="profileFb" placeholder="https://facebook.com/..."></div>
@@ -1873,7 +1875,7 @@
                         </div>
                     </div>
                     <div style="margin-top:12px;padding:12px;background:var(--bg-body);border-radius:12px;border:1px solid var(--border-color);">
-                        <h4 style="font-size:0.9rem;font-weight:600;margin-bottom:8px;">📱 <span data-translate="affiliate.receivingMethods">Moyens de réception</span></h4>
+                        <h4 style="font-size:0.9rem;font-weight:600;margin-bottom:8px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> <span data-translate="affiliate.receivingMethods">Moyens de réception</span></h4>
                         <div class="form-grid">
                             <div class="form-group"><label>MTN MoMo</label><input type="tel" id="profileMtn" placeholder="07 00 00 00 00"></div>
                             <div class="form-group"><label>Orange Money</label><input type="tel" id="profileOrange" placeholder="07 00 00 00 00"></div>
@@ -1888,24 +1890,24 @@
             <section id="verification" class="affiliate-page">
                 <div class="page-header">
                     <div>
-                        <h2>🪪 <span data-translate="section.identityVerification">Vérification d'identité</span></h2>
-                        <p data-translate="affiliate.kycSubtitle">Confirmez votre identité pour obtenir le badge "✔️ Vérifié" — requis pour certains paliers de retrait.</p>
+                        <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-id-card"></use></svg> <span data-translate="section.identityVerification">Vérification d'identité</span></h2>
+                        <p data-translate="affiliate.kycSubtitle">Confirmez votre identité pour obtenir le badge "<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> Vérifié" — requis pour certains paliers de retrait.</p>
                     </div>
                 </div>
 
                 <div class="dashboard-card" id="kycStatusApproved" style="display:none;background:#dcfce7;text-align:center;">
-                    <div style="font-size:2rem;">✅</div>
+                    <div style="font-size:2rem;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></div>
                     <p style="font-weight:700;color:#16a34a;margin-top:0.5rem;" data-translate="kyc.approved">Votre identité est vérifiée</p>
                 </div>
 
                 <div class="dashboard-card" id="kycStatusPending" style="display:none;background:#fef9c3;text-align:center;">
-                    <div style="font-size:2rem;">⏳</div>
+                    <div style="font-size:2rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-hourglass"></use></svg></div>
                     <p style="font-weight:700;color:#a16207;margin-top:0.5rem;" data-translate="kyc.pending">Votre vérification est en cours d'examen</p>
                     <p style="font-size:0.85rem;color:#854d0e;" data-translate="kyc.pendingNote">Vous recevrez une réponse sous peu.</p>
                 </div>
 
                 <div class="dashboard-card" id="kycStatusRejected" style="display:none;background:#fee2e2;">
-                    <div style="font-size:2rem;text-align:center;">❌</div>
+                    <div style="font-size:2rem;text-align:center;"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></div>
                     <p style="font-weight:700;color:#dc2626;margin-top:0.5rem;text-align:center;" data-translate="kyc.rejected">Votre demande a été rejetée</p>
                     <p id="kycRejectReason" style="font-size:0.85rem;color:#991b1b;text-align:center;"></p>
                     <p style="font-size:0.85rem;color:#991b1b;text-align:center;" data-translate="kyc.rejectedNote">Vous pouvez soumettre une nouvelle demande ci-dessous.</p>
@@ -1917,9 +1919,9 @@
                             <label data-translate="kyc.docType">Type de pièce d'identité *</label>
                             <select id="kycDocType">
                                 <option value="" data-translate="kyc.choose">Choisir</option>
-                                <option value="national_id" data-translate="kyc.nationalId">🪪 Carte nationale d'identité</option>
-                                <option value="passport" data-translate="kyc.passport">📘 Passeport</option>
-                                <option value="driver_license" data-translate="kyc.driverLicense">🚗 Permis de conduire</option>
+                                <option value="national_id" data-translate="kyc.nationalId">Carte nationale d'identité</option>
+                                <option value="passport" data-translate="kyc.passport">Passeport</option>
+                                <option value="driver_license" data-translate="kyc.driverLicense">Permis de conduire</option>
                             </select>
                         </div>
                         <div class="form-group full">
@@ -1961,13 +1963,13 @@
             <section id="parametres" class="affiliate-page">
                 <div class="page-header">
                     <div>
-                        <h2>⚙️ <span data-translate="nav.settings">Paramètres</span></h2>
+                        <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-settings"></use></svg> <span data-translate="nav.settings">Paramètres</span></h2>
                         <p data-translate="affiliate.settingsSubtitle">Sécurité, langue et gestion de votre compte partenaire.</p>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>🌐 <span data-translate="settings.language">Langue</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg> <span data-translate="settings.language">Langue</span></h3>
                     <div class="form-group" style="max-width:260px;">
                         <select id="langueAffiliate">
                             <option value="fr">Français</option>
@@ -1977,40 +1979,40 @@
                         </select>
                     </div>
                     <div class="page-actions" style="margin-top:8px;">
-                        <button class="btn-primary" id="btnSauvegarderLangue">💾 <span data-translate="settings.save">Enregistrer</span></button>
+                        <button class="btn-primary" id="btnSauvegarderLangue"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-save"></use></svg> <span data-translate="settings.save">Enregistrer</span></button>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>🔐 <span data-translate="settings.security">Sécurité</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-keyhole"></use></svg> <span data-translate="settings.security">Sécurité</span></h3>
                     <div class="page-actions">
-                        <button id="btnModifierMotPasse">🔑 <span data-translate="settings.changePassword">Modifier le mot de passe</span></button>
-                        <button id="btnModifierEmail">✉️ <span data-translate="settings.changeEmail">Modifier mon email</span></button>
-                        <button id="btnDeconnecterTous">🚪 <span data-translate="settings.logoutAll">Déconnecter tous les appareils</span></button>
+                        <button id="btnModifierMotPasse"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-key-round"></use></svg> <span data-translate="settings.changePassword">Modifier le mot de passe</span></button>
+                        <button id="btnModifierEmail"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> <span data-translate="settings.changeEmail">Modifier mon email</span></button>
+                        <button id="btnDeconnecterTous"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-door-open"></use></svg> <span data-translate="settings.logoutAll">Déconnecter tous les appareils</span></button>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>⚠️ <span data-translate="settings.accountManagement">Gestion du compte</span></h3>
+                    <h3><svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg> <span data-translate="settings.accountManagement">Gestion du compte</span></h3>
                     <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem;">
                         Contrairement aux autres comptes SINE.SHOP, un compte affilié <strong>masqué temporairement et non réactivé dans les 30 jours est automatiquement supprimé</strong>, sans passer par un examen administrateur (les autres rôles restent en attente d'une décision humaine).
                     </p>
                     <div class="page-actions">
-                        <button id="btnMasquerCompte">👁️‍🗨️ Masquer temporairement mon compte</button>
-                        <button id="btnFermerCompte">🔒 Fermer mon compte</button>
-                        <button id="btnSupprimerCompte" class="btn-danger">🗑️ Supprimer définitivement mon compte</button>
+                        <button id="btnMasquerCompte"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> Masquer temporairement mon compte</button>
+                        <button id="btnFermerCompte"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> Fermer mon compte</button>
+                        <button id="btnSupprimerCompte" class="btn-danger"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> Supprimer définitivement mon compte</button>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>🧭 <span data-translate="seller.myRoles">Mes rôles</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-compass"></use></svg> <span data-translate="seller.myRoles">Mes rôles</span></h3>
                     <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem;" data-translate="affiliate.myRolesNote">Un même compte peut aussi opérer comme vendeur et/ou livreur, sans créer de second compte. Jamais de bascule possible vers un espace administrateur.</p>
                     <div id="rolesActifs" class="page-actions" style="margin-bottom:0.5rem;"></div>
                     <div id="rolesAjoutables" class="page-actions"></div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>💬 <span data-translate="settings.helpCenter">Centre d'aide</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> <span data-translate="settings.helpCenter">Centre d'aide</span></h3>
                     <div id="faqAccordion" style="display:flex;flex-direction:column;gap:0.5rem;">
                         <div class="faq-item" style="border:1px solid var(--border-color);border-radius:14px;overflow:hidden;">
                             <button class="faq-question" style="width:100%;text-align:left;padding:0.8rem 1rem;font-weight:600;font-size:0.9rem;background:var(--bg-card);display:flex;justify-content:space-between;align-items:center;color:var(--text-primary);">
@@ -2046,26 +2048,26 @@
                         </div>
                     </div>
                     <div class="page-actions" style="margin-top:0.75rem;">
-                        <button id="btnOuvrirContact">✉️ Contacter le service affiliation</button>
-                        <button onclick="window.open('https://wa.me/2250546248319','_blank')">💬 WhatsApp</button>
+                        <button id="btnOuvrirContact"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Contacter le service affiliation</button>
+                        <button onclick="window.open('https://wa.me/2250546248319','_blank')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> WhatsApp</button>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>📜 <span data-translate="legal.sectionTitle">Informations légales</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scroll-text"></use></svg> <span data-translate="legal.sectionTitle">Informations légales</span></h3>
                     <div class="page-actions">
-                        <button onclick="window.location.href='/conditions-affiliation'">🤝 <span data-translate="legalAffiliate.title">Conditions applicables aux affiliés</span></button>
-                        <button onclick="window.location.href='/cgu'">📄 CGU</button>
-                        <button onclick="window.location.href='/cgv'">📄 CGV</button>
-                        <button onclick="window.location.href='/confidentialite'">🔒 <span data-translate="legal.privacy">Confidentialité</span></button>
+                        <button onclick="window.location.href='/conditions-affiliation'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-handshake"></use></svg> <span data-translate="legalAffiliate.title">Conditions applicables aux affiliés</span></button>
+                        <button onclick="window.location.href='/cgu'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> CGU</button>
+                        <button onclick="window.location.href='/cgv'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> CGV</button>
+                        <button onclick="window.location.href='/confidentialite'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> <span data-translate="legal.privacy">Confidentialité</span></button>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>🗑️ <span data-translate="account.management">Gestion du compte</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.management">Gestion du compte</span></h3>
                     <div class="page-actions">
-                        <button id="btnFermerCompte">⏸️ <span data-translate="account.close">Fermer le compte</span></button>
-                        <button id="btnSupprimerCompte" style="color:#dc2626;">🗑️ <span data-translate="account.deletePermanently">Supprimer définitivement</span></button>
+                        <button id="btnFermerCompte"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pause"></use></svg> <span data-translate="account.close">Fermer le compte</span></button>
+                        <button id="btnSupprimerCompte" style="color:#dc2626;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.deletePermanently">Supprimer définitivement</span></button>
                     </div>
                     <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">
                         <i class="fa-solid fa-info-circle"></i> <span data-translate="affiliate.accountRequestNote">Une demande sera envoyée au support pour validation.</span>
@@ -2077,29 +2079,29 @@
             <section id="about" class="affiliate-page">
                 <div class="page-header">
                     <div>
-                        <h2 id="aboutTitle">ℹ️ <span data-translate="affiliate.aboutProgram">À propos du programme</span></h2>
+                        <h2 id="aboutTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-info"></use></svg> <span data-translate="affiliate.aboutProgram">À propos du programme</span></h2>
                         <p id="aboutSubtitle" data-translate="affiliate.aboutSubtitle">Tout savoir sur le programme d'affiliation SINE.SHOP</p>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>📖 <span data-translate="affiliate.howItWorks">Comment ça marche ?</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-book-open"></use></svg> <span data-translate="affiliate.howItWorks">Comment ça marche ?</span></h3>
                     <div class="about-section">
-                        <h4>1️⃣ <span data-translate="affiliate.step1Title">Générer un code promo</span></h4>
+                        <h4><svg class="si" aria-hidden="true"><use href="/icons.svg#i-hash"></use></svg> <span data-translate="affiliate.step1Title">Générer un code promo</span></h4>
                         <p data-translate="affiliate.step1Text">Créez vos codes promo uniques. Vous pouvez les générer automatiquement ou les personnaliser.</p>
                     </div>
                     <div class="about-section">
-                        <h4>2️⃣ <span data-translate="affiliate.step2Title">Partager vos codes</span></h4>
+                        <h4><svg class="si" aria-hidden="true"><use href="/icons.svg#i-hash"></use></svg> <span data-translate="affiliate.step2Title">Partager vos codes</span></h4>
                         <p data-translate="affiliate.step2Text">Partagez vos codes avec vos amis, famille ou sur vos réseaux sociaux. Chaque inscription valide vous rapporte une commission.</p>
                     </div>
                     <div class="about-section">
-                        <h4>3️⃣ <span data-translate="affiliate.step3Title">Gagner des commissions</span></h4>
+                        <h4><svg class="si" aria-hidden="true"><use href="/icons.svg#i-hash"></use></svg> <span data-translate="affiliate.step3Title">Gagner des commissions</span></h4>
                         <p data-translate="affiliate.step3Text">Pour chaque utilisateur qui s'inscrit avec votre code et réalise un achat, vous gagnez une commission.</p>
                     </div>
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>💰 <span data-translate="affiliate.commissionScale">Barème des commissions</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="affiliate.commissionScale">Barème des commissions</span></h3>
                     <div class="about-section">
                         <h4 data-translate="affiliate.purchaseCommission">Commission sur les achats</h4>
                         <div class="commission-scale">
@@ -2115,7 +2117,7 @@
                 </div>
 
                 <div class="dashboard-card">
-                    <h3>📋 <span data-translate="affiliate.withdrawConditions">Conditions de retrait</span></h3>
+                    <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="affiliate.withdrawConditions">Conditions de retrait</span></h3>
                     <div class="about-section">
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                             <div style="background:var(--bg-body);border-radius:8px;padding:12px;text-align:center;border:1px solid var(--border-color);">
@@ -2203,8 +2205,8 @@
                         const div = document.createElement('div');
                         div.className = 'preview-item';
                         div.innerHTML = kind === 'video'
-                            ? `<video src="${url}" muted></video><span class="remove">✕</span>`
-                            : `<img src="${url}" alt="${file.name}"><span class="remove">✕</span>`;
+                            ? `<video src="${url}" muted></video><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`
+                            : `<img src="${url}" alt="${file.name}"><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`;
                         div.querySelector('.remove').addEventListener('click', function() {
                             mediaSelections[inputId].splice(index, 1);
                             renderPreview();
@@ -2285,10 +2287,10 @@
             // MES RÔLES
             // =========================================================
             const ROLE_INFO = {
-                client: { label: '👤 Client', page: '/client' },
-                seller: { label: '🛍️ Vendeur', page: '/vendeur' },
-                livreur: { label: '🚚 Livreur', page: '/livreur' },
-                affiliate: { label: '🤝 Affiliation', page: '/affiliation' },
+                client: { label: 'Client', page: '/client' },
+                seller: { label: 'Vendeur', page: '/vendeur' },
+                livreur: { label: 'Livreur', page: '/livreur' },
+                affiliate: { label: 'Affiliation', page: '/affiliation' },
             };
             const ADDABLE_ROLES = ['seller', 'livreur'];
 
@@ -2309,12 +2311,12 @@
                         btn.disabled = true;
                         btn.className = 'btn-primary';
                     } else {
-                        btn.textContent = '🔄 Basculer vers ' + info.label;
+                        btn.textContent = 'Basculer vers ' + info.label;
                         btn.addEventListener('click', async function() {
                             btn.disabled = true;
                             try {
                                 currentUser = await window.SineAPI.switchRole(role);
-                                showToast('✅ Basculement effectué — redirection...', 'success');
+                                showToast('Basculement effectué — redirection...', 'success');
                                 setTimeout(() => { window.location.href = info.page; }, 800);
                             } catch (e) {
                                 showToast(e.message || 'Erreur lors du changement de rôle.', 'error');
@@ -2329,13 +2331,13 @@
                 ADDABLE_ROLES.filter(r => !myRoles.includes(r)).forEach(function(role) {
                     const info = ROLE_INFO[role];
                     const btn = document.createElement('button');
-                    btn.textContent = '➕ Devenir aussi ' + info.label;
+                    btn.textContent = 'Devenir aussi ' + info.label;
                     btn.addEventListener('click', async function() {
                         if (!confirm(`Ajouter le rôle "${info.label}" à votre compte actuel ?`)) return;
                         btn.disabled = true;
                         try {
                             currentUser = await window.SineAPI.addRole({ role });
-                            showToast('✅ Rôle ajouté — redirection vers votre nouvel espace...', 'success');
+                            showToast('Rôle ajouté — redirection vers votre nouvel espace...', 'success');
                             setTimeout(() => { window.location.href = info.page; }, 800);
                         } catch (e) {
                             showToast(e.message || 'Erreur lors de l\'ajout du rôle.', 'error');
@@ -2375,7 +2377,7 @@
             // =========================================================
             const TRADUCTIONS = {
                 fr: {
-                    dashboard: '📊 Tableau de bord',
+                    dashboard: 'Tableau de bord',
                     dashboard_sub: 'Bienvenue dans votre espace partenaire SINE.SHOP',
                     balance: 'Solde disponible',
                     referrals: 'Référents',
@@ -2383,51 +2385,51 @@
                     rank: 'Classement',
                     conversion: 'Taux de conversion',
                     active_days: 'Jours actifs',
-                    recent_commissions: '📋 Dernières commissions',
-                    monthly_goals: '🎯 Objectifs du mois',
+                    recent_commissions: 'Dernières commissions',
+                    monthly_goals: 'Objectifs du mois',
                     no_commissions: 'Aucune commission pour le moment',
                     generate: 'Générer un code',
                     share: 'Partager',
-                    codes_title: '🏷️ Codes promo',
+                    codes_title: 'Codes promo',
                     codes_sub: 'Générez et gérez vos codes promo',
                     no_codes: 'Aucun code promo généré',
-                    custom_code: '✏️ Code personnalisé',
+                    custom_code: 'Code personnalisé',
                     code_placeholder: 'Ex: PARTENAIRE2026',
                     confirm: 'Confirmer',
                     cancel: 'Annuler',
-                    commissions_title: '💰 Commissions',
+                    commissions_title: 'Commissions',
                     commissions_sub: 'Historique de vos commissions',
                     export: 'Exporter',
                     total_earned: 'Total gagné',
                     pending: 'En attente',
                     paid: 'Payé',
-                    referrals_title: '👥 Référents',
+                    referrals_title: 'Référents',
                     referrals_sub: 'Les utilisateurs qui utilisent vos codes promo',
                     total_refs: 'Total référents',
                     active_refs: 'Actifs',
                     ref_earnings: 'Gains générés',
                     no_refs: 'Aucun référent pour le moment',
-                    withdraw_title: '💳 Retrait',
+                    withdraw_title: 'Retrait',
                     withdraw_sub: 'Retirez vos gains',
                     withdraw_balance: 'Solde disponible',
                     withdraw_min: 'Retrait minimum: 65 000 FCFA',
                     withdraw_fee: 'Frais: 0%',
-                    withdraw_conditions: '📋 Conditions de retrait',
+                    withdraw_conditions: 'Conditions de retrait',
                     condition1: 'Compte actif depuis au moins 90 jours',
                     condition2: 'Minimum 6 référents actifs',
                     condition3: 'Solde minimum: 65 000 FCFA',
                     condition4: 'Retrait maximum: 20% du solde tous les 15 jours',
                     condition5: 'Solde minimum requis: 32 500 FCFA',
-                    withdraw_method: '🏦 Moyen de retrait',
+                    withdraw_method: 'Moyen de retrait',
                     method: 'Méthode',
                     account: 'Numéro / Email',
                     amount: 'Montant à retirer',
-                    withdraw_btn: '📤 Retirer',
+                    withdraw_btn: 'Retirer',
                     processing_time: 'Les retraits sont traités sous 48h ouvrées',
-                    profil_title: '👤 Mon profil',
+                    profil_title: 'Mon profil',
                     profil_sub: 'Gérez vos informations personnelles',
                     save: 'Enregistrer',
-                    about_title: 'ℹ️ À propos du programme',
+                    about_title: 'À propos du programme',
                     about_sub: 'Tout savoir sur le programme d\'affiliation SINE.SHOP',
                     about_more: 'Pour plus d\'informations, contactez le support',
                     bronze: 'Bronze',
@@ -2437,7 +2439,7 @@
                     diamond: 'Diamant'
                 },
                 en: {
-                    dashboard: '📊 Dashboard',
+                    dashboard: 'Dashboard',
                     dashboard_sub: 'Welcome to your SINE.SHOP partner space',
                     balance: 'Available balance',
                     referrals: 'Referrals',
@@ -2445,51 +2447,51 @@
                     rank: 'Ranking',
                     conversion: 'Conversion rate',
                     active_days: 'Active days',
-                    recent_commissions: '📋 Recent commissions',
-                    monthly_goals: '🎯 Monthly goals',
+                    recent_commissions: 'Recent commissions',
+                    monthly_goals: 'Monthly goals',
                     no_commissions: 'No commissions yet',
                     generate: 'Generate code',
                     share: 'Share',
-                    codes_title: '🏷️ Promo codes',
+                    codes_title: 'Promo codes',
                     codes_sub: 'Generate and manage your promo codes',
                     no_codes: 'No promo codes generated',
-                    custom_code: '✏️ Custom code',
+                    custom_code: 'Custom code',
                     code_placeholder: 'Ex: PARTNER2026',
                     confirm: 'Confirm',
                     cancel: 'Cancel',
-                    commissions_title: '💰 Commissions',
+                    commissions_title: 'Commissions',
                     commissions_sub: 'Your commission history',
                     export: 'Export',
                     total_earned: 'Total earned',
                     pending: 'Pending',
                     paid: 'Paid',
-                    referrals_title: '👥 Referrals',
+                    referrals_title: 'Referrals',
                     referrals_sub: 'Users using your promo codes',
                     total_refs: 'Total referrals',
                     active_refs: 'Active',
                     ref_earnings: 'Earnings generated',
                     no_refs: 'No referrals yet',
-                    withdraw_title: '💳 Withdraw',
+                    withdraw_title: 'Withdraw',
                     withdraw_sub: 'Withdraw your earnings',
                     withdraw_balance: 'Available balance',
                     withdraw_min: 'Minimum withdrawal: 65 000 FCFA',
                     withdraw_fee: 'Fee: 0%',
-                    withdraw_conditions: '📋 Withdrawal conditions',
+                    withdraw_conditions: 'Withdrawal conditions',
                     condition1: 'Account active for at least 90 days',
                     condition2: 'Minimum 6 active referrals',
                     condition3: 'Minimum balance: 65 000 FCFA',
                     condition4: 'Maximum withdrawal: 20% every 15 days',
                     condition5: 'Minimum required balance: 32 500 FCFA',
-                    withdraw_method: '🏦 Withdrawal method',
+                    withdraw_method: 'Withdrawal method',
                     method: 'Method',
                     account: 'Number / Email',
                     amount: 'Amount to withdraw',
-                    withdraw_btn: '📤 Withdraw',
+                    withdraw_btn: 'Withdraw',
                     processing_time: 'Withdrawals are processed within 48 business hours',
-                    profil_title: '👤 My profile',
+                    profil_title: 'My profile',
                     profil_sub: 'Manage your personal information',
                     save: 'Save',
-                    about_title: 'ℹ️ About the program',
+                    about_title: 'About the program',
                     about_sub: 'Everything about the SINE.SHOP affiliate program',
                     about_more: 'For more information, contact support',
                     bronze: 'Bronze',
@@ -2499,7 +2501,7 @@
                     diamond: 'Diamond'
                 },
                 es: {
-                    dashboard: '📊 Panel de control',
+                    dashboard: 'Panel de control',
                     dashboard_sub: 'Bienvenido a tu espacio de socio SINE.SHOP',
                     balance: 'Saldo disponible',
                     referrals: 'Referidos',
@@ -2507,51 +2509,51 @@
                     rank: 'Clasificación',
                     conversion: 'Tasa de conversión',
                     active_days: 'Días activos',
-                    recent_commissions: '📋 Comisiones recientes',
-                    monthly_goals: '🎯 Objetivos del mes',
+                    recent_commissions: 'Comisiones recientes',
+                    monthly_goals: 'Objetivos del mes',
                     no_commissions: 'Aún no hay comisiones',
                     generate: 'Generar código',
                     share: 'Compartir',
-                    codes_title: '🏷️ Códigos promocionales',
+                    codes_title: 'Códigos promocionales',
                     codes_sub: 'Genera y gestiona tus códigos promocionales',
                     no_codes: 'No se han generado códigos promocionales',
-                    custom_code: '✏️ Código personalizado',
+                    custom_code: 'Código personalizado',
                     code_placeholder: 'Ej: SOCIO2026',
                     confirm: 'Confirmar',
                     cancel: 'Cancelar',
-                    commissions_title: '💰 Comisiones',
+                    commissions_title: 'Comisiones',
                     commissions_sub: 'Historial de tus comisiones',
                     export: 'Exportar',
                     total_earned: 'Total ganado',
                     pending: 'Pendiente',
                     paid: 'Pagado',
-                    referrals_title: '👥 Referidos',
+                    referrals_title: 'Referidos',
                     referrals_sub: 'Usuarios que usan tus códigos promocionales',
                     total_refs: 'Total referidos',
                     active_refs: 'Activos',
                     ref_earnings: 'Ganancias generadas',
                     no_refs: 'Aún no hay referidos',
-                    withdraw_title: '💳 Retirar',
+                    withdraw_title: 'Retirar',
                     withdraw_sub: 'Retira tus ganancias',
                     withdraw_balance: 'Saldo disponible',
                     withdraw_min: 'Retiro mínimo: 65 000 FCFA',
                     withdraw_fee: 'Comisión: 0%',
-                    withdraw_conditions: '📋 Condiciones de retiro',
+                    withdraw_conditions: 'Condiciones de retiro',
                     condition1: 'Cuenta activa por al menos 90 días',
                     condition2: 'Mínimo 6 referidos activos',
                     condition3: 'Saldo mínimo: 65 000 FCFA',
                     condition4: 'Retiro máximo: 20% cada 15 días',
                     condition5: 'Saldo mínimo requerido: 32 500 FCFA',
-                    withdraw_method: '🏦 Método de retiro',
+                    withdraw_method: 'Método de retiro',
                     method: 'Método',
                     account: 'Número / Email',
                     amount: 'Monto a retirar',
-                    withdraw_btn: '📤 Retirar',
+                    withdraw_btn: 'Retirar',
                     processing_time: 'Los retiros se procesan en 48 horas hábiles',
-                    profil_title: '👤 Mi perfil',
+                    profil_title: 'Mi perfil',
                     profil_sub: 'Gestiona tu información personal',
                     save: 'Guardar',
-                    about_title: 'ℹ️ Sobre el programa',
+                    about_title: 'Sobre el programa',
                     about_sub: 'Todo sobre el programa de afiliados de SINE.SHOP',
                     about_more: 'Para más información, contacta soporte',
                     bronze: 'Bronce',
@@ -2561,7 +2563,7 @@
                     diamond: 'Diamante'
                 },
                 ar: {
-                    dashboard: '📊 لوحة التحكم',
+                    dashboard: 'لوحة التحكم',
                     dashboard_sub: 'مرحباً في مساحة شريك SINE.SHOP الخاصة بك',
                     balance: 'الرصيد المتاح',
                     referrals: 'المُحالون',
@@ -2569,51 +2571,51 @@
                     rank: 'الترتيب',
                     conversion: 'معدل التحويل',
                     active_days: 'أيام النشاط',
-                    recent_commissions: '📋 آخر العمولات',
-                    monthly_goals: '🎯 أهداف الشهر',
+                    recent_commissions: 'آخر العمولات',
+                    monthly_goals: 'أهداف الشهر',
                     no_commissions: 'لا توجد عمولات حتى الآن',
                     generate: 'إنشاء رمز',
                     share: 'مشاركة',
-                    codes_title: '🏷️ الرموز الترويجية',
+                    codes_title: 'الرموز الترويجية',
                     codes_sub: 'أنشئ وأدر رموزك الترويجية',
                     no_codes: 'لم يتم إنشاء أي رمز ترويجي',
-                    custom_code: '✏️ رمز مخصص',
+                    custom_code: 'رمز مخصص',
                     code_placeholder: 'مثال: PARTENAIRE2026',
                     confirm: 'تأكيد',
                     cancel: 'إلغاء',
-                    commissions_title: '💰 العمولات',
+                    commissions_title: 'العمولات',
                     commissions_sub: 'سجل عمولاتك',
                     export: 'تصدير',
                     total_earned: 'إجمالي الأرباح',
                     pending: 'قيد الانتظار',
                     paid: 'مدفوع',
-                    referrals_title: '👥 المُحالون',
+                    referrals_title: 'المُحالون',
                     referrals_sub: 'المستخدمون الذين يستخدمون رموزك الترويجية',
                     total_refs: 'إجمالي المُحالين',
                     active_refs: 'نشطون',
                     ref_earnings: 'الأرباح المحققة',
                     no_refs: 'لا يوجد مُحالون حتى الآن',
-                    withdraw_title: '💳 السحب',
+                    withdraw_title: 'السحب',
                     withdraw_sub: 'اسحب أرباحك',
                     withdraw_balance: 'الرصيد المتاح',
                     withdraw_min: 'الحد الأدنى للسحب: 65,000 FCFA',
                     withdraw_fee: 'الرسوم: 0%',
-                    withdraw_conditions: '📋 شروط السحب',
+                    withdraw_conditions: 'شروط السحب',
                     condition1: 'حساب نشط منذ 90 يوماً على الأقل',
                     condition2: 'الحد الأدنى 6 مُحالين نشطين',
                     condition3: 'الحد الأدنى للرصيد: 65,000 FCFA',
                     condition4: 'الحد الأقصى للسحب: 20% من الرصيد كل 15 يوماً',
                     condition5: 'الحد الأدنى المطلوب للرصيد: 32,500 FCFA',
-                    withdraw_method: '🏦 وسيلة السحب',
+                    withdraw_method: 'وسيلة السحب',
                     method: 'الطريقة',
                     account: 'الرقم / البريد الإلكتروني',
                     amount: 'المبلغ المطلوب سحبه',
-                    withdraw_btn: '📤 سحب',
+                    withdraw_btn: 'سحب',
                     processing_time: 'تتم معالجة عمليات السحب خلال 48 ساعة عمل',
-                    profil_title: '👤 ملفي الشخصي',
+                    profil_title: 'ملفي الشخصي',
                     profil_sub: 'إدارة معلوماتك الشخصية',
                     save: 'حفظ',
-                    about_title: 'ℹ️ حول البرنامج',
+                    about_title: 'حول البرنامج',
                     about_sub: 'كل ما تحتاج معرفته عن برنامج شراكة SINE.SHOP',
                     about_more: 'لمزيد من المعلومات، تواصل مع الدعم',
                     bronze: 'برونزي',
@@ -2836,7 +2838,7 @@
                             <div style="font-size:0.7rem;color:var(--text-muted);">Votre code de parrainage unique</div>
                         </div>
                         <div style="display:flex;gap:6px;">
-                            <button onclick="window.copyCode('${code}')" style="padding:4px 12px;border-radius:30px;background:var(--bg-card);font-size:0.75rem;border:1px solid var(--border-color);">📋 Copier</button>
+                            <button onclick="window.copyCode('${code}')" style="padding:4px 12px;border-radius:30px;background:var(--bg-card);font-size:0.75rem;border:1px solid var(--border-color);"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> Copier</button>
                         </div>
                     </div>
                 `;
@@ -2853,9 +2855,9 @@
 
             window.copyCode = function(code) {
                 navigator.clipboard.writeText(code).then(() => {
-                    showToast('📋 Code copié !', 'success');
+                    showToast('Code copié !', 'success');
                 }).catch(() => {
-                    showToast('📋 Code: ' + code, 'info');
+                    showToast('Code: ' + code, 'info');
                 });
             };
 
@@ -2893,7 +2895,7 @@
                         <td>${new Date(c.date).toLocaleDateString()}</td>
                         <td>${c.source || 'Commission'}</td>
                         <td>${formatPrix(c.amount || 0)}</td>
-                        <td><span class="status-badge ${c.status || 'pending'}">${c.status === 'paid' ? '✅ Payé' : c.status === 'pending' ? '⏳ En attente' : '❌ Échoué'}</span></td>
+                        <td><span class="status-badge ${c.status || 'pending'}">${c.status === 'paid' ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Payé' : c.status === 'pending' ? '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-hourglass"></use></svg> En attente' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Échoué'}</span></td>
                     </tr>
                 `).join('');
             }
@@ -2923,7 +2925,7 @@
                             <div style="font-size:0.7rem;color:var(--text-muted);">${r.user?.email || ''}</div>
                         </div>
                         <div>
-                            <span style="font-size:0.8rem;color:${r.status === 'paid' ? 'var(--success)' : 'var(--text-muted)'};">${r.status === 'paid' ? '✅ Payée' : r.status === 'cancelled' ? '❌ Annulée' : '⏳ En attente'}</span>
+                            <span style="font-size:0.8rem;color:${r.status === 'paid' ? 'var(--success)' : 'var(--text-muted)'};">${r.status === 'paid' ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Payée' : r.status === 'cancelled' ? '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Annulée' : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-hourglass"></use></svg> En attente'}</span>
                             <span style="font-size:0.8rem;margin-left:12px;font-weight:700;">${formatPrix(r.commission || 0)}</span>
                         </div>
                     </div>
@@ -3004,9 +3006,9 @@
 
                     updateUI();
                     if (currentUser.lockedFieldsIgnored && currentUser.lockedFieldsIgnored.length) {
-                        showToast('✅ Profil enregistré (certains champs déjà définitifs n\'ont pas été modifiés)', 'success');
+                        showToast('Profil enregistré (certains champs déjà définitifs n\'ont pas été modifiés)', 'success');
                     } else {
-                        showToast('✅ Profil enregistré', 'success');
+                        showToast('Profil enregistré', 'success');
                     }
                 } catch (e) {
                     showToast(e.message || 'Erreur lors de l\'enregistrement.', 'error');
@@ -3022,25 +3024,25 @@
                 const amount = parseFloat(document.getElementById('withdrawAmount').value);
 
                 if (!account) {
-                    showToast('❌ Veuillez entrer votre numéro ou email', 'error');
+                    showToast('Veuillez entrer votre numéro ou email', 'error');
                     return;
                 }
                 if (!amount || amount <= 0) {
-                    showToast('❌ Veuillez entrer un montant valide', 'error');
+                    showToast('Veuillez entrer un montant valide', 'error');
                     return;
                 }
                 if (method === 'paypal' && !account.includes('@')) {
-                    showToast('❌ Email PayPal invalide', 'error');
+                    showToast('Email PayPal invalide', 'error');
                     return;
                 }
                 if (method === 'bank') {
-                    showToast('⏳ Virement bancaire bientôt disponible', 'warning');
+                    showToast('Virement bancaire bientôt disponible', 'warning');
                     return;
                 }
                 if (method === 'mtn' || method === 'orange' || method === 'wave') {
                     const cleanNumber = account.replace(/\s/g, '');
                     if (!/^[0-9]{8,15}$/.test(cleanNumber)) {
-                        showToast('❌ Numéro de téléphone invalide', 'error');
+                        showToast('Numéro de téléphone invalide', 'error');
                         return;
                     }
                 }
@@ -3072,12 +3074,12 @@
                     updateUI();
                     renderCommissions();
                     updateKPIs();
-                    showToast('✅ Demande de retrait envoyée !', 'success');
+                    showToast('Demande de retrait envoyée !', 'success');
 
                     document.getElementById('withdrawAmount').value = '';
                     document.getElementById('withdrawAccount').value = '';
                 } catch (e) {
-                    showToast('❌ ' + (e.message || 'Erreur lors de la demande de retrait.'), 'error');
+                    showToast('' + (e.message || 'Erreur lors de la demande de retrait.'), 'error');
                 }
             }
 
@@ -3089,11 +3091,11 @@
                 const pages = document.querySelectorAll('.affiliate-page');
 
                 function showSection(sectionId) {
-                    console.log('📂 showSection appelé avec:', sectionId);
+                    console.log('showSection appelé avec:', sectionId);
                     
                     const target = document.getElementById(sectionId);
                     if (!target) {
-                        console.error('❌ Section introuvable:', sectionId);
+                        console.error('Section introuvable:', sectionId);
                         return;
                     }
 
@@ -3104,7 +3106,7 @@
                     links.forEach(l => l.classList.remove('active'));
 
                     if (isCurrentlyActive) {
-                        console.log('🔒 Fermeture de:', sectionId);
+                        console.log('Fermeture de:', sectionId);
                         return;
                     }
 
@@ -3113,7 +3115,7 @@
                     const activeLink = document.querySelector(`.affiliate-nav a[data-section="${sectionId}"]`);
                     if (activeLink) activeLink.classList.add('active');
                     
-                    console.log('✅ Section ouverte:', sectionId);
+                    console.log('Section ouverte:', sectionId);
                 }
 
                 links.forEach(link => {
@@ -3141,7 +3143,7 @@
                 if (header) {
                     header.style.background = effective === 'dark' ? 'var(--bg-header)' : '';
                 }
-                console.log('🎨 Thème appliqué:', effective);
+                console.log('Thème appliqué:', effective);
             }
 
             function getSystemTheme() {
@@ -3267,7 +3269,7 @@
                     btn.disabled = true;
                     try {
                         await window.SineAPI.createTicket(formData);
-                        showToast('✅ Votre message a bien été envoyé', 'success');
+                        showToast('Votre message a bien été envoyé', 'success');
                         document.getElementById('contactModal').style.display = 'none';
                         document.getElementById('contactSubject').value = '';
                         document.getElementById('contactMessage').value = '';
@@ -3275,7 +3277,7 @@
                             document.getElementById(id).value = '';
                         });
                     } catch (e) {
-                        showToast('❌ ' + (e.message || 'Erreur lors de l\'envoi.'), 'error');
+                        showToast('' + (e.message || 'Erreur lors de l\'envoi.'), 'error');
                     } finally {
                         btn.disabled = false;
                     }
@@ -3323,7 +3325,7 @@
                         const avatar = document.getElementById('profileAvatar');
                         avatar.src = res.url;
                         avatar.style.display = 'block';
-                        showToast('✅ Photo de profil mise à jour', 'success');
+                        showToast('Photo de profil mise à jour', 'success');
                     } catch (err) {
                         showToast(err.message || 'Erreur lors de l\'upload de la photo.', 'error');
                     }
@@ -3353,7 +3355,7 @@
                         currentKyc = await window.SineAPI.submitKyc(formData);
                         resetKycSelections();
                         renderKycStatus();
-                        showToast('✅ Demande de vérification envoyée !', 'success');
+                        showToast('Demande de vérification envoyée !', 'success');
                     } catch (e) {
                         showToast(e.message || 'Erreur lors de l\'envoi de la vérification.', 'error');
                     } finally {
@@ -3372,7 +3374,7 @@
                         if (geo.country_code) document.getElementById('profileCountry').value = geo.country_code;
                         if (geo.city) document.getElementById('profileCity').value = geo.city;
                         document.getElementById('affiliateFlag').textContent = flagEmoji(geo.country_code);
-                        showToast('📍 Localisation détectée — vérifiez et enregistrez.', 'success');
+                        showToast('Localisation détectée — vérifiez et enregistrez.', 'success');
                     } catch (err) {
                         showToast('Détection automatique indisponible, merci de choisir manuellement.', 'warning');
                     } finally {
@@ -3386,7 +3388,7 @@
                     try {
                         currentUser = await window.SineAPI.updateProfile({ preferredLanguage: lang });
                         appliquerLangue();
-                        showToast('✅ Langue mise à jour', 'success');
+                        showToast('Langue mise à jour', 'success');
                     } catch (e) {
                         showToast(e.message || 'Erreur lors de la mise à jour.', 'error');
                     }
@@ -3398,12 +3400,12 @@
                     if (!currentPassword) return;
                     const newPass = prompt('Nouveau mot de passe (minimum 8 caractères) :');
                     if (!newPass) return;
-                    if (newPass.length < 8) { showToast('❌ Minimum 8 caractères', 'error'); return; }
+                    if (newPass.length < 8) { showToast('Minimum 8 caractères', 'error'); return; }
                     const confirmPass = prompt('Confirmez le nouveau mot de passe :');
-                    if (newPass !== confirmPass) { showToast('❌ Les mots de passe ne correspondent pas', 'error'); return; }
+                    if (newPass !== confirmPass) { showToast('Les mots de passe ne correspondent pas', 'error'); return; }
                     try {
                         await window.SineAPI.updatePassword(currentPassword, newPass);
-                        showToast('✅ Mot de passe mis à jour', 'success');
+                        showToast('Mot de passe mis à jour', 'success');
                     } catch (e) {
                         showToast((e.message || 'Mot de passe actuel incorrect.') + ' Utilisez "Mot de passe oublié" depuis la page de connexion si besoin.', 'error');
                     }
@@ -3414,11 +3416,11 @@
                     if (!newEmail || !newEmail.includes('@')) return;
                     try {
                         await window.SineAPI.requestEmailChange(newEmail);
-                        showToast('📧 Code de validation envoyé à votre nouvelle adresse.', 'success');
+                        showToast('Code de validation envoyé à votre nouvelle adresse.', 'success');
                         const code = prompt('Code reçu par email :');
                         if (!code) return;
                         await window.SineAPI.confirmEmailChange(code);
-                        showToast('✅ Email modifié et authentifié avec succès.', 'success');
+                        showToast('Email modifié et authentifié avec succès.', 'success');
                     } catch (e) {
                         showToast(e.message || 'Erreur lors du changement d\'email.', 'error');
                     }
@@ -3437,26 +3439,26 @@
                             setTimeout(() => { window.location.href = '/connexion'; }, 1500);
                         }
                     } catch (e) {
-                        showToast('❌ ' + (e.message || 'Erreur lors de l\'envoi de la demande.'), 'error');
+                        showToast('' + (e.message || 'Erreur lors de l\'envoi de la demande.'), 'error');
                     }
                 };
 
                 document.getElementById('btnMasquerCompte').addEventListener('click', function() {
                     window.envoyerDemandeCompte('hide_temporary',
-                        '👁️‍🗨️ Envoyer une demande de masquage temporaire de votre compte affilié ? Vous serez déconnecté immédiatement. Sans reconnexion de votre part sous 30 jours, le compte sera automatiquement supprimé.',
-                        '✅ Compte masqué — vous allez être déconnecté. Reconnectez-vous dans les 30 jours pour annuler, sinon le compte sera supprimé automatiquement.');
+                        'Envoyer une demande de masquage temporaire de votre compte affilié ? Vous serez déconnecté immédiatement. Sans reconnexion de votre part sous 30 jours, le compte sera automatiquement supprimé.',
+                        'Compte masqué — vous allez être déconnecté. Reconnectez-vous dans les 30 jours pour annuler, sinon le compte sera supprimé automatiquement.');
                 });
 
                 document.getElementById('btnFermerCompte').addEventListener('click', function() {
                     window.envoyerDemandeCompte('close',
-                        '⏸️ Envoyer une demande de fermeture de votre compte affilié ?',
-                        '✅ Demande de fermeture envoyée — un administrateur va l\'examiner.');
+                        'Envoyer une demande de fermeture de votre compte affilié ?',
+                        'Demande de fermeture envoyée — un administrateur va l\'examiner.');
                 });
 
                 document.getElementById('btnSupprimerCompte').addEventListener('click', function() {
                     window.envoyerDemandeCompte('delete_permanent',
-                        '⚠️ Envoyer une demande de suppression définitive de votre compte affilié ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
-                        '✅ Demande de suppression envoyée. Vous allez être déconnecté...');
+                        'Envoyer une demande de suppression définitive de votre compte affilié ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
+                        'Demande de suppression envoyée. Vous allez être déconnecté...');
                 });
 
                 document.getElementById('btnDeconnecterTous').addEventListener('click', function() {
@@ -3478,7 +3480,7 @@
                 document.getElementById('btnGlobalSearch').addEventListener('click', function() {
                     const val = document.getElementById('globalSearch').value.trim();
                     if (val) {
-                        showToast('🔍 Recherche: "' + val + '"', 'info');
+                        showToast('Recherche: "' + val + '"', 'info');
                     }
                 });
 
@@ -3503,15 +3505,15 @@
                         }).catch(() => {});
                     } else {
                         navigator.clipboard.writeText(url).then(() => {
-                            showToast('📋 Lien copié !', 'success');
+                            showToast('Lien copié !', 'success');
                         }).catch(() => {
-                            showToast('🔗 ' + url, 'info');
+                            showToast('' + url, 'info');
                         });
                     }
                 });
 
                 document.getElementById('btnNotifications').addEventListener('click', function() {
-                    showToast('🔔 Vous avez 0 notification', 'info');
+                    showToast('Vous avez 0 notification', 'info');
                 });
 
                 setInterval(() => {
@@ -3540,10 +3542,10 @@
                     } catch (e) { /* silencieux */ }
                 })();
 
-                console.log('✅ SINE.SHOP Affiliation chargé');
-                console.log('👤 Utilisateur:', currentUser?.email);
-                console.log('💱 Devise:', getDevise());
-                console.log('🌐 Langue:', getLangue());
+                console.log('SINE.SHOP Affiliation chargé');
+                console.log('Utilisateur:', currentUser?.email);
+                console.log('Devise:', getDevise());
+                console.log('Langue:', getLangue());
             });
 
         })();
@@ -3554,7 +3556,7 @@
     <!-- ========================================================= -->
     <div id="contactModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:1.5rem;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;">
-            <h3 style="margin-bottom:4px;">✉️ Contacter le service affiliation</h3>
+            <h3 style="margin-bottom:4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Contacter le service affiliation</h3>
             <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:1rem;">Nous répondons généralement sous 24 à 48h.</p>
             <div class="form-group">
                 <label>Objet</label>

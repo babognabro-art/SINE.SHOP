@@ -645,6 +645,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -668,7 +670,7 @@
 
             <!-- Client -->
             <div class="choice-card" data-type="client" data-page="/inscription-client">
-                <span class="icon">👤</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg></span>
                 <h3 data-key="client_title">Client</h3>
                 <p data-key="client_desc">Achetez et découvrez des milliers de produits.</p>
                 <span class="badge popular" data-key="client_badge">Populaire</span>
@@ -676,7 +678,7 @@
 
             <!-- Vendeur -->
             <div class="choice-card" data-type="vendeur" data-page="/inscription-vendeur">
-                <span class="icon">🛍️</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg></span>
                 <h3 data-key="seller_title">Vendeur</h3>
                 <p data-key="seller_desc">Vendez vos produits et gérez votre boutique.</p>
                 <span class="badge pro" data-key="seller_badge">Professionnel</span>
@@ -684,7 +686,7 @@
 
             <!-- Livreur -->
             <div class="choice-card" data-type="livreur" data-page="/inscription-livreur">
-                <span class="icon">🚚</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span>
                 <h3 data-key="delivery_title">Livreur</h3>
                 <p data-key="delivery_desc">Effectuez des livraisons et gagnez de l'argent.</p>
                 <span class="badge partner" data-key="delivery_badge">Partenaires</span>
@@ -692,7 +694,7 @@
 
             <!-- Affiliation SINE.SHOP -->
             <div class="choice-card" data-type="affiliation" data-page="/inscription-affiliation">
-                <span class="icon">🤝</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-handshake"></use></svg></span>
                 <h3 data-key="affiliation_title">SINE.SHOP Affiliation</h3>
                 <p data-key="affiliation_desc">Devenez partenaire et gagnez des commissions.</p>
                 <span class="badge affiliation" data-key="affiliation_badge">Recommandé</span>
@@ -701,7 +703,7 @@
             <!-- Administrateur -->
             <div class="choice-card admin-card" data-type="administrateur" data-page="/inscription-admin">
                 <span class="lock-icon"><i class="fa-solid fa-lock"></i></span>
-                <span class="icon">🛡️</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg></span>
                 <h3 data-key="admin_title">Administrateur</h3>
                 <p data-key="admin_desc">Gérez la plateforme et les utilisateurs.</p>
                 <span class="badge admin" data-key="admin_badge">Équipe</span>
@@ -738,29 +740,29 @@
     <!-- ===================================================== -->
     <div class="modal" id="adminTypeModal">
         <div class="modal-content" style="max-width:480px;">
-            <span class="modal-icon">🛡️</span>
+            <span class="modal-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg></span>
             <h2>Type d'accès administrateur</h2>
             <p class="modal-subtitle">Choisissez le type d'accès administrateur souhaité — votre candidature sera examinée en conséquence.</p>
 
             <div style="display:flex;flex-direction:column;gap:10px;margin:1.2rem 0;">
                 <button type="button" class="admin-type-option" data-role="admin">
-                    <span class="icon">👑</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-crown"></use></svg></span>
                     <span class="text"><strong>Administration générale</strong><br><small>Gestion globale de SINE.SHOP</small></span>
                 </button>
                 <button type="button" class="admin-type-option" data-role="superadmin">
-                    <span class="icon">🌟</span>
+                    <span class="icon"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></span>
                     <span class="text"><strong>Super Administrateur</strong><br><small>Contrôle total — y compris la gestion des autres administrateurs</small></span>
                 </button>
                 <button type="button" class="admin-type-option" data-role="finance_admin">
-                    <span class="icon">💰</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg></span>
                     <span class="text"><strong>Administration financière</strong><br><small>Paiements, retraits, comptabilité</small></span>
                 </button>
                 <button type="button" class="admin-type-option" data-role="moderator">
-                    <span class="icon">🛡️</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg></span>
                     <span class="text"><strong>Modération</strong><br><small>Sécurité, contenus, signalements</small></span>
                 </button>
                 <button type="button" class="admin-type-option" data-role="support">
-                    <span class="icon">🎧</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-headphones"></use></svg></span>
                     <span class="text"><strong>Support</strong><br><small>Assistance aux utilisateurs</small></span>
                 </button>
             </div>
@@ -787,13 +789,13 @@
     <div class="modal" id="adminModal">
         <div class="modal-content">
 
-            <span class="modal-icon">🛡️</span>
+            <span class="modal-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg></span>
             <h2 data-key="modal_title">Demande d'accès Administrateur</h2>
             <p class="modal-subtitle" data-key="modal_desc">Veuillez remplir ce formulaire complet pour soumettre votre candidature.</p>
 
             <!-- SECTION 1: INFORMATIONS PERSONNELLES -->
             <div class="form-section">
-                <h3><span class="section-icon">👤</span> <span data-key="section_personal">Informations personnelles</span></h3>
+                <h3><span class="section-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg></span> <span data-key="section_personal">Informations personnelles</span></h3>
 
                 <div class="form-row">
                     <div class="form-group">
@@ -854,7 +856,7 @@
 
             <!-- SECTION 2: ADRESSE -->
             <div class="form-section">
-                <h3><span class="section-icon">📍</span> <span data-key="section_address">Adresse</span></h3>
+                <h3><span class="section-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg></span> <span data-key="section_address">Adresse</span></h3>
 
                 <div class="form-group">
                     <label data-key="label_address">Adresse complète <span class="required">*</span></label>
@@ -907,7 +909,7 @@
 
             <!-- SECTION 3: PROFESSIONNEL -->
             <div class="form-section">
-                <h3><span class="section-icon">💼</span> <span data-key="section_professional">Parcours professionnel</span></h3>
+                <h3><span class="section-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-briefcase"></use></svg></span> <span data-key="section_professional">Parcours professionnel</span></h3>
 
                 <div class="form-group">
                     <label data-key="label_education">Niveau d'études <span class="required">*</span></label>
@@ -950,13 +952,13 @@
 
             <!-- SECTION 4: DOCUMENTS -->
             <div class="form-section">
-                <h3><span class="section-icon">📄</span> <span data-key="section_documents">Documents à fournir</span></h3>
+                <h3><span class="section-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg></span> <span data-key="section_documents">Documents à fournir</span></h3>
 
                 <!-- CV -->
                 <div class="form-group">
                     <label>CV <span class="required">*</span></label>
                     <div class="file-upload" id="cvUpload">
-                        <span class="file-icon">📄</span>
+                        <span class="file-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg></span>
                         <span class="file-info" id="cvInfo">Déposer votre CV (PDF, DOC, DOCX)</span>
                         <span class="file-name" id="cvName"></span>
                         <input type="file" id="adminCV" accept=".pdf,.doc,.docx">
@@ -967,7 +969,7 @@
                 <div class="form-group">
                     <label>Lettre de motivation</label>
                     <div class="file-upload" id="letterUpload">
-                        <span class="file-icon">✉️</span>
+                        <span class="file-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg></span>
                         <span class="file-info" id="letterInfo">Déposer votre lettre de motivation (PDF, DOC, DOCX)</span>
                         <span class="file-name" id="letterName"></span>
                         <input type="file" id="adminLetter" accept=".pdf,.doc,.docx">
@@ -978,7 +980,7 @@
                 <div class="form-group">
                     <label>Pièce d'identité ou Passeport <span class="required">*</span></label>
                     <div class="file-upload" id="idUpload">
-                        <span class="file-icon">🪪</span>
+                        <span class="file-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-id-card"></use></svg></span>
                         <span class="file-info" id="idInfo">Déposer votre CNI ou Passeport (PNG, JPG, PDF)</span>
                         <span class="file-name" id="idName"></span>
                         <input type="file" id="adminId" accept=".pdf,.png,.jpg,.jpeg">
@@ -992,7 +994,7 @@
                 <div class="form-group">
                     <label>Justificatif de domicile</label>
                     <div class="file-upload" id="proofUpload">
-                        <span class="file-icon">🏠</span>
+                        <span class="file-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-house"></use></svg></span>
                         <span class="file-info" id="proofInfo">Déposer un justificatif de domicile (PDF, PNG, JPG)</span>
                         <span class="file-name" id="proofName"></span>
                         <input type="file" id="adminProof" accept=".pdf,.png,.jpg,.jpeg">
@@ -1002,7 +1004,7 @@
 
             <!-- SECTION 5: DÉCLARATION -->
             <div class="form-section">
-                <h3><span class="section-icon">⚖️</span> <span data-key="section_declaration">Déclaration</span></h3>
+                <h3><span class="section-icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg></span> <span data-key="section_declaration">Déclaration</span></h3>
 
                 <div class="form-group" style="margin-bottom:8px;">
                     <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
@@ -1018,16 +1020,16 @@
 
             <!-- Messages -->
             <div class="success-message" id="adminSuccess">
-                ✅ Votre demande a été envoyée à l'équipe SINE.SHOP. Vous serez contacté sous 48h.
+                <svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Votre demande a été envoyée à l'équipe SINE.SHOP. Vous serez contacté sous 48h.
             </div>
             <div class="error-message" id="adminError">
-                ❌ Veuillez remplir tous les champs obligatoires et accepter les conditions.
+                <svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Veuillez remplir tous les champs obligatoires et accepter les conditions.
             </div>
 
             <!-- Actions -->
             <div class="modal-actions">
                 <button class="btn-cancel" id="adminCancel" data-key="modal_cancel">Annuler</button>
-                <button type="button" class="btn-send" id="adminSend" data-key="modal_send">📧 Envoyer la demande</button>
+                <button type="button" class="btn-send" id="adminSend" data-key="modal_send"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Envoyer la demande</button>
             </div>
 
         </div>
@@ -1102,10 +1104,10 @@
                     declaration_text2: 'J\'accepte que mes données soient traitées dans le cadre de cette candidature.',
                     declaration_text3: 'Je m\'engage à respecter la charte de confidentialité de SINE.SHOP.',
                     modal_cancel: 'Annuler',
-                    modal_send: '📧 Envoyer la demande',
+                    modal_send: 'Envoyer la demande',
                     select_prompt: 'Veuillez sélectionner un type de compte.',
-                    admin_success: '✅ Demande envoyée avec succès !',
-                    admin_error: '❌ Veuillez remplir tous les champs obligatoires.',
+                    admin_success: 'Demande envoyée avec succès !',
+                    admin_error: 'Veuillez remplir tous les champs obligatoires.',
                     admin_email_subject: 'Demande d\'accès administrateur SINE.SHOP',
                     admin_email_body: 'Demande d\'accès administrateur\n\n--- INFORMATIONS PERSONNELLES ---\nNom: {lastname}\nPrénom: {firstname}\nEmail: {email}\nTéléphone: {phone}\nDate de naissance: {birthdate}\nSexe: {gender}\nSituation matrimoniale: {marital}\nNombre d\'enfants: {children}\n\n--- ADRESSE ---\nAdresse: {address}\nVille: {city}\nPays: {country}\n\n--- PARCOURS PROFESSIONNEL ---\nNiveau d\'études: {education}\nExpérience: {experience}\nCompétences: {skills}\nMotivation: {motivation}\n\n--- DOCUMENTS ---\nCV: {cv}\nLettre de motivation: {letter}\nPièce d\'identité: {id}\nJustificatif de domicile: {proof}\n\n--- DECLARATION ---\nAcceptation des conditions: Oui'
                 },
@@ -1159,10 +1161,10 @@
                     declaration_text2: 'I accept that my data will be processed for this application.',
                     declaration_text3: 'I commit to respecting the SINE.SHOP confidentiality charter.',
                     modal_cancel: 'Cancel',
-                    modal_send: '📧 Send request',
+                    modal_send: 'Send request',
                     select_prompt: 'Please select an account type.',
-                    admin_success: '✅ Request sent successfully!',
-                    admin_error: '❌ Please fill in all required fields.',
+                    admin_success: 'Request sent successfully!',
+                    admin_error: 'Please fill in all required fields.',
                     admin_email_subject: 'SINE.SHOP Administrator Access Request',
                     admin_email_body: 'Administrator Access Request\n\n--- PERSONAL INFORMATION ---\nLast Name: {lastname}\nFirst Name: {firstname}\nEmail: {email}\nPhone: {phone}\nDate of Birth: {birthdate}\nGender: {gender}\nMarital Status: {marital}\nChildren: {children}\n\n--- ADDRESS ---\nAddress: {address}\nCity: {city}\nCountry: {country}\n\n--- PROFESSIONAL BACKGROUND ---\nEducation: {education}\nExperience: {experience}\nSkills: {skills}\nMotivation: {motivation}\n\n--- DOCUMENTS ---\nCV: {cv}\nCover Letter: {letter}\nID: {id}\nProof of Address: {proof}\n\n--- DECLARATION ---\nTerms Accepted: Yes'
                 },
@@ -1216,10 +1218,10 @@
                     declaration_text2: 'Acepto que mis datos sean tratados para esta solicitud.',
                     declaration_text3: 'Me comprometo a respetar la carta de confidencialidad de SINE.SHOP.',
                     modal_cancel: 'Cancelar',
-                    modal_send: '📧 Enviar solicitud',
+                    modal_send: 'Enviar solicitud',
                     select_prompt: 'Por favor selecciona un tipo de cuenta.',
-                    admin_success: '✅ ¡Solicitud enviada con éxito!',
-                    admin_error: '❌ Por favor completa todos los campos obligatorios.',
+                    admin_success: '¡Solicitud enviada con éxito!',
+                    admin_error: 'Por favor completa todos los campos obligatorios.',
                     admin_email_subject: 'Solicitud de acceso de administrador SINE.SHOP',
                     admin_email_body: 'Solicitud de acceso de administrador\n\n--- INFORMACIÓN PERSONAL ---\nApellido: {lastname}\nNombre: {firstname}\nEmail: {email}\nTeléfono: {phone}\nFecha de nacimiento: {birthdate}\nSexo: {gender}\nEstado civil: {marital}\nHijos: {children}\n\n--- DIRECCIÓN ---\nDirección: {address}\nCiudad: {city}\nPaís: {country}\n\n--- TRAYECTORIA PROFESIONAL ---\nEstudios: {education}\nExperiencia: {experience}\nHabilidades: {skills}\nMotivación: {motivation}\n\n--- DOCUMENTOS ---\nCV: {cv}\nCarta de presentación: {letter}\nIdentificación: {id}\nComprobante de domicilio: {proof}\n\n--- DECLARACIÓN ---\nCondiciones aceptadas: Sí'
                 },
@@ -1273,10 +1275,10 @@
                     declaration_text2: 'أوافق على معالجة بياناتي في إطار هذا الطلب.',
                     declaration_text3: 'ألتزم باحترام ميثاق خصوصية SINE.SHOP.',
                     modal_cancel: 'إلغاء',
-                    modal_send: '📧 إرسال الطلب',
+                    modal_send: 'إرسال الطلب',
                     select_prompt: 'يرجى اختيار نوع الحساب.',
-                    admin_success: '✅ تم إرسال الطلب بنجاح!',
-                    admin_error: '❌ يرجى ملء جميع الحقول المطلوبة.',
+                    admin_success: 'تم إرسال الطلب بنجاح!',
+                    admin_error: 'يرجى ملء جميع الحقول المطلوبة.',
                     admin_email_subject: 'طلب وصول مسؤول SINE.SHOP',
                     admin_email_body: 'طلب وصول مسؤول\n\n--- المعلومات الشخصية ---\nاسم العائلة: {lastname}\nالاسم الأول: {firstname}\nالبريد الإلكتروني: {email}\nالهاتف: {phone}\nتاريخ الميلاد: {birthdate}\nالجنس: {gender}\nالحالة الاجتماعية: {marital}\nعدد الأطفال: {children}\n\n--- العنوان ---\nالعنوان: {address}\nالمدينة: {city}\nالبلد: {country}\n\n--- المسار المهني ---\nالمستوى التعليمي: {education}\nالخبرة: {experience}\nالمهارات: {skills}\nالدافع: {motivation}\n\n--- الوثائق ---\nالسيرة الذاتية: {cv}\nخطاب التحفيز: {letter}\nبطاقة الهوية: {id}\nإثبات السكن: {proof}\n\n--- الإقرار ---\nقبول الشروط: نعم'
                 }
@@ -1558,7 +1560,7 @@
                 adminError.classList.remove('show');
                 adminSend.disabled = true;
                 const originalLabel = adminSend.textContent;
-                adminSend.textContent = '⏳ Envoi en cours...';
+                adminSend.textContent = 'Envoi en cours...';
 
                 try {
                     const formData = new FormData();
@@ -1596,11 +1598,11 @@
                     // il signale maintenant explicitement si la notification interne
                     // vers contact@sineshophome.com a bien été transmise.
                     if (result && result.notificationEmailSent === false) {
-                        adminSuccess.textContent = '⚠️ Votre demande a bien été enregistrée, mais la notification interne n’a pas pu être transmise. L’équipe technique doit vérifier le service e-mail.';
+                        adminSuccess.textContent = 'Votre demande a bien été enregistrée, mais la notification interne n’a pas pu être transmise. L’équipe technique doit vérifier le service e-mail.';
                         adminSuccess.classList.add('show');
                         showNotification('Demande enregistrée, mais notification e-mail non transmise.', 'warning');
                     } else {
-                        adminSuccess.textContent = '✅ Votre demande a été envoyée à l’équipe SINE.SHOP. Vous serez contacté sous 48h.';
+                        adminSuccess.textContent = 'Votre demande a été envoyée à l’équipe SINE.SHOP. Vous serez contacté sous 48h.';
                         adminSuccess.classList.add('show');
                         showNotification(t('admin_success'), 'success');
                     }
@@ -1702,10 +1704,10 @@
             const savedLang = window.SINE ? window.SINE.detectLanguage() : 'fr';
             appliquerLangue(savedLang);
 
-            console.log('✅ Page de choix SINE.SHOP refondue avec formulaire complet');
-            console.log('🌐 Langue:', savedLang);
-            console.log('📌 Nouveau type de compte: SINE.SHOP Affiliation');
-            console.log('📄 Formulaire administrateur avec upload de fichiers');
+            console.log('Page de choix SINE.SHOP refondue avec formulaire complet');
+            console.log('Langue:', savedLang);
+            console.log('Nouveau type de compte: SINE.SHOP Affiliation');
+            console.log('Formulaire administrateur avec upload de fichiers');
 
         })();
     </script>

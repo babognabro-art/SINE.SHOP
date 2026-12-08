@@ -525,6 +525,8 @@
         }
         .success-banner .btn-later:hover { color: #64748b; }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -545,10 +547,10 @@
         <div class="header-gauche">
             <span style="color:black;">SINE.</span><span style="color:blue;">SH</span><span class="sine-heart"
             style="color:red;">♡</span><span style="color:black;">P</span>
-            <a href="/panier" class="btn-retour">← Retour</a>
+            <a href="/panier" class="btn-retour"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg> Retour</a>
         </div>
         <div class="header-centre">
-            <h1 id="headerTitle">💳 Paiement</h1>
+            <h1 id="headerTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-credit-card"></use></svg> Paiement</h1>
             <p id="headerSubtitle">Choisissez votre mode de paiement</p>
         </div>
         <div class="header-droite">
@@ -599,20 +601,20 @@
 
         <!-- MODES DE PAIEMENT -->
         <div class="section-paiement">
-            <h2 id="paymentTitle">💳 Choisissez votre mode de paiement</h2>
+            <h2 id="paymentTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-credit-card"></use></svg> Choisissez votre mode de paiement</h2>
             <div class="payment-grid" id="paymentGrid">
 
                 <!-- Paiement après livraison -->
                 <div class="payment-card active" data-method="apres_livraison" onclick="selectPayment('apres_livraison')">
-                    <span class="icon" style="font-size:2rem;">🤝</span>
+                    <span class="icon" style="font-size:2rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-handshake"></use></svg></span>
                     <h4 id="method1_title">Paiement après livraison</h4>
                     <p id="method1_desc">Payez à la réception</p>
-                    <span class="badge recommande" id="method1_badge">✅ Recommandé</span>
+                    <span class="badge recommande" id="method1_badge"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Recommandé</span>
                 </div>
 
                 <!-- SINE PAY -->
                 <div class="payment-card" data-method="sinepay" onclick="selectPayment('sinepay')">
-                    <span class="icon" style="font-size:1.8rem;">🪙</span>
+                    <span class="icon" style="font-size:1.8rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-coins"></use></svg></span>
                     <h4 id="method2_title">SINE.PAY</h4>
                     <p id="method2_desc">Paiement sécurisé SINE</p>
                     <span class="badge recommande" id="method2_badge">Sécurisé</span>
@@ -621,7 +623,7 @@
                 <!-- WAVE -->
                 <div class="payment-card" data-method="wave" onclick="selectPayment('wave')">
                     <img src="/images/Wave Mobile.webp" alt="Wave" onerror="this.style.display='none'">
-                    <span class="icon" style="font-size:1.5rem;">🌊</span>
+                    <span class="icon" style="font-size:1.5rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-waves"></use></svg></span>
                     <h4 id="method3_title">Wave</h4>
                     <p id="method3_desc">Mobile Money</p>
                     <span class="badge soon" id="method3_badge">Bientôt disponible</span>
@@ -630,7 +632,7 @@
                 <!-- MTN MoMo -->
                 <div class="payment-card" data-method="mtn" onclick="selectPayment('mtn')">
                     <img src="/images/MTN Mobile Money.jpeg" alt="MTN MoMo" onerror="this.style.display='none'">
-                    <span class="icon" style="font-size:1.5rem;">📱</span>
+                    <span class="icon" style="font-size:1.5rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg></span>
                     <h4 id="method4_title">MTN MoMo</h4>
                     <p id="method4_desc">Mobile Money</p>
                     <span class="badge soon" id="method4_badge">Bientôt disponible</span>
@@ -639,7 +641,7 @@
                 <!-- Orange Money -->
                 <div class="payment-card" data-method="orange" onclick="selectPayment('orange')">
                     <img src="/images/payments/orange-money.png" alt="Orange Money" onerror="this.style.display='none'">
-                    <span class="icon" style="font-size:1.5rem;">🍊</span>
+                    <span class="icon" style="font-size:1.5rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-citrus"></use></svg></span>
                     <h4 id="method5_title">Orange Money</h4>
                     <p id="method5_desc">Mobile Money</p>
                     <span class="badge soon" id="method5_badge">Bientôt disponible</span>
@@ -651,7 +653,7 @@
                         <img src="/images/payments/visa.png" alt="Visa" onerror="this.style.display='none'">
                         <img src="/images/payments/mastercard.png" alt="Mastercard" onerror="this.style.display='none'">
                     </div>
-                    <span class="icon" style="font-size:1.5rem;">💳</span>
+                    <span class="icon" style="font-size:1.5rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-credit-card"></use></svg></span>
                     <h4 id="method6_title">Carte Bancaire</h4>
                     <p id="method6_desc">Visa • Mastercard</p>
                     <span class="badge soon" id="method6_badge">Bientôt disponible</span>
@@ -665,24 +667,24 @@
 
             <!-- Formulaire Paiement après livraison -->
             <div class="payment-form active" id="formApresLivraison">
-                <h3 id="form1_title" style="font-size:1rem;margin-bottom:12px;">🤝 Paiement après livraison</h3>
+                <h3 id="form1_title" style="font-size:1rem;margin-bottom:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-handshake"></use></svg> Paiement après livraison</h3>
                 <p id="form1_desc" style="color:#475569;margin-bottom:12px;">Vous payez à la réception de votre commande. Aucune information bancaire n'est requise.</p>
                 <div style="background:#dcfce7;padding:12px;border-radius:10px;margin-bottom:16px;">
-                    <p id="form1_safe" style="font-size:0.85rem;color:#16a34a;font-weight:600;">✅ Mode recommandé pour votre sécurité</p>
+                    <p id="form1_safe" style="font-size:0.85rem;color:#16a34a;font-weight:600;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Mode recommandé pour votre sécurité</p>
                 </div>
                 <div class="form-groupe">
                     <label id="form1_label" for="apresAdresse">Confirmer votre adresse de livraison</label>
                     <input type="text" id="apresAdresse" placeholder="Votre adresse complète">
                 </div>
-                <button class="btn-payer" onclick="payer('apres_livraison')">🤝 Confirmer la commande</button>
+                <button class="btn-payer" onclick="payer('apres_livraison')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-handshake"></use></svg> Confirmer la commande</button>
             </div>
 
             <!-- Formulaire SINE.PAY -->
             <div class="payment-form" id="formSinePay">
-                <h3 id="form2_title" style="font-size:1rem;margin-bottom:12px;">🪙 Paiement SINE.PAY</h3>
+                <h3 id="form2_title" style="font-size:1rem;margin-bottom:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-coins"></use></svg> Paiement SINE.PAY</h3>
                 <p id="form2_desc" style="color:#475569;margin-bottom:12px;">Paiement sécurisé via le portefeuille SINE.PAY. L'argent est bloqué jusqu'à la livraison.</p>
                 <div style="background:#f5f3ff;padding:12px;border-radius:10px;margin-bottom:16px;border:1px solid #d8b4fe;">
-                    <p id="form2_secure" style="font-size:0.85rem;color:#6d28d9;font-weight:600;">🔒 Paiement sécurisé par SINE.SHOP</p>
+                    <p id="form2_secure" style="font-size:0.85rem;color:#6d28d9;font-weight:600;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> Paiement sécurisé par SINE.SHOP</p>
                 </div>
                 <div class="form-groupe">
                     <label id="form2_email_label" for="sinepayEmail">Adresse email SINE.PAY</label>
@@ -701,11 +703,11 @@
             <!-- Formulaire Wave (Bientôt disponible) -->
             <div class="payment-form" id="formWave">
                 <div style="text-align:center;padding:20px 0;">
-                    <span style="font-size:3rem;display:block;margin-bottom:12px;">🌊</span>
+                    <span style="font-size:3rem;display:block;margin-bottom:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-waves"></use></svg></span>
                     <h3 style="font-size:1.2rem;color:#0f172a;">Paiement Wave</h3>
                     <p style="color:#64748b;margin:8px 0 16px;">Cette fonctionnalité sera disponible prochainement.</p>
                     <div style="background:#f1f5f9;border-radius:12px;padding:16px;">
-                        <p style="color:#475569;font-size:0.9rem;">💡 En attendant, utilisez <strong>Paiement après livraison</strong> ou <strong>SINE.PAY</strong>.</p>
+                        <p style="color:#475569;font-size:0.9rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lightbulb"></use></svg> En attendant, utilisez <strong>Paiement après livraison</strong> ou <strong>SINE.PAY</strong>.</p>
                     </div>
                 </div>
             </div>
@@ -713,11 +715,11 @@
             <!-- Formulaire MTN (Bientôt disponible) -->
             <div class="payment-form" id="formMtn">
                 <div style="text-align:center;padding:20px 0;">
-                    <span style="font-size:3rem;display:block;margin-bottom:12px;">📱</span>
+                    <span style="font-size:3rem;display:block;margin-bottom:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg></span>
                     <h3 style="font-size:1.2rem;color:#0f172a;">Paiement MTN MoMo</h3>
                     <p style="color:#64748b;margin:8px 0 16px;">Cette fonctionnalité sera disponible prochainement.</p>
                     <div style="background:#f1f5f9;border-radius:12px;padding:16px;">
-                        <p style="color:#475569;font-size:0.9rem;">💡 En attendant, utilisez <strong>Paiement après livraison</strong> ou <strong>SINE.PAY</strong>.</p>
+                        <p style="color:#475569;font-size:0.9rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lightbulb"></use></svg> En attendant, utilisez <strong>Paiement après livraison</strong> ou <strong>SINE.PAY</strong>.</p>
                     </div>
                 </div>
             </div>
@@ -725,11 +727,11 @@
             <!-- Formulaire Orange (Bientôt disponible) -->
             <div class="payment-form" id="formOrange">
                 <div style="text-align:center;padding:20px 0;">
-                    <span style="font-size:3rem;display:block;margin-bottom:12px;">🍊</span>
+                    <span style="font-size:3rem;display:block;margin-bottom:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-citrus"></use></svg></span>
                     <h3 style="font-size:1.2rem;color:#0f172a;">Paiement Orange Money</h3>
                     <p style="color:#64748b;margin:8px 0 16px;">Cette fonctionnalité sera disponible prochainement.</p>
                     <div style="background:#f1f5f9;border-radius:12px;padding:16px;">
-                        <p style="color:#475569;font-size:0.9rem;">💡 En attendant, utilisez <strong>Paiement après livraison</strong> ou <strong>SINE.PAY</strong>.</p>
+                        <p style="color:#475569;font-size:0.9rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lightbulb"></use></svg> En attendant, utilisez <strong>Paiement après livraison</strong> ou <strong>SINE.PAY</strong>.</p>
                     </div>
                 </div>
             </div>
@@ -737,11 +739,11 @@
             <!-- Formulaire Carte (Bientôt disponible) -->
             <div class="payment-form" id="formCarte">
                 <div style="text-align:center;padding:20px 0;">
-                    <span style="font-size:3rem;display:block;margin-bottom:12px;">💳</span>
+                    <span style="font-size:3rem;display:block;margin-bottom:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-credit-card"></use></svg></span>
                     <h3 style="font-size:1.2rem;color:#0f172a;">Paiement par carte</h3>
                     <p style="color:#64748b;margin:8px 0 16px;">Cette fonctionnalité sera disponible prochainement.</p>
                     <div style="background:#f1f5f9;border-radius:12px;padding:16px;">
-                        <p style="color:#475569;font-size:0.9rem;">💡 En attendant, utilisez <strong>Paiement après livraison</strong> ou <strong>SINE.PAY</strong>.</p>
+                        <p style="color:#475569;font-size:0.9rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lightbulb"></use></svg> En attendant, utilisez <strong>Paiement après livraison</strong> ou <strong>SINE.PAY</strong>.</p>
                     </div>
                 </div>
             </div>
@@ -751,7 +753,7 @@
         <!-- RECOMMANDATION SÉCURITÉ -->
         <div class="security-note">
             <p id="securityNote">
-                ⚠️ <strong>Recommandation de sécurité :</strong> Pour votre protection, nous vous recommandons vivement d'effectuer le paiement <strong>après réception et vérification du produit</strong>.
+                <svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg> <strong>Recommandation de sécurité :</strong> Pour votre protection, nous vous recommandons vivement d'effectuer le paiement <strong>après réception et vérification du produit</strong>.
                 Le paiement après livraison est le mode recommandé par SINE.SHOP. Évitez tout paiement anticipé à des tiers non vérifiés.
                 SINE.SHOP facilite uniquement la mise en relation entre vendeur, client et livreur.
             </p>
@@ -759,9 +761,9 @@
 
         <!-- ACTIONS -->
         <div class="actions-payment">
-            <button class="btn-imprimer" onclick="imprimerRecu()">🖨 Imprimer le reçu</button>
-            <button class="btn-partager" onclick="partagerRecu()">📤 Partager</button>
-            <button class="btn-retour" onclick="window.location.href='/panier'">← Retour au panier</button>
+            <button class="btn-imprimer" onclick="imprimerRecu()"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-printer"></use></svg> Imprimer le reçu</button>
+            <button class="btn-partager" onclick="partagerRecu()"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Partager</button>
+            <button class="btn-retour" onclick="window.location.href='/panier'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg> Retour au panier</button>
         </div>
 
     </div>
@@ -780,7 +782,7 @@
             <div class="icon"><i class="fa-solid fa-check"></i></div>
             <h2>Paiement confirmé !</h2>
             <p>Votre commande <span class="ref" id="successRef"></span> est en cours de préparation.</p>
-            <button class="btn-suivre" id="btnSuivreCommande">🚚 Suivre ma commande</button>
+            <button class="btn-suivre" id="btnSuivreCommande"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg> Suivre ma commande</button>
             <button class="btn-later" id="btnLaterCommande">Plus tard</button>
         </div>
     </div>
@@ -846,7 +848,7 @@
             // =====================================================
             const TRADUCTIONS = {
                 fr: {
-                    header_title: '💳 Paiement',
+                    header_title: 'Paiement',
                     header_subtitle: 'Choisissez votre mode de paiement',
                     ref: 'Référence',
                     type: 'Type',
@@ -855,10 +857,10 @@
                     phone: 'Téléphone',
                     address: 'Adresse de livraison',
                     total: 'Total à payer',
-                    payment_title: '💳 Choisissez votre mode de paiement',
+                    payment_title: 'Choisissez votre mode de paiement',
                     method1_title: 'Paiement après livraison',
                     method1_desc: 'Payez à la réception',
-                    method1_badge: '✅ Recommandé',
+                    method1_badge: 'Recommandé',
                     method2_title: 'SINE.PAY',
                     method2_desc: 'Paiement sécurisé SINE',
                     method2_badge: 'Sécurisé',
@@ -874,33 +876,33 @@
                     method6_title: 'Carte Bancaire',
                     method6_desc: 'Visa • Mastercard',
                     method6_badge: 'Bientôt disponible',
-                    form1_title: '🤝 Paiement après livraison',
+                    form1_title: 'Paiement après livraison',
                     form1_desc: 'Vous payez à la réception de votre commande. Aucune information bancaire n\'est requise.',
-                    form1_safe: '✅ Mode recommandé pour votre sécurité',
+                    form1_safe: 'Mode recommandé pour votre sécurité',
                     form1_label: 'Confirmer votre adresse de livraison',
-                    form1_btn: '🤝 Confirmer la commande',
-                    form2_title: '🪙 Paiement SINE.PAY',
+                    form1_btn: 'Confirmer la commande',
+                    form2_title: 'Paiement SINE.PAY',
                     form2_desc: 'Paiement sécurisé via le portefeuille SINE.PAY. L\'argent est bloqué jusqu\'à la livraison.',
-                    form2_secure: '🔒 Paiement sécurisé par SINE.SHOP',
+                    form2_secure: 'Paiement sécurisé par SINE.SHOP',
                     form2_email_label: 'Adresse email SINE.PAY',
                     form2_amount_label: 'Montant à payer',
                     form2_btn: 'Payer avec SINE.PAY',
                     form2_info: 'Vous serez redirigé vers SINE.PAY pour finaliser le paiement.',
-                    security_note: '⚠️ Recommandation de sécurité : Pour votre protection, nous vous recommandons vivement d\'effectuer le paiement après réception et vérification du produit.',
-                    print: '🖨 Imprimer le reçu',
-                    share: '📤 Partager',
+                    security_note: 'Recommandation de sécurité : Pour votre protection, nous vous recommandons vivement d\'effectuer le paiement après réception et vérification du produit.',
+                    print: 'Imprimer le reçu',
+                    share: 'Partager',
                     back: '← Retour au panier',
-                    error_empty: '❌ Aucune commande à payer',
-                    error_phone: '❌ Veuillez entrer un numéro de téléphone',
-                    error_email: '⚠️ Veuillez entrer une adresse email valide pour SINE.PAY',
-                    success_payment: '✅ Paiement effectué avec succès !',
-                    redirect: '🔄 Redirection vers SINE.PAY...',
-                    soon: '⏳ Ce moyen de paiement sera bientôt disponible.',
-                    confirm_order: '🤝 Confirmer la commande',
+                    error_empty: 'Aucune commande à payer',
+                    error_phone: 'Veuillez entrer un numéro de téléphone',
+                    error_email: 'Veuillez entrer une adresse email valide pour SINE.PAY',
+                    success_payment: 'Paiement effectué avec succès !',
+                    redirect: 'Redirection vers SINE.PAY...',
+                    soon: 'Ce moyen de paiement sera bientôt disponible.',
+                    confirm_order: 'Confirmer la commande',
                     pay_sinepay: 'Payer avec SINE.PAY'
                 },
                 en: {
-                    header_title: '💳 Payment',
+                    header_title: 'Payment',
                     header_subtitle: 'Choose your payment method',
                     ref: 'Reference',
                     type: 'Type',
@@ -909,10 +911,10 @@
                     phone: 'Phone',
                     address: 'Delivery address',
                     total: 'Total to pay',
-                    payment_title: '💳 Choose your payment method',
+                    payment_title: 'Choose your payment method',
                     method1_title: 'Pay on delivery',
                     method1_desc: 'Pay upon receipt',
-                    method1_badge: '✅ Recommended',
+                    method1_badge: 'Recommended',
                     method2_title: 'SINE.PAY',
                     method2_desc: 'Secure SINE payment',
                     method2_badge: 'Secure',
@@ -928,33 +930,33 @@
                     method6_title: 'Credit Card',
                     method6_desc: 'Visa • Mastercard',
                     method6_badge: 'Coming soon',
-                    form1_title: '🤝 Pay on delivery',
+                    form1_title: 'Pay on delivery',
                     form1_desc: 'You pay upon receipt of your order. No banking information required.',
-                    form1_safe: '✅ Recommended for your security',
+                    form1_safe: 'Recommended for your security',
                     form1_label: 'Confirm your delivery address',
-                    form1_btn: '🤝 Confirm order',
-                    form2_title: '🪙 SINE.PAY Payment',
+                    form1_btn: 'Confirm order',
+                    form2_title: 'SINE.PAY Payment',
                     form2_desc: 'Secure payment via SINE.PAY wallet. Money is blocked until delivery.',
-                    form2_secure: '🔒 Secure payment by SINE.SHOP',
+                    form2_secure: 'Secure payment by SINE.SHOP',
                     form2_email_label: 'SINE.PAY email address',
                     form2_amount_label: 'Amount to pay',
                     form2_btn: 'Pay with SINE.PAY',
                     form2_info: 'You will be redirected to SINE.PAY to complete the payment.',
-                    security_note: '⚠️ Security recommendation: We strongly recommend payment after receipt and verification of the product.',
-                    print: '🖨 Print receipt',
-                    share: '📤 Share',
+                    security_note: 'Security recommendation: We strongly recommend payment after receipt and verification of the product.',
+                    print: 'Print receipt',
+                    share: 'Share',
                     back: '← Back to cart',
-                    error_empty: '❌ No order to pay',
-                    error_phone: '❌ Please enter a phone number',
-                    error_email: '⚠️ Please enter a valid email address for SINE.PAY',
-                    success_payment: '✅ Payment successful!',
-                    redirect: '🔄 Redirecting to SINE.PAY...',
-                    soon: '⏳ This payment method will be available soon.',
-                    confirm_order: '🤝 Confirm order',
+                    error_empty: 'No order to pay',
+                    error_phone: 'Please enter a phone number',
+                    error_email: 'Please enter a valid email address for SINE.PAY',
+                    success_payment: 'Payment successful!',
+                    redirect: 'Redirecting to SINE.PAY...',
+                    soon: 'This payment method will be available soon.',
+                    confirm_order: 'Confirm order',
                     pay_sinepay: 'Pay with SINE.PAY'
                 },
                 es: {
-                    header_title: '💳 Pago',
+                    header_title: 'Pago',
                     header_subtitle: 'Elige tu método de pago',
                     ref: 'Referencia',
                     type: 'Tipo',
@@ -963,10 +965,10 @@
                     phone: 'Teléfono',
                     address: 'Dirección de entrega',
                     total: 'Total a pagar',
-                    payment_title: '💳 Elige tu método de pago',
+                    payment_title: 'Elige tu método de pago',
                     method1_title: 'Pago contra entrega',
                     method1_desc: 'Paga al recibir',
-                    method1_badge: '✅ Recomendado',
+                    method1_badge: 'Recomendado',
                     method2_title: 'SINE.PAY',
                     method2_desc: 'Pago seguro SINE',
                     method2_badge: 'Seguro',
@@ -982,33 +984,33 @@
                     method6_title: 'Tarjeta Bancaria',
                     method6_desc: 'Visa • Mastercard',
                     method6_badge: 'Próximamente',
-                    form1_title: '🤝 Pago contra entrega',
+                    form1_title: 'Pago contra entrega',
                     form1_desc: 'Pagas al recibir tu pedido. No se requiere información bancaria.',
-                    form1_safe: '✅ Modo recomendado para tu seguridad',
+                    form1_safe: 'Modo recomendado para tu seguridad',
                     form1_label: 'Confirma tu dirección de entrega',
-                    form1_btn: '🤝 Confirmar pedido',
-                    form2_title: '🪙 Pago SINE.PAY',
+                    form1_btn: 'Confirmar pedido',
+                    form2_title: 'Pago SINE.PAY',
                     form2_desc: 'Pago seguro a través de la cartera SINE.PAY. El dinero está bloqueado hasta la entrega.',
-                    form2_secure: '🔒 Pago seguro por SINE.SHOP',
+                    form2_secure: 'Pago seguro por SINE.SHOP',
                     form2_email_label: 'Correo electrónico SINE.PAY',
                     form2_amount_label: 'Monto a pagar',
                     form2_btn: 'Pagar con SINE.PAY',
                     form2_info: 'Serás redirigido a SINE.PAY para completar el pago.',
-                    security_note: '⚠️ Recomendación de seguridad: Recomendamos encarecidamente el pago después de la recepción y verificación del producto.',
-                    print: '🖨 Imprimir recibo',
-                    share: '📤 Compartir',
+                    security_note: 'Recomendación de seguridad: Recomendamos encarecidamente el pago después de la recepción y verificación del producto.',
+                    print: 'Imprimir recibo',
+                    share: 'Compartir',
                     back: '← Volver al carrito',
-                    error_empty: '❌ No hay pedido para pagar',
-                    error_phone: '❌ Por favor ingresa un número de teléfono',
-                    error_email: '⚠️ Por favor ingresa un correo electrónico válido para SINE.PAY',
-                    success_payment: '✅ ¡Pago exitoso!',
-                    redirect: '🔄 Redirigiendo a SINE.PAY...',
-                    soon: '⏳ Este método de pago estará disponible pronto.',
-                    confirm_order: '🤝 Confirmar pedido',
+                    error_empty: 'No hay pedido para pagar',
+                    error_phone: 'Por favor ingresa un número de teléfono',
+                    error_email: 'Por favor ingresa un correo electrónico válido para SINE.PAY',
+                    success_payment: '¡Pago exitoso!',
+                    redirect: 'Redirigiendo a SINE.PAY...',
+                    soon: 'Este método de pago estará disponible pronto.',
+                    confirm_order: 'Confirmar pedido',
                     pay_sinepay: 'Pagar con SINE.PAY'
                 },
                 ar: {
-                    header_title: '💳 الدفع',
+                    header_title: 'الدفع',
                     header_subtitle: 'اختر طريقة الدفع',
                     ref: 'المرجع',
                     type: 'النوع',
@@ -1017,10 +1019,10 @@
                     phone: 'الهاتف',
                     address: 'عنوان التوصيل',
                     total: 'المجموع المطلوب دفعه',
-                    payment_title: '💳 اختر طريقة الدفع',
+                    payment_title: 'اختر طريقة الدفع',
                     method1_title: 'الدفع عند الاستلام',
                     method1_desc: 'ادفع عند الاستلام',
-                    method1_badge: '✅ موصى به',
+                    method1_badge: 'موصى به',
                     method2_title: 'SINE.PAY',
                     method2_desc: 'دفع آمن عبر SINE',
                     method2_badge: 'آمن',
@@ -1036,29 +1038,29 @@
                     method6_title: 'بطاقة بنكية',
                     method6_desc: 'Visa • Mastercard',
                     method6_badge: 'قريباً',
-                    form1_title: '🤝 الدفع عند الاستلام',
+                    form1_title: 'الدفع عند الاستلام',
                     form1_desc: 'تدفع عند استلام طلبك. لا حاجة لأي معلومات بنكية.',
-                    form1_safe: '✅ الطريقة الموصى بها لأمانك',
+                    form1_safe: 'الطريقة الموصى بها لأمانك',
                     form1_label: 'أكّد عنوان التوصيل',
-                    form1_btn: '🤝 تأكيد الطلب',
-                    form2_title: '🪙 الدفع عبر SINE.PAY',
+                    form1_btn: 'تأكيد الطلب',
+                    form2_title: 'الدفع عبر SINE.PAY',
                     form2_desc: 'دفع آمن عبر محفظة SINE.PAY. يبقى المبلغ محجوزاً حتى التوصيل.',
-                    form2_secure: '🔒 دفع آمن بواسطة SINE.SHOP',
+                    form2_secure: 'دفع آمن بواسطة SINE.SHOP',
                     form2_email_label: 'البريد الإلكتروني لـ SINE.PAY',
                     form2_amount_label: 'المبلغ المطلوب دفعه',
                     form2_btn: 'الدفع عبر SINE.PAY',
                     form2_info: 'سيتم توجيهك إلى SINE.PAY لإتمام الدفع.',
-                    security_note: '⚠️ توصية أمنية: ننصحكم بشدة بالدفع بعد استلام المنتج والتحقق منه.',
-                    print: '🖨 طباعة الإيصال',
-                    share: '📤 مشاركة',
+                    security_note: 'توصية أمنية: ننصحكم بشدة بالدفع بعد استلام المنتج والتحقق منه.',
+                    print: 'طباعة الإيصال',
+                    share: 'مشاركة',
                     back: '→ العودة إلى السلة',
-                    error_empty: '❌ لا يوجد طلب للدفع',
-                    error_phone: '❌ يرجى إدخال رقم هاتف',
-                    error_email: '⚠️ يرجى إدخال بريد إلكتروني صالح لـ SINE.PAY',
-                    success_payment: '✅ تم الدفع بنجاح!',
-                    redirect: '🔄 جارٍ التوجيه إلى SINE.PAY...',
-                    soon: '⏳ ستكون طريقة الدفع هذه متاحة قريباً.',
-                    confirm_order: '🤝 تأكيد الطلب',
+                    error_empty: 'لا يوجد طلب للدفع',
+                    error_phone: 'يرجى إدخال رقم هاتف',
+                    error_email: 'يرجى إدخال بريد إلكتروني صالح لـ SINE.PAY',
+                    success_payment: 'تم الدفع بنجاح!',
+                    redirect: 'جارٍ التوجيه إلى SINE.PAY...',
+                    soon: 'ستكون طريقة الدفع هذه متاحة قريباً.',
+                    confirm_order: 'تأكيد الطلب',
                     pay_sinepay: 'الدفع عبر SINE.PAY'
                 }
             };
@@ -1189,7 +1191,7 @@
                 if (!orderId) {
                     // Pas de commande à payer : il faut d'abord passer par le tunnel
                     // de commande (/commande) qui crée réellement la commande.
-                    showNotification('⚠️ Aucune commande à payer. Redirection...', 'warning');
+                    showNotification('Aucune commande à payer. Redirection...', 'warning');
                     setTimeout(() => { window.location.href = '/commande'; }, 1500);
                     return;
                 }
@@ -1220,7 +1222,7 @@
                     afficherResume();
                 } catch (error) {
                     console.error('Impossible de récupérer la commande:', error);
-                    showNotification('❌ Commande introuvable', 'error');
+                    showNotification('Commande introuvable', 'error');
                     setTimeout(() => { window.location.href = '/commande'; }, 1500);
                 }
             }
@@ -1230,7 +1232,7 @@
             // =====================================================
             function afficherResume() {
                 if (!commandeData) {
-                    showNotification('❌ Aucune donnée de commande disponible', 'error');
+                    showNotification('Aucune donnée de commande disponible', 'error');
                     return;
                 }
 
@@ -1247,8 +1249,8 @@
                     ? commandeData.groupOrders.map(o => o.orderNumber).join(', ')
                     : id;
                 typeCommande.textContent = type === 'commande'
-                    ? (commandeData.groupOrders ? `📦 Commande (${commandeData.groupOrders.length} vendeurs)` : '📦 Commande')
-                    : '📅 Réservation';
+                    ? (commandeData.groupOrders ? `Commande (${commandeData.groupOrders.length} vendeurs)` : 'Commande')
+                    : 'Réservation';
 
                 const totalQuantite = items.reduce((sum, p) => sum + (p.quantity || 1), 0);
                 nbArticles.textContent = totalQuantite;
@@ -1343,7 +1345,7 @@
                 if (method === 'apres_livraison') {
                     const adresse = document.getElementById('apresAdresse').value.trim();
                     if (!adresse) {
-                        showNotification('⚠️ Veuillez confirmer votre adresse de livraison', 'warning');
+                        showNotification('Veuillez confirmer votre adresse de livraison', 'warning');
                         return;
                     }
                     await finaliserPaiement(method);
@@ -1368,7 +1370,7 @@
                     document.getElementById('successRef').textContent = '#' + (commandeData?.orderNumber || commandeData?._id || '');
                     document.getElementById('successOverlay').classList.add('active');
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors du paiement.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors du paiement.'), 'error');
                     if (btn) btn.disabled = false;
                 }
             }
@@ -1420,7 +1422,7 @@
                         <div class="header">
                             <div class="logo"><span style="color:black;">SINE.</span><span style="color:blue;">SH</span><span class="sine-heart"
             style="color:red;">♡</span><span style="color:black;">P</span></div>
-                            <h1>🧾 REÇU DE PAIEMENT</h1>
+                            <h1><svg class="si" aria-hidden="true"><use href="/icons.svg#i-receipt"></use></svg> REÇU DE PAIEMENT</h1>
                         </div>
 
                         <div class="ligne"><strong>Référence commande</strong><span>${ref}</span></div>
@@ -1430,14 +1432,14 @@
                         <div class="ligne"><strong>Date</strong><span>${new Date().toLocaleString('fr-FR')}</span></div>
 
                         <div class="client-info">
-                            <h3 style="margin-bottom:8px;font-size:0.9rem;">👤 Informations client</h3>
+                            <h3 style="margin-bottom:8px;font-size:0.9rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> Informations client</h3>
                             <div class="ligne"><strong>Nom</strong><span>${client.firstName ? `${client.firstName} ${client.lastName || ''}` : '-'}</span></div>
                             <div class="ligne"><strong>Téléphone</strong><span>${adresse.phone || client.phone || '-'}</span></div>
                             <div class="ligne"><strong>Adresse</strong><span>${adresse.street || '-'}</span></div>
                         </div>
 
                         <div class="produits">
-                            <h3 style="margin-bottom:8px;font-size:0.9rem;">🛒 Produits</h3>
+                            <h3 style="margin-bottom:8px;font-size:0.9rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Produits</h3>
                             ${items.map(p => `
                                 <div class="item">
                                     <span>${p.product?.name || 'Produit'} × ${p.quantity || 1}</span>
@@ -1452,7 +1454,7 @@
                         </div>
 
                         <div style="margin-top:12px;">
-                            <span class="badge ${method === 'sinepay' ? 'pending' : ''}">${method === 'sinepay' ? '⏳ Paiement en attente' : '✅ Paiement confirmé'}</span>
+                            <span class="badge ${method === 'sinepay' ? 'pending' : ''}">${method === 'sinepay' ? '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-hourglass"></use></svg> Paiement en attente' : '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Paiement confirmé'}</span>
                         </div>
 
                         <div class="qr">
@@ -1476,10 +1478,10 @@
                         win.document.close();
                         setTimeout(() => win.print(), 500);
                     } else {
-                        showNotification('🖨 Veuillez autoriser les pop-ups pour imprimer', 'warning');
+                        showNotification('Veuillez autoriser les pop-ups pour imprimer', 'warning');
                     }
                 } catch (e) {
-                    showNotification('🖨 Erreur lors de l\'impression', 'error');
+                    showNotification('Erreur lors de l\'impression', 'error');
                 }
             };
 
@@ -1490,7 +1492,7 @@
                 const total = commandeData?.finalAmount || commandeData?.totalAmount || commandeData?.total || 0;
                 const ref = commandeData?.id || commandeData?.orderNumber || 'N/A';
                 const text =
-                    `🧾 Reçu SINE.SHOP\nRéférence: ${ref}\nTransaction: ${transactionId}\nMontant: ${formatPrix(total)}\nDate: ${new Date().toLocaleString('fr-FR')}`;
+                    `Reçu SINE.SHOP\nRéférence: ${ref}\nTransaction: ${transactionId}\nMontant: ${formatPrix(total)}\nDate: ${new Date().toLocaleString('fr-FR')}`;
 
                 if (navigator.share) {
                     navigator.share({
@@ -1500,9 +1502,9 @@
                     }).catch(() => {});
                 } else {
                     navigator.clipboard.writeText(text).then(() => {
-                        showNotification('📤 Reçu copié dans le presse-papier', 'success');
+                        showNotification('Reçu copié dans le presse-papier', 'success');
                     }).catch(() => {
-                        showNotification('📤 ' + text, 'info');
+                        showNotification('' + text, 'info');
                     });
                 }
             };
@@ -1538,11 +1540,11 @@
 
                 setTimeout(() => selectPayment('apres_livraison'), 300);
 
-                console.log('✅ Paiement SINE.SHOP initialisé');
-                console.log('💳 Transaction:', transactionId);
-                console.log('👤 Utilisateur:', userData?.email);
-                console.log('💱 Devise:', getDevise());
-                console.log('🌐 Langue:', getLangue());
+                console.log('Paiement SINE.SHOP initialisé');
+                console.log('Transaction:', transactionId);
+                console.log('Utilisateur:', userData?.email);
+                console.log('Devise:', getDevise());
+                console.log('Langue:', getLangue());
             });
 
         })();

@@ -495,6 +495,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -526,7 +528,7 @@
                 <i class="fa-solid fa-arrow-left"></i> Précédent
             </a>
             <a href="/panier" class="btn-next">
-                Suivant ➡️
+                Suivant <svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg>
             </a>
         </div>
     </header>
@@ -536,12 +538,12 @@
     <!-- ===================================================== -->
     <main class="favoris-container">
 
-        <h1 class="page-title" id="pageTitle">❤️ Mes favoris</h1>
+        <h1 class="page-title" id="pageTitle"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Mes favoris</h1>
         <p class="page-subtitle" id="pageSubtitle">Retrouvez tous les produits que vous avez aimés.</p>
 
         <!-- OUTILS -->
         <div class="favoris-tools">
-            <input type="search" id="searchFavoris" placeholder="🔍 Rechercher dans mes favoris...">
+            <input type="search" id="searchFavoris" placeholder="Rechercher dans mes favoris...">
             <select id="sortFavoris">
                 <option value="recent">Plus récents</option>
                 <option value="prixCroissant">Prix croissant</option>
@@ -622,9 +624,9 @@
             // =====================================================
             const TRADUCTIONS = {
                 fr: {
-                    title: '❤️ Mes favoris',
+                    title: 'Mes favoris',
                     subtitle: 'Retrouvez tous les produits que vous avez aimés.',
-                    search: '🔍 Rechercher dans mes favoris...',
+                    search: 'Rechercher dans mes favoris...',
                     empty_title: 'Aucun favori',
                     empty_text: 'Vous n\'avez pas encore ajouté de produits à vos favoris.',
                     empty_btn: 'Découvrir la collection',
@@ -635,9 +637,9 @@
                     name: 'Nom (A → Z)'
                 },
                 en: {
-                    title: '❤️ My favorites',
+                    title: 'My favorites',
                     subtitle: 'Find all the products you loved.',
-                    search: '🔍 Search in my favorites...',
+                    search: 'Search in my favorites...',
                     empty_title: 'No favorites',
                     empty_text: 'You haven\'t added any products to your favorites yet.',
                     empty_btn: 'Discover the collection',
@@ -648,9 +650,9 @@
                     name: 'Name (A → Z)'
                 },
                 es: {
-                    title: '❤️ Mis favoritos',
+                    title: 'Mis favoritos',
                     subtitle: 'Encuentra todos los productos que te gustaron.',
-                    search: '🔍 Buscar en mis favoritos...',
+                    search: 'Buscar en mis favoritos...',
                     empty_title: 'Sin favoritos',
                     empty_text: 'Todavía no has añadido productos a tus favoritos.',
                     empty_btn: 'Descubrir la colección',
@@ -661,9 +663,9 @@
                     name: 'Nombre (A → Z)'
                 },
                 ar: {
-                    title: '❤️ مفضلتي',
+                    title: 'مفضلتي',
                     subtitle: 'اعثر على جميع المنتجات التي أعجبتك.',
-                    search: '🔍 البحث في مفضلتي...',
+                    search: 'البحث في مفضلتي...',
                     empty_title: 'لا توجد مفضلات',
                     empty_text: 'لم تقم بإضافة أي منتجات إلى مفضلتك بعد.',
                     empty_btn: 'اكتشف المجموعة',
@@ -715,7 +717,7 @@
                     afficherFavoris();
                 } catch (error) {
                     console.error('Erreur chargement favoris:', error);
-                    showNotification('❌ Impossible de charger vos favoris', 'error');
+                    showNotification('Impossible de charger vos favoris', 'error');
                     produitsFavoris = [];
                     afficherFavoris();
                 }
@@ -745,7 +747,7 @@
                 if (favorisAffiches.length === 0) {
                     gridContainer.innerHTML = `
                         <div class="empty-state">
-                            <span class="icon">❤️</span>
+                            <span class="icon"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg></span>
                             <h3>${t('empty_title')}</h3>
                             <p>${t('empty_text')}</p>
                             <a href="/collections">${t('empty_btn')}</a>
@@ -785,8 +787,8 @@
                                     ${vendeur}
                                 </div>
                                 <div class="actions">
-                                    <button class="btn-cart" onclick="ajouterAuPanier('${id}')">🛒 Ajouter</button>
-                                    <button class="btn-view" onclick="voirProduit('${id}')">👁️ Voir</button>
+                                    <button class="btn-cart" onclick="ajouterAuPanier('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter</button>
+                                    <button class="btn-view" onclick="voirProduit('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> Voir</button>
                                 </div>
                             </div>
                         </div>
@@ -839,10 +841,10 @@
                     if (compteur) compteur.textContent = produitsFavoris.length;
 
                     afficherFavoris();
-                    showNotification('❤️ Produit retiré des favoris', 'warning');
+                    showNotification('Produit retiré des favoris', 'warning');
                 } catch (error) {
                     console.error('Erreur retrait favori:', error);
-                    showNotification('❌ ' + (error.message || 'Erreur lors du retrait.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors du retrait.'), 'error');
                 }
             };
 
@@ -853,11 +855,11 @@
                 try {
                     await window.SineAPI.addToCart(id, 1);
                     const data = await window.SineAPI.getCart();
-                    showNotification('🛒 Produit ajouté au panier', 'success');
+                    showNotification('Produit ajouté au panier', 'success');
                     const compteur = document.getElementById('compteurPanier');
                     if (compteur) compteur.textContent = data.cart?.totalItems || 0;
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors de l\'ajout au panier.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors de l\'ajout au panier.'), 'error');
                 }
             };
 
@@ -892,10 +894,10 @@
                     const compteur = document.getElementById('compteurFavoris');
                     if (compteur) compteur.textContent = '0';
                     afficherFavoris();
-                    showNotification('🗑️ Tous les favoris ont été supprimés', 'warning');
+                    showNotification('Tous les favoris ont été supprimés', 'warning');
                 } catch (error) {
                     console.error('Erreur vidage favoris:', error);
-                    showNotification('❌ ' + (error.message || 'Erreur lors du vidage.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors du vidage.'), 'error');
                 }
             });
 
@@ -924,7 +926,7 @@
                 sortSelect.options[1].text = t('price_asc');
                 sortSelect.options[2].text = t('price_desc');
                 sortSelect.options[3].text = t('name');
-                clearBtn.textContent = '🗑️ ' + t('clear');
+                clearBtn.textContent = '' + t('clear');
             }
 
 
@@ -1012,8 +1014,8 @@
                 setTimeout(chargerFavoris, 500);
             }
 
-            console.log('✅ Page favoris SINE.SHOP connectée');
-            console.log('❤️ Favoris:', produitsFavoris.length);
+            console.log('Page favoris SINE.SHOP connectée');
+            console.log('Favoris:', produitsFavoris.length);
 
         })();
     </script>

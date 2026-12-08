@@ -556,6 +556,8 @@
 }
 </style>
 
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body class="sine-auth-page">
 
@@ -583,7 +585,7 @@
 
     <main class="login-container">
         <div class="login-card">
-            <h1 data-translate="auth.login_title">🔐 Connexion</h1>
+            <h1 data-translate="auth.login_title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-keyhole"></use></svg> Connexion</h1>
             <p class="subtitle" data-translate="auth.login_subtitle">Accédez à votre espace personnel SINE.SHOP.</p>
 
             <!-- Le type de compte n'est plus demandé ici : le backend
@@ -661,7 +663,7 @@
         <div class="modal-content">
             <!-- ÉTAPE 1 : demande du code -->
             <div id="resetStep1">
-                <h2 data-translate="auth.reset_title">🔑 Réinitialisation</h2>
+                <h2 data-translate="auth.reset_title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-key-round"></use></svg> Réinitialisation</h2>
                 <p data-translate="auth.reset_desc">Entrez votre adresse email pour recevoir un lien de réinitialisation.</p>
                 <div class="form-group">
                     <label data-translate="auth.label_identifier">Email ou numéro de téléphone</label>
@@ -669,14 +671,14 @@
                 </div>
                 <button class="btn-submit" id="btnResetPassword">
                     <span class="spinner"></span>
-                    <span class="text" data-translate="auth.reset_step1_btn">📧 Envoyer le code</span>
+                    <span class="text" data-translate="auth.reset_step1_btn"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Envoyer le code</span>
                 </button>
                 <button class="btn-cancel" id="btnCancelReset" data-translate="auth.btn_cancel">Annuler</button>
             </div>
 
             <!-- ÉTAPE 2 : code + nouveau mot de passe -->
             <div id="resetStep2" style="display:none;">
-                <h2 data-translate="auth.reset_step2_title">🔑 Nouveau mot de passe</h2>
+                <h2 data-translate="auth.reset_step2_title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-key-round"></use></svg> Nouveau mot de passe</h2>
                 <p data-translate="auth.reset_step2_desc">Entrez le code reçu et votre nouveau mot de passe.</p>
                 <div class="form-group">
                     <label data-translate="auth.label_code">Code reçu</label>
@@ -692,16 +694,16 @@
                 </div>
                 <button class="btn-submit" id="btnConfirmReset">
                     <span class="spinner"></span>
-                    <span class="text" data-translate="auth.reset_step2_btn">✅ Réinitialiser mon mot de passe</span>
+                    <span class="text" data-translate="auth.reset_step2_btn"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Réinitialiser mon mot de passe</span>
                 </button>
                 <p style="text-align:center;margin-top:10px;">
-                    <a href="#" id="linkResendResetCode" style="font-size:0.85rem;color:#2d73ff;">📤 <span data-translate="auth.resend_code">Renvoyer le code</span></a>
+                    <a href="#" id="linkResendResetCode" style="font-size:0.85rem;color:#2d73ff;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> <span data-translate="auth.resend_code">Renvoyer le code</span></a>
                 </p>
                 <button class="btn-cancel" id="btnCancelReset2" data-translate="auth.btn_cancel">Annuler</button>
             </div>
 
             <div class="success-message" id="resetSuccess">
-                ✅ Un code de réinitialisation a été envoyé.
+                <svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Un code de réinitialisation a été envoyé.
             </div>
         </div>
     </div>
@@ -709,7 +711,7 @@
     <!-- MODAL VÉRIFICATION EMAIL (arrivée depuis le lien de l'email : ?verify=1&identifier=...) -->
     <div class="modal" id="verifyEmailModal">
         <div class="modal-content">
-            <h2>📧 Vérification de l'email</h2>
+            <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Vérification de l'email</h2>
             <p>Entrez le code reçu par email pour vérifier <strong id="verifyEmailIdentifier"></strong>.</p>
             <div class="form-group">
                 <label>Code reçu</label>
@@ -717,10 +719,10 @@
             </div>
             <button class="btn-submit" id="btnConfirmVerifyEmail">
                 <span class="spinner"></span>
-                <span class="text">✅ Vérifier mon email</span>
+                <span class="text"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Vérifier mon email</span>
             </button>
             <p style="text-align:center;margin-top:10px;">
-                <a href="#" id="linkResendVerifyEmail" style="font-size:0.85rem;color:#2d73ff;">📤 Renvoyer le code</a>
+                <a href="#" id="linkResendVerifyEmail" style="font-size:0.85rem;color:#2d73ff;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Renvoyer le code</a>
             </p>
             <button class="btn-cancel" id="btnCancelVerifyEmail" data-translate="auth.btn_cancel">Annuler</button>
         </div>
@@ -729,7 +731,7 @@
     <!-- MODAL CODE DE CONFIDENTIALITÉ (comptes admin / superadmin / moderator / support / finance_admin) -->
     <div class="modal" id="securityCodeModal">
         <div class="modal-content">
-            <h2 data-translate="auth.security_code_title">🛡️ Code de confidentialité</h2>
+            <h2 data-translate="auth.security_code_title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg> Code de confidentialité</h2>
             <p data-translate="auth.security_code_desc">Ce compte est protégé par un code de confidentialité. Saisissez-le pour continuer.</p>
             <div class="form-group">
                 <label data-translate="auth.label_security_code">Code de confidentialité</label>
@@ -750,7 +752,7 @@
          réel au tableau de bord) -->
     <div class="modal" id="securityOtpModal">
         <div class="modal-content">
-            <h2 data-translate="auth.security_otp_title">📧 Vérification supplémentaire</h2>
+            <h2 data-translate="auth.security_otp_title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Vérification supplémentaire</h2>
             <p data-translate="auth.security_otp_desc">Un code de sécurité vient d'être envoyé à votre adresse email administrative. Valable 5 minutes.</p>
             <div class="form-group">
                 <label data-translate="auth.label_security_otp">Code reçu par email</label>
@@ -767,7 +769,7 @@
     <!-- MODAL "CODE DE CONFIDENTIALITÉ OUBLIÉ" -->
     <div class="modal" id="forgotSecurityCodeModal">
         <div class="modal-content">
-            <h2 data-translate="auth.forgot_security_code_title">🔐 Code de confidentialité oublié</h2>
+            <h2 data-translate="auth.forgot_security_code_title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-keyhole"></use></svg> Code de confidentialité oublié</h2>
             <p data-translate="auth.forgot_security_code_desc">Si ce compte est bien un compte à privilèges, un lien de réinitialisation valable 10 minutes sera envoyé à son adresse email administrative.</p>
             <div class="form-group">
                 <label data-translate="auth.label_identifier">Email, téléphone ou pseudo</label>
@@ -785,7 +787,7 @@
          reçu par email — ?resetSecurityCode=1&uid=&exp=&sig= dans l'URL) -->
     <div class="modal" id="setNewSecurityCodeModal">
         <div class="modal-content">
-            <h2 data-translate="auth.new_security_code_title">🔐 Nouveau code de confidentialité</h2>
+            <h2 data-translate="auth.new_security_code_title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-keyhole"></use></svg> Nouveau code de confidentialité</h2>
             <p data-translate="auth.new_security_code_desc">Choisissez un nouveau code de confidentialité (4 à 8 chiffres).</p>
             <div class="form-group">
                 <label data-translate="auth.label_new_security_code">Nouveau code</label>
@@ -1176,7 +1178,7 @@
                     btn.disabled = true;
                     try {
                         await window.SineAPI.resetSecurityCode(uid, exp, sig, newCode);
-                        showNotification('✅ Code de confidentialité réinitialisé. Vous pouvez maintenant vous connecter.', 'success');
+                        showNotification('Code de confidentialité réinitialisé. Vous pouvez maintenant vous connecter.', 'success');
                         modal.classList.remove('active');
                         // Nettoie l'URL pour ne pas garder le lien signé visible/réutilisable à l'écran.
                         window.history.replaceState({}, document.title, window.location.pathname);
@@ -1260,7 +1262,7 @@
                 try {
                     await window.SineAPI.forgotPassword(identifier);
                     showResetStep2(identifier);
-                    showNotification('✅ Un code de réinitialisation a été envoyé.', 'success');
+                    showNotification('Un code de réinitialisation a été envoyé.', 'success');
                 } catch (error) {
                     console.error('Erreur reset:', error);
                     showNotification(error.message || 'Erreur lors de l\'envoi.', 'error');
@@ -1295,7 +1297,7 @@
 
                     resetStep2.style.display = 'none';
                     resetSuccessMsg.classList.add('show');
-                    const msg = window.SINE ? window.SINE.translate('auth.reset_final_success', currentLang) : '✅ Mot de passe réinitialisé ! Vous pouvez vous connecter.';
+                    const msg = window.SINE ? window.SINE.translate('auth.reset_final_success', currentLang) : 'Mot de passe réinitialisé ! Vous pouvez vous connecter.';
                     showNotification(msg, 'success');
 
                     if (pendingResetIdentifier && pendingResetIdentifier.includes('@')) {
@@ -1325,7 +1327,7 @@
                 this.style.pointerEvents = 'none';
                 try {
                     await window.SineAPI.forgotPassword(pendingResetIdentifier);
-                    showNotification('📤 Nouveau code envoyé.', 'success');
+                    showNotification('Nouveau code envoyé.', 'success');
                 } catch (error) {
                     showNotification(error.message || 'Erreur lors du renvoi du code.', 'error');
                 } finally {
@@ -1375,8 +1377,8 @@
                 btn.disabled = true;
                 try {
                     await window.SineAPI.verifyEmail(identifier, code);
-                    showAlert('✅ Email vérifié avec succès ! Vous pouvez vous connecter.', 'success');
-                    showNotification('✅ Email vérifié avec succès !', 'success');
+                    showAlert('Email vérifié avec succès ! Vous pouvez vous connecter.', 'success');
+                    showNotification('Email vérifié avec succès !', 'success');
                     document.getElementById('verifyEmailModal').classList.remove('active');
                     document.getElementById('loginEmail').value = identifier;
                 } catch (error) {
@@ -1392,7 +1394,7 @@
                 const identifier = document.getElementById('verifyEmailIdentifier').textContent.trim();
                 try {
                     await window.SineAPI.resendVerification(identifier);
-                    showNotification('📧 Nouveau code envoyé.', 'success');
+                    showNotification('Nouveau code envoyé.', 'success');
                 } catch (error) {
                     showNotification(error.message || 'Erreur lors du renvoi du code.', 'error');
                 }
@@ -1529,16 +1531,16 @@
             const savedLang = window.SINE ? window.SINE.detectLanguage() : 'fr';
             applyLanguage(savedLang);
 
-            console.log('✅ Page de connexion SINE.SHOP - Version finale (sans sélecteur de type de compte)');
-            console.log('🌐 Langue:', currentLang);
-            console.log('🔗 API:', (window.SINE && window.SINE.config && window.SINE.config.API_URL) || 'non configurée');
-            console.log('🔑 Social Login: Google, Facebook');
-            console.log('🛡️ Code de confidentialité: activé pour admin / superadmin / moderator / support');
+            console.log('Page de connexion SINE.SHOP - Version finale (sans sélecteur de type de compte)');
+            console.log('Langue:', currentLang);
+            console.log('API:', (window.SINE && window.SINE.config && window.SINE.config.API_URL) || 'non configurée');
+            console.log('Social Login: Google, Facebook');
+            console.log('Code de confidentialité: activé pour admin / superadmin / moderator / support');
 
             if (window.SineAPI && window.SineAPI.isAuthenticated()) {
                 window.SineAPI.verifySession().then(function(freshUser) {
                     if (freshUser) {
-                        console.log('ℹ️ Utilisateur déjà connecté:', freshUser.role);
+                        console.log('Utilisateur déjà connecté:', freshUser.role);
                     }
                 });
             }

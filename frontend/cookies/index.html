@@ -430,6 +430,8 @@
             document.documentElement.setAttribute('data-theme', effective);
         })();
     </script>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -644,12 +646,12 @@
             // =====================================================
             const cookiesPref = localStorage.getItem('cookiesPref');
             if (cookiesPref === 'all') {
-                console.log('✅ Cookies acceptés');
+                console.log('Cookies acceptés');
             } else if (cookiesPref === 'essentials') {
-                console.log('⚠️ Cookies essentiels uniquement');
+                console.log('Cookies essentiels uniquement');
             }
 
-            console.log('✅ Politique de cookies SINE.SHOP chargée – swipe activé');
+            console.log('Politique de cookies SINE.SHOP chargée – swipe activé');
         })();
     </script>
 

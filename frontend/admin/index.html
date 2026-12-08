@@ -203,6 +203,8 @@
         [data-theme="dark"] .empty-state { color: #64748b; }
     </style>
 
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -221,9 +223,9 @@
         <div class="sine-header-actions">
             <a href="/" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Accueil</a>
             <select id="themeSelectorHeader" style="padding:0.4rem 0.8rem;border-radius:30px;border:1px solid #e2e8f0;font-size:0.8rem;font-weight:600;background:white;color:#1a2a3a;">
-                <option value="light">☀️ Clair</option>
-                <option value="dark">🌙 Sombre</option>
-                <option value="system">💻 Système</option>
+                <option value="light">Clair</option>
+                <option value="dark">Sombre</option>
+                <option value="system">Système</option>
             </select>
             <button id="btnLogout" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button>
         </div>
@@ -237,7 +239,7 @@
                 <img id="avatarImage" style="display:none;" alt="Photo de profil">
             </div>
             <div class="profile-info">
-                <h1 id="profileName">Administrateur <span class="badge">🛡️ Administrateur</span></h1>
+                <h1 id="profileName">Administrateur <span class="badge"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg> Administrateur</span></h1>
                 <div class="email" id="profileEmail">admin@sineshophome.shop</div>
                 <button id="btnOuvrirProfil" style="margin-top:10px;padding:0.4rem 1.1rem;border-radius:30px;background:#f1f5f9;font-weight:600;font-size:0.8rem;"><i class="fa-solid fa-pen"></i> Modifier mon profil</button>
             </div>
@@ -249,10 +251,10 @@
         </div>
 
         <div class="stats-grid">
-            <div class="stat-card"><span class="icon">👤</span><div class="number" id="statClients">0</div><div class="label" data-translate="admin.clients">Clients</div></div>
-            <div class="stat-card"><span class="icon">🛍️</span><div class="number" id="statVendeurs">0</div><div class="label" data-translate="admin.sellers">Vendeurs</div></div>
-            <div class="stat-card"><span class="icon">🚚</span><div class="number" id="statLivreurs">0</div><div class="label" data-translate="admin.deliveryDrivers">Livreurs</div></div>
-            <div class="stat-card"><span class="icon">💰</span><div class="number" id="statRevenus">0 FCFA</div><div class="label" data-translate="admin.totalRevenue">Revenus totaux</div></div>
+            <div class="stat-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg></span><div class="number" id="statClients">0</div><div class="label" data-translate="admin.clients">Clients</div></div>
+            <div class="stat-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg></span><div class="number" id="statVendeurs">0</div><div class="label" data-translate="admin.sellers">Vendeurs</div></div>
+            <div class="stat-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span><div class="number" id="statLivreurs">0</div><div class="label" data-translate="admin.deliveryDrivers">Livreurs</div></div>
+            <div class="stat-card"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg></span><div class="number" id="statRevenus">0 FCFA</div><div class="label" data-translate="admin.totalRevenue">Revenus totaux</div></div>
         </div>
 
         <div class="quick-actions">
@@ -263,24 +265,24 @@
             <button id="btnSettings"><i class="fa-solid fa-gear"></i> <span data-translate="nav.settings">Paramètres</span></button>
         </div>
 
-        <div class="section-title">🪪 <span data-translate="section.identityVerification">Vérifications d'identité (KYC)</span> <span class="sub" id="nbDemandesKyc"></span></div>
-        <div class="admin-card"><div id="demandesKyc"><div class="empty-state"><span class="icon">🪪</span><span data-translate="admin.loading">Chargement...</span></div></div></div>
+        <div class="section-title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-id-card"></use></svg> <span data-translate="section.identityVerification">Vérifications d'identité (KYC)</span> <span class="sub" id="nbDemandesKyc"></span></div>
+        <div class="admin-card"><div id="demandesKyc"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-id-card"></use></svg></span><span data-translate="admin.loading">Chargement...</span></div></div></div>
 
-        <div class="section-title">🗑️ <span data-translate="account.management">Demandes de gestion de compte</span> <span class="sub" id="nbDemandesComptes"></span></div>
-        <div class="admin-card"><div id="demandesComptes"><div class="empty-state"><span class="icon">🗑️</span><span data-translate="admin.loading">Chargement...</span></div></div></div>
+        <div class="section-title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.management">Demandes de gestion de compte</span> <span class="sub" id="nbDemandesComptes"></span></div>
+        <div class="admin-card"><div id="demandesComptes"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg></span><span data-translate="admin.loading">Chargement...</span></div></div></div>
 
-        <div class="section-title">👤 <span data-translate="admin.latestUsers">Derniers utilisateurs inscrits</span></div>
-        <div class="admin-card"><div id="derniersUtilisateurs"><div class="empty-state"><span class="icon">👤</span><span data-translate="admin.loading">Chargement...</span></div></div></div>
+        <div class="section-title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> <span data-translate="admin.latestUsers">Derniers utilisateurs inscrits</span></div>
+        <div class="admin-card"><div id="derniersUtilisateurs"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg></span><span data-translate="admin.loading">Chargement...</span></div></div></div>
 
-        <div class="section-title">📦 <span data-translate="admin.latestProducts">Produits récemment publiés</span></div>
-        <div class="admin-card"><div id="produitsRecents"><div class="empty-state"><span class="icon">📦</span><span data-translate="admin.loading">Chargement...</span></div></div></div>
+        <div class="section-title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> <span data-translate="admin.latestProducts">Produits récemment publiés</span></div>
+        <div class="admin-card"><div id="produitsRecents"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span><span data-translate="admin.loading">Chargement...</span></div></div></div>
 
-        <div class="section-title">📋 <span data-translate="admin.recentOrders">Commandes récentes</span></div>
-        <div class="admin-card"><div id="commandesRecentes"><div class="empty-state"><span class="icon">📋</span><span data-translate="admin.loading">Chargement...</span></div></div></div>
+        <div class="section-title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="admin.recentOrders">Commandes récentes</span></div>
+        <div class="admin-card"><div id="commandesRecentes"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></span><span data-translate="admin.loading">Chargement...</span></div></div></div>
 
-        <div class="section-title">⚙️ <span data-translate="nav.settings">Paramètres</span> <span class="sub" id="sectionParametresToggleHint"></span></div>
+        <div class="section-title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-settings"></use></svg> <span data-translate="nav.settings">Paramètres</span> <span class="sub" id="sectionParametresToggleHint"></span></div>
         <div class="admin-card" id="sectionParametresAdmin" style="display:none;">
-            <h4 style="font-size:0.9rem;margin-bottom:0.6rem;">🌐 <span data-translate="settings.language">Langue</span></h4>
+            <h4 style="font-size:0.9rem;margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg> <span data-translate="settings.language">Langue</span></h4>
             <div class="form-group" style="max-width:260px;">
                 <select id="langueAdminSection">
                     <option value="fr">Français</option>
@@ -290,42 +292,42 @@
                 </select>
             </div>
             <div class="actions-group" style="margin-top:0.5rem;">
-                <button id="btnSauvegarderLangueAdmin" class="btn-primary">💾 <span data-translate="settings.save">Enregistrer</span></button>
+                <button id="btnSauvegarderLangueAdmin" class="btn-primary"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-save"></use></svg> <span data-translate="settings.save">Enregistrer</span></button>
             </div>
             <hr style="margin:1rem 0;">
-            <h4 style="font-size:0.9rem;margin-bottom:0.6rem;">🔐 <span data-translate="settings.security">Sécurité</span></h4>
+            <h4 style="font-size:0.9rem;margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-keyhole"></use></svg> <span data-translate="settings.security">Sécurité</span></h4>
             <div class="actions-group">
-                <button id="btnDeconnecterTousAdmin" class="btn-danger">🚪 <span data-translate="settings.logoutAll">Déconnecter tous les appareils</span></button>
+                <button id="btnDeconnecterTousAdmin" class="btn-danger"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-door-open"></use></svg> <span data-translate="settings.logoutAll">Déconnecter tous les appareils</span></button>
             </div>
             <hr style="margin:1rem 0;">
-            <h4 style="font-size:0.9rem;margin-bottom:0.6rem;">🗑️ <span data-translate="account.management">Gestion du compte</span></h4>
+            <h4 style="font-size:0.9rem;margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.management">Gestion du compte</span></h4>
             <div class="actions-group">
-                <button id="btnMasquerCompteAdmin">👁️‍🗨️ <span data-translate="account.hideTemporarily">Masquer temporairement</span></button>
-                <button id="btnFermerCompteAdmin" style="color:#d97706;">⏸️ <span data-translate="account.close">Fermer le compte</span></button>
-                <button id="btnSupprimerCompteAdmin" class="btn-danger">🗑️ <span data-translate="account.deletePermanently">Supprimer définitivement</span></button>
+                <button id="btnMasquerCompteAdmin"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> <span data-translate="account.hideTemporarily">Masquer temporairement</span></button>
+                <button id="btnFermerCompteAdmin" style="color:#d97706;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pause"></use></svg> <span data-translate="account.close">Fermer le compte</span></button>
+                <button id="btnSupprimerCompteAdmin" class="btn-danger"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.deletePermanently">Supprimer définitivement</span></button>
             </div>
             <p style="font-size:0.8rem;color:#94a3b8;margin-top:0.5rem;"><i class="fa-solid fa-info-circle"></i> <span data-translate="account.managementNote">Une demande sera envoyée à notre équipe pour validation — rien n'est appliqué immédiatement, sauf la suppression définitive qui met fin à votre session sur-le-champ (le compte reste néanmoins actif tant que la demande n'est pas traitée).</span></p>
         </div>
 
-        <div class="section-title" id="ordersAdminSectionTitle" style="display:none;">📋 <span data-translate="nav.orders">Commandes</span></div>
+        <div class="section-title" id="ordersAdminSectionTitle" style="display:none;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="nav.orders">Commandes</span></div>
         <div class="admin-card" id="ordersAdminCard" style="display:none;"><div id="listeCommandesAdmin"></div></div>
 
-        <div class="section-title" id="reportsAdminSectionTitle" style="display:none;">📊 <span data-translate="admin.reports">Rapports</span></div>
+        <div class="section-title" id="reportsAdminSectionTitle" style="display:none;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg> <span data-translate="admin.reports">Rapports</span></div>
         <div class="admin-card" id="reportsAdminCard" style="display:none;"><div id="statsRapportsAdmin"></div></div>
 
-        <div class="section-title" id="usersAdminSectionTitle" style="display:none;">👥 <span data-translate="admin.users">Utilisateurs</span></div>
+        <div class="section-title" id="usersAdminSectionTitle" style="display:none;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg> <span data-translate="admin.users">Utilisateurs</span></div>
         <div class="admin-card" id="usersAdminCard" style="display:none;"><div id="listeUtilisateursAdmin"></div></div>
 
-        <div class="section-title" id="productsAdminSectionTitle" style="display:none;">📦 <span data-translate="nav.products">Produits</span></div>
+        <div class="section-title" id="productsAdminSectionTitle" style="display:none;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> <span data-translate="nav.products">Produits</span></div>
         <div class="admin-card" id="productsAdminCard" style="display:none;"><div id="listeProduitsAdmin"></div></div>
 
-        <div class="section-title">📜 <span data-translate="legal.sectionTitle">Informations légales</span></div>
+        <div class="section-title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scroll-text"></use></svg> <span data-translate="legal.sectionTitle">Informations légales</span></div>
         <div class="admin-card">
             <div class="actions-group">
-                <button onclick="window.location.href='/conditions-admin'">🛡️ <span data-translate="legalAdmin.title">Conditions applicables aux équipes d'administration</span></button>
-                <button onclick="window.location.href='/cgu'">📄 CGU</button>
-                <button onclick="window.location.href='/cgv'">📄 CGV</button>
-                <button onclick="window.location.href='/confidentialite'">🔒 <span data-translate="legal.privacy">Confidentialité</span></button>
+                <button onclick="window.location.href='/conditions-admin'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg> <span data-translate="legalAdmin.title">Conditions applicables aux équipes d'administration</span></button>
+                <button onclick="window.location.href='/cgu'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> CGU</button>
+                <button onclick="window.location.href='/cgv'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> CGV</button>
+                <button onclick="window.location.href='/confidentialite'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> <span data-translate="legal.privacy">Confidentialité</span></button>
             </div>
         </div>
 
@@ -334,20 +336,20 @@
     <!-- MODIFIER MON PROFIL -->
     <div class="modal-profil-overlay" id="modalProfilOverlay">
         <div class="modal-profil">
-            <h3>✏️ <span data-translate="admin.editProfile">Modifier mon profil</span></h3>
+            <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> <span data-translate="admin.editProfile">Modifier mon profil</span></h3>
             <div style="display:flex;align-items:center;gap:1rem;margin:1rem 0;">
                 <img id="profilModalAvatarPreview" src="" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#e2e8f0;display:none;">
                 <div id="profilModalAvatarPlaceholder" class="avatar-placeholder" style="width:64px;height:64px;border-radius:50%;font-size:1.6rem;">AD</div>
-                <button id="btnChangerPhotoAdmin" style="padding:0.4rem 1rem;border-radius:30px;background:#f1f5f9;font-weight:600;font-size:0.8rem;">📷 <span data-translate="admin.change">Changer</span></button>
+                <button id="btnChangerPhotoAdmin" style="padding:0.4rem 1rem;border-radius:30px;background:#f1f5f9;font-weight:600;font-size:0.8rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-camera"></use></svg> <span data-translate="admin.change">Changer</span></button>
                 <input type="file" id="inputPhotoAdmin" accept="image/*" style="display:none;">
             </div>
             <div class="form-group"><label data-translate="livreur.firstName">Prénom</label><input type="text" id="profilModalFirstName"></div>
             <div class="form-group"><label data-translate="livreur.lastName">Nom</label><input type="text" id="profilModalLastName"></div>
             <div class="form-group"><label data-translate="seller.phone">Téléphone</label><input type="tel" id="profilModalPhone"></div>
-            <button id="btnEnregistrerProfilAdmin" class="btn-primary" style="width:100%;margin-top:0.6rem;">💾 <span data-translate="settings.save">Enregistrer</span></button>
+            <button id="btnEnregistrerProfilAdmin" class="btn-primary" style="width:100%;margin-top:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-save"></use></svg> <span data-translate="settings.save">Enregistrer</span></button>
 
             <hr style="margin:1.4rem 0;">
-            <h4 style="font-size:0.9rem;margin-bottom:0.6rem;">🔒 <span data-translate="settings.changePassword">Changer le mot de passe</span></h4>
+            <h4 style="font-size:0.9rem;margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> <span data-translate="settings.changePassword">Changer le mot de passe</span></h4>
             <div class="form-group"><label data-translate="admin.currentPassword">Mot de passe actuel</label><input type="password" id="profilModalCurrentPwd"></div>
             <div class="form-group"><label data-translate="admin.newPassword">Nouveau mot de passe</label><input type="password" id="profilModalNewPwd"></div>
             <button id="btnChangerMdpAdmin" style="width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;margin-top:0.4rem;"><span data-translate="settings.changePassword">Changer le mot de passe</span></button>
@@ -412,7 +414,7 @@
             }
             initTheme();
                 document.getElementById('profileName').innerHTML = (user.firstName || 'Admin') + ' ' + (user.lastName || '') +
-                    ' <span class="badge">🛡️ Administrateur</span>';
+                    ' <span class="badge"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg> Administrateur</span>';
                 document.getElementById('profileEmail').textContent = user.email || '';
                 return true;
             }
@@ -452,7 +454,7 @@
                     document.getElementById('profilModalAvatarPreview').src = res.url;
                     document.getElementById('profilModalAvatarPreview').style.display = 'block';
                     document.getElementById('profilModalAvatarPlaceholder').style.display = 'none';
-                    showNotification('✅ Photo mise à jour', 'success');
+                    showNotification('Photo mise à jour', 'success');
                 } catch (err) {
                     showNotification(err.message || 'Erreur lors de l\'upload de la photo.', 'error');
                 }
@@ -467,7 +469,7 @@
                     });
                     localStorage.setItem('sineUser', JSON.stringify(updated));
                     checkAuth();
-                    showNotification('✅ Profil mis à jour', 'success');
+                    showNotification('Profil mis à jour', 'success');
                     document.getElementById('modalProfilOverlay').classList.remove('open');
                 } catch (err) {
                     showNotification(err.message || 'Erreur lors de la mise à jour.', 'error');
@@ -489,16 +491,16 @@
                     await window.SineAPI.updatePassword(currentPwd, newPwd);
                     document.getElementById('profilModalCurrentPwd').value = '';
                     document.getElementById('profilModalNewPwd').value = '';
-                    showNotification('✅ Mot de passe changé avec succès', 'success');
+                    showNotification('Mot de passe changé avec succès', 'success');
                 } catch (err) {
                     showNotification(err.message || 'Erreur — vérifiez votre mot de passe actuel.', 'error');
                 }
             });
 
             const LABELS_DEMANDE = {
-                hide_temporary: '👁️‍🗨️ Masquage temporaire',
-                close: '⏸️ Fermeture',
-                delete_permanent: '🗑️ Suppression définitive',
+                hide_temporary: 'Masquage temporaire',
+                close: 'Fermeture',
+                delete_permanent: 'Suppression définitive',
             };
             const LABELS_ROLE = {
                 client: 'Client', seller: 'Vendeur', livreur: 'Livreur',
@@ -514,7 +516,7 @@
                     compteur.textContent = demandes.length > 0 ? `(${demandes.length} en attente)` : '';
 
                     if (demandes.length === 0) {
-                        container.innerHTML = '<div class="empty-state"><span class="icon">✅</span>Aucune demande en attente.</div>';
+                        container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></span>Aucune demande en attente.</div>';
                         return;
                     }
 
@@ -537,7 +539,7 @@
                     }).join('');
                 } catch (error) {
                     console.error('Erreur chargement demandes de compte:', error);
-                    container.innerHTML = '<div class="empty-state"><span class="icon">❌</span>Erreur de chargement.</div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></span>Erreur de chargement.</div>';
                 }
             }
 
@@ -547,10 +549,10 @@
 
                 try {
                     await window.SineAPI.reviewAccountActionRequest(id, decision);
-                    showNotification(decision === 'approved' ? '✅ Demande approuvée et appliquée.' : '↩️ Demande refusée.', 'success');
+                    showNotification(decision === 'approved' ? 'Demande approuvée et appliquée.' : 'Demande refusée.', 'success');
                     await chargerDemandesComptes();
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors du traitement.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors du traitement.'), 'error');
                 }
             };
 
@@ -565,7 +567,7 @@
                     compteur.textContent = demandes.length > 0 ? `(${demandes.length} en attente)` : '';
 
                     if (demandes.length === 0) {
-                        container.innerHTML = '<div class="empty-state"><span class="icon">✅</span>Aucune vérification en attente.</div>';
+                        container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></span>Aucune vérification en attente.</div>';
                         return;
                     }
 
@@ -592,7 +594,7 @@
                     }).join('');
                 } catch (error) {
                     console.error('Erreur chargement KYC:', error);
-                    container.innerHTML = '<div class="empty-state"><span class="icon">❌</span>Erreur de chargement.</div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></span>Erreur de chargement.</div>';
                 }
             }
 
@@ -606,10 +608,10 @@
 
                 try {
                     await window.SineAPI.reviewKyc(id, decision, note);
-                    showNotification(decision === 'approved' ? '✅ Vérification approuvée.' : '↩️ Vérification refusée.', 'success');
+                    showNotification(decision === 'approved' ? 'Vérification approuvée.' : 'Vérification refusée.', 'success');
                     await chargerDemandesKyc();
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors du traitement.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors du traitement.'), 'error');
                 }
             };
 
@@ -642,7 +644,7 @@
                                             <td><strong>${u.firstName || ''} ${u.lastName || ''}</strong></td>
                                             <td>${u.email || 'N/A'}</td>
                                             <td>${u.role || 'client'}</td>
-                                            <td><span class="badge-status ${u.status === 'active' ? 'badge-active' : 'badge-inactive'}">${u.status === 'active' ? '✅ Actif' : '❌ ' + (u.status || 'Inactif')}</span></td>
+                                            <td><span class="badge-status ${u.status === 'active' ? 'badge-active' : 'badge-inactive'}">${u.status === 'active' ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Actif' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> ' + (u.status || 'Inactif')}</span></td>
                                         </tr>
                                     `).join('')}
                                 </tbody>
@@ -663,7 +665,7 @@
                                             <td><strong>${p.name || 'Produit'}</strong></td>
                                             <td>${(p.price || 0).toLocaleString()} FCFA</td>
                                             <td>${p.category?.name || 'N/A'}</td>
-                                            <td><span class="badge-status ${p.isAvailable ? 'badge-active' : 'badge-inactive'}">${p.isAvailable ? '✅ Publié' : '❌ Inactif'}</span></td>
+                                            <td><span class="badge-status ${p.isAvailable ? 'badge-active' : 'badge-inactive'}">${p.isAvailable ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Publié' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Inactif'}</span></td>
                                         </tr>
                                     `).join('')}
                                 </tbody>
@@ -693,7 +695,7 @@
                     }
                 } catch (error) {
                     console.error('Erreur chargement dashboard:', error);
-                    showNotification('❌ ' + (error.message || 'Erreur de chargement.'), 'error');
+                    showNotification('' + (error.message || 'Erreur de chargement.'), 'error');
                 }
             }
 
@@ -748,12 +750,12 @@
                 cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
                 const container = document.getElementById('listeCommandesAdmin');
-                container.innerHTML = '<div class="empty-state"><span class="icon">📋</span>Chargement...</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></span>Chargement...</div>';
                 try {
                     const data = await window.SineAPI.getAllOrdersAdmin({ limit: 30 });
                     const orders = data.orders || [];
                     if (orders.length === 0) {
-                        container.innerHTML = '<div class="empty-state"><span class="icon">📋</span>Aucune commande</div>';
+                        container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></span>Aucune commande</div>';
                         return;
                     }
                     container.innerHTML = `
@@ -774,7 +776,7 @@
                         </table>
                     `;
                 } catch (error) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">❌</span>Erreur de chargement.</div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></span>Erreur de chargement.</div>';
                 }
             });
 
@@ -795,7 +797,7 @@
                 cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
                 const container = document.getElementById('statsRapportsAdmin');
-                container.innerHTML = '<div class="empty-state"><span class="icon">📊</span>Chargement...</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg></span>Chargement...</div>';
                 try {
                     const stats = await window.SineAPI.getSystemStats();
                     container.innerHTML = `
@@ -809,7 +811,7 @@
                         </div>
                     `;
                 } catch (error) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">❌</span>Erreur de chargement.</div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></span>Erreur de chargement.</div>';
                 }
             });
 
@@ -830,12 +832,12 @@
 
             async function loadUsersAdmin() {
                 const container = document.getElementById('listeUtilisateursAdmin');
-                container.innerHTML = '<div class="empty-state"><span class="icon">👥</span>Chargement...</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg></span>Chargement...</div>';
                 try {
                     const usersData = await window.SineAPI.getAdminUsers({ limit: 30, sort: '-createdAt' });
                     const users = usersData.users || [];
                     if (users.length === 0) {
-                        container.innerHTML = '<div class="empty-state"><span class="icon">👥</span>Aucun utilisateur</div>';
+                        container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg></span>Aucun utilisateur</div>';
                         return;
                     }
                     container.innerHTML = `
@@ -847,7 +849,7 @@
                                         <td><strong>${u.firstName || ''} ${u.lastName || ''}</strong></td>
                                         <td>${u.email || 'N/A'}</td>
                                         <td>${u.role || 'client'}</td>
-                                        <td><span class="badge-status ${u.status === 'active' ? 'badge-active' : 'badge-inactive'}">${u.status === 'active' ? '✅ Actif' : '❌ ' + (u.status || 'Inactif')}</span></td>
+                                        <td><span class="badge-status ${u.status === 'active' ? 'badge-active' : 'badge-inactive'}">${u.status === 'active' ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Actif' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> ' + (u.status || 'Inactif')}</span></td>
                                         <td>
                                             <button onclick="window.toggleUserStatusAdmin('${u._id}', '${u.status === 'active' ? 'suspended' : 'active'}')" style="font-size:0.75rem;padding:4px 10px;">${u.status === 'active' ? 'Suspendre' : 'Réactiver'}</button>
                                             <button onclick="window.deleteUserAdmin('${u._id}')" class="btn-danger" style="font-size:0.75rem;padding:4px 10px;">Supprimer</button>
@@ -858,7 +860,7 @@
                         </table>
                     `;
                 } catch (error) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">❌</span>Erreur de chargement.</div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></span>Erreur de chargement.</div>';
                 }
             }
 
@@ -866,21 +868,21 @@
                 if (!confirm(`Confirmer : ${newStatus === 'active' ? 'réactiver' : 'suspendre'} ce compte ?`)) return;
                 try {
                     await window.SineAPI.updateUserStatus(userId, newStatus);
-                    showNotification('✅ Statut mis à jour.', 'success');
+                    showNotification('Statut mis à jour.', 'success');
                     await loadUsersAdmin();
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors de la mise à jour.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors de la mise à jour.'), 'error');
                 }
             };
 
             window.deleteUserAdmin = async function(userId) {
-                if (!confirm('⚠️ Supprimer définitivement ce compte utilisateur ? Cette action est irréversible.')) return;
+                if (!confirm('Supprimer définitivement ce compte utilisateur ? Cette action est irréversible.')) return;
                 try {
                     await window.SineAPI.adminDeleteUser(userId);
-                    showNotification('✅ Compte supprimé.', 'success');
+                    showNotification('Compte supprimé.', 'success');
                     await loadUsersAdmin();
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors de la suppression.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors de la suppression.'), 'error');
                 }
             };
 
@@ -904,12 +906,12 @@
 
             async function loadProductsAdmin() {
                 const container = document.getElementById('listeProduitsAdmin');
-                container.innerHTML = '<div class="empty-state"><span class="icon">📦</span>Chargement...</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>Chargement...</div>';
                 try {
                     const productsData = await window.SineAPI.getProducts({ limit: 30, sort: '-createdAt' });
                     const products = productsData.products || productsData || [];
                     if (products.length === 0) {
-                        container.innerHTML = '<div class="empty-state"><span class="icon">📦</span>Aucun produit</div>';
+                        container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>Aucun produit</div>';
                         return;
                     }
                     container.innerHTML = `
@@ -921,7 +923,7 @@
                                         <td><strong>${p.name || 'N/A'}</strong></td>
                                         <td>${p.seller?.firstName ? `${p.seller.firstName} ${p.seller.lastName}` : (p.seller?.storeName || 'N/A')}</td>
                                         <td>${p.price || 0} FCFA</td>
-                                        <td><span class="badge-status ${p.isAvailable ? 'badge-active' : 'badge-inactive'}">${p.isAvailable ? '✅ Publié' : '❌ Retiré'}</span></td>
+                                        <td><span class="badge-status ${p.isAvailable ? 'badge-active' : 'badge-inactive'}">${p.isAvailable ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Publié' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Retiré'}</span></td>
                                         <td>
                                             <button onclick="window.deleteProductAdmin('${p._id}')" class="btn-danger" style="font-size:0.75rem;padding:4px 10px;">Retirer</button>
                                         </td>
@@ -931,18 +933,18 @@
                         </table>
                     `;
                 } catch (error) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">❌</span>Erreur de chargement.</div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></span>Erreur de chargement.</div>';
                 }
             }
 
             window.deleteProductAdmin = async function(productId) {
-                if (!confirm('⚠️ Retirer ce produit de la plateforme ? Cette action est irréversible.')) return;
+                if (!confirm('Retirer ce produit de la plateforme ? Cette action est irréversible.')) return;
                 try {
                     await window.SineAPI.deleteProduct(productId);
-                    showNotification('✅ Produit retiré.', 'success');
+                    showNotification('Produit retiré.', 'success');
                     await loadProductsAdmin();
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors du retrait.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors du retrait.'), 'error');
                 }
             };
                         // =====================================================
@@ -970,9 +972,9 @@
                     savedUser.preferredLanguage = langue;
                     localStorage.setItem('sineUser', JSON.stringify(savedUser));
                     if (window.SINE) window.SINE.applyLanguage(langue);
-                    showNotification('✅ Langue mise à jour.', 'success');
+                    showNotification('Langue mise à jour.', 'success');
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors de la mise à jour.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors de la mise à jour.'), 'error');
                 }
             });
 
@@ -993,26 +995,26 @@
                         setTimeout(() => { window.location.href = '/connexion'; }, 1500);
                     }
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors de l\'envoi de la demande.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors de l\'envoi de la demande.'), 'error');
                 }
             };
 
             document.getElementById('btnMasquerCompteAdmin').addEventListener('click', function() {
                 window.envoyerDemandeCompteAdmin('hide_temporary',
-                    '👁️‍🗨️ Envoyer une demande de masquage temporaire de votre compte ?',
-                    '✅ Demande de masquage envoyée — votre compte reste actif en attendant le traitement.');
+                    'Envoyer une demande de masquage temporaire de votre compte ?',
+                    'Demande de masquage envoyée — votre compte reste actif en attendant le traitement.');
             });
 
             document.getElementById('btnFermerCompteAdmin').addEventListener('click', function() {
                 window.envoyerDemandeCompteAdmin('close',
-                    '⏸️ Envoyer une demande de fermeture de votre compte ?',
-                    '✅ Demande de fermeture envoyée — votre compte reste actif en attendant le traitement.');
+                    'Envoyer une demande de fermeture de votre compte ?',
+                    'Demande de fermeture envoyée — votre compte reste actif en attendant le traitement.');
             });
 
             document.getElementById('btnSupprimerCompteAdmin').addEventListener('click', function() {
                 window.envoyerDemandeCompteAdmin('delete_permanent',
-                    '⚠️ Envoyer une demande de suppression définitive de votre compte ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
-                    '✅ Demande de suppression envoyée. Vous allez être déconnecté...');
+                    'Envoyer une demande de suppression définitive de votre compte ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
+                    'Demande de suppression envoyée. Vous allez être déconnecté...');
             });
 
             document.getElementById('btnLogout').addEventListener('click', function() {
@@ -1025,7 +1027,7 @@
                 loadDashboard();
             }
 
-            console.log('✅ Administrateur SINE.SHOP connecté au backend');
+            console.log('Administrateur SINE.SHOP connecté au backend');
         })();
     </script>
 

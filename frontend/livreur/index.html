@@ -1708,12 +1708,14 @@
             color: var(--text-secondary);
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
     <!-- VIDÉO DE BIENVENUE -->
     <div id="welcomeVideoOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999999;align-items:center;justify-content:center;padding:20px;">
         <div style="position:relative;max-width:640px;width:100%;">
-            <button id="btnCloseWelcomeVideo" style="position:absolute;top:-40px;right:0;background:rgba(255,255,255,0.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;border:none;cursor:pointer;">✕</button>
+            <button id="btnCloseWelcomeVideo" style="position:absolute;top:-40px;right:0;background:rgba(255,255,255,0.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
             <video id="welcomeVideoPlayer" src="" controls autoplay style="width:100%;border-radius:16px;background:#000;"></video>
         </div>
     </div>
@@ -1721,16 +1723,16 @@
     <!-- VALIDATION DU NUMÉRO PAR SMS -->
     <div id="phoneVerifyModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:20px;padding:1.5rem;max-width:380px;width:100%;">
-            <h3 style="margin-bottom:0.6rem;">📲 Valider mon numéro</h3>
+            <h3 style="margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> Valider mon numéro</h3>
             <p id="phoneVerifyIntro" style="font-size:0.85rem;color:#64748b;margin-bottom:1rem;">Un code vous a été envoyé par SMS.</p>
             <div class="form-group">
                 <label>Code reçu</label>
                 <input type="text" id="phoneVerifyCode" inputmode="numeric" maxlength="6" placeholder="••••••">
             </div>
             <div class="actions-group" style="margin-top:1rem;">
-                <button id="btnConfirmPhoneVerify" class="btn-primary">✅ Valider</button>
+                <button id="btnConfirmPhoneVerify" class="btn-primary"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Valider</button>
             </div>
-            <p style="text-align:center;margin-top:10px;"><a href="#" id="linkResendPhoneCode" style="font-size:0.85rem;color:#2d73ff;">📤 Renvoyer le code</a></p>
+            <p style="text-align:center;margin-top:10px;"><a href="#" id="linkResendPhoneCode" style="font-size:0.85rem;color:#2d73ff;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Renvoyer le code</a></p>
             <button onclick="document.getElementById('phoneVerifyModal').style.display='none';" style="margin-top:0.5rem;width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;border:none;cursor:pointer;">Annuler</button>
         </div>
     </div>
@@ -1739,24 +1741,24 @@
     <div id="emailChangeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:20px;padding:1.5rem;max-width:380px;width:100%;">
             <div id="emailChangeStep1">
-                <h3 style="margin-bottom:0.6rem;">✏️ Changer d'adresse email</h3>
+                <h3 style="margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> Changer d'adresse email</h3>
                 <div class="form-group">
                     <label>Nouvelle adresse email</label>
                     <input type="email" id="emailChangeNewValue" placeholder="nouvelle@adresse.com">
                 </div>
                 <div class="actions-group" style="margin-top:1rem;">
-                    <button id="btnRequestEmailChange" class="btn-primary">📤 Envoyer le code</button>
+                    <button id="btnRequestEmailChange" class="btn-primary"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Envoyer le code</button>
                 </div>
             </div>
             <div id="emailChangeStep2" style="display:none;">
-                <h3 style="margin-bottom:0.6rem;">✏️ Confirmer le code</h3>
+                <h3 style="margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> Confirmer le code</h3>
                 <p style="font-size:0.85rem;color:#64748b;margin-bottom:1rem;">Un code a été envoyé à votre nouvelle adresse.</p>
                 <div class="form-group">
                     <label>Code reçu</label>
                     <input type="text" id="emailChangeCode" inputmode="numeric" maxlength="6" placeholder="••••••">
                 </div>
                 <div class="actions-group" style="margin-top:1rem;">
-                    <button id="btnConfirmEmailChange" class="btn-primary">✅ Confirmer</button>
+                    <button id="btnConfirmEmailChange" class="btn-primary"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Confirmer</button>
                 </div>
             </div>
             <button onclick="document.getElementById('emailChangeModal').style.display='none';" style="margin-top:0.5rem;width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;border:none;cursor:pointer;">Annuler</button>
@@ -1809,7 +1811,7 @@
                 <img id="sidebarAvatar" src="" alt="Avatar">
                 <div class="name" id="sidebarName">Livreur</div>
                 <div class="email" id="sidebarEmail">livreur@email.com</div>
-                <span class="status-badge status-available" id="statusBadge">🟢 Disponible</span>
+                <span class="status-badge status-available" id="statusBadge"><svg class="si si-dot-green" aria-hidden="true"><use href="/icons.svg#i-circle"></use></svg> Disponible</span>
             </div>
             <div class="sidebar-stats">
                 <div class="sidebar-stat"><strong id="sidebarDeliveries">0</strong><span data-translate="livreur.deliveries">Livraisons</span></div>
@@ -1828,7 +1830,7 @@
                 <li><a href="#profil" class="menu-link" data-section="profil"><i class="fa-solid fa-user"></i> <span data-translate="nav.profile">Profil</span></a></li>
                 <li><a href="#parametres" class="menu-link" data-section="parametres"><i class="fa-solid fa-gear"></i> <span data-translate="nav.settings">Paramètres</span></a></li>
             </ul>
-            <button class="btn-assistant" onclick="window.open('/assistant','_blank')" style="display:block;margin-top:1.5rem;background:#0f172a;color:white;padding:0.9rem 1.2rem;border-radius:40px;text-align:center;font-weight:600;width:100%;border:none;cursor:pointer;">🤖 Assistant IA</button>
+            <button class="btn-assistant" onclick="window.open('/assistant','_blank')" style="display:block;margin-top:1.5rem;background:#0f172a;color:white;padding:0.9rem 1.2rem;border-radius:40px;text-align:center;font-weight:600;width:100%;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bot"></use></svg> Assistant IA</button>
         </aside>
 
         <!-- MAIN -->
@@ -1836,52 +1838,52 @@
 
             <!-- ACCUEIL -->
             <section id="accueil" class="card">
-                <h2>📊 <span data-translate="section.dashboard">Tableau de bord</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg> <span data-translate="section.dashboard">Tableau de bord</span></h2>
                 <p data-translate="livreur.dashboardWelcome">Bienvenue dans votre espace livreur SINE.SHOP.</p>
                 
                 <div class="status-toggle">
-                    <span style="font-weight:600;">📌 <span data-translate="livreur.status">Statut</span> :</span>
-                    <button class="toggle-btn available" id="toggleStatus">🟢 <span data-translate="livreur.available">Disponible</span></button>
+                    <span style="font-weight:600;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg> <span data-translate="livreur.status">Statut</span> :</span>
+                    <button class="toggle-btn available" id="toggleStatus"><svg class="si si-dot-green" aria-hidden="true"><use href="/icons.svg#i-circle"></use></svg> <span data-translate="livreur.available">Disponible</span></button>
                     <span style="color:#64748b;font-size:0.85rem;" data-translate="livreur.clickToChange">(Cliquez pour changer)</span>
                 </div>
 
                 <div class="stats-grid">
-                    <div class="stat-box"><h3 id="statTotal">0</h3><p>📦 <span data-translate="nav.deliveries">Livraisons</span></p></div>
-                    <div class="stat-box"><h3 id="statEnCours">0</h3><p>🚚 <span data-translate="livreur.inProgress">En cours</span></p></div>
-                    <div class="stat-box"><h3 id="statGains">0 FCFA</h3><p>💰 <span data-translate="nav.earnings">Gains</span></p></div>
-                    <div class="stat-box"><h3 id="statNote">0.0 ⭐</h3><p>📊 <span data-translate="seller.rating">Note</span></p></div>
+                    <div class="stat-box"><h3 id="statTotal">0</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> <span data-translate="nav.deliveries">Livraisons</span></p></div>
+                    <div class="stat-box"><h3 id="statEnCours">0</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg> <span data-translate="livreur.inProgress">En cours</span></p></div>
+                    <div class="stat-box"><h3 id="statGains">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="nav.earnings">Gains</span></p></div>
+                    <div class="stat-box"><h3 id="statNote">0.0 <svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg> <span data-translate="seller.rating">Note</span></p></div>
                 </div>
 
                 <hr>
-                <h3>🔥 <span data-translate="dashboard.quickActions">Actions rapides</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-flame"></use></svg> <span data-translate="dashboard.quickActions">Actions rapides</span></h3>
                 <div class="actions-group">
-                    <button class="btn-primary" onclick="navigateTo('livraisons')">🚚 <span data-translate="livreur.viewDeliveries">Voir mes livraisons</span></button>
-                    <button onclick="navigateTo('gains')">💰 <span data-translate="livreur.viewEarnings">Voir mes gains</span></button>
-                    <button onclick="updateLocation()">📍 <span data-translate="livreur.updatePosition">Mettre à jour position</span></button>
+                    <button class="btn-primary" onclick="navigateTo('livraisons')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg> <span data-translate="livreur.viewDeliveries">Voir mes livraisons</span></button>
+                    <button onclick="navigateTo('gains')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="livreur.viewEarnings">Voir mes gains</span></button>
+                    <button onclick="updateLocation()"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg> <span data-translate="livreur.updatePosition">Mettre à jour position</span></button>
                 </div>
 
                 <hr>
-                <h3>📍 <span data-translate="livreur.currentPosition">Ma position actuelle</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg> <span data-translate="livreur.currentPosition">Ma position actuelle</span></h3>
                 <div class="location-map" id="locationDisplay">
                     <i class="fa-solid fa-location-dot" style="font-size:2rem;margin-right:0.5rem;"></i>
                     <span id="locationText" data-translate="livreur.noPosition">Position non définie</span>
                 </div>
                 <div class="actions-group" style="margin-top:0.75rem;">
-                    <button onclick="updateLocation()">📍 <span data-translate="livreur.updateOnce">Mettre à jour une fois</span></button>
-                    <button id="btnToggleLiveTracking">🔴 <span data-translate="livreur.enableLiveTracking">Activer le suivi en direct</span></button>
+                    <button onclick="updateLocation()"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg> <span data-translate="livreur.updateOnce">Mettre à jour une fois</span></button>
+                    <button id="btnToggleLiveTracking"><svg class="si si-dot-red" aria-hidden="true"><use href="/icons.svg#i-circle"></use></svg> <span data-translate="livreur.enableLiveTracking">Activer le suivi en direct</span></button>
                 </div>
                 <p style="font-size:0.8rem;color:#94a3b8;margin-top:0.5rem;">
                     <i class="fa-solid fa-info-circle"></i> <span data-translate="livreur.liveTrackingNote">Le suivi en direct envoie votre position automatiquement pendant que vous livrez, pour que le client puisse vous suivre sur "Suivi". Pensez à le désactiver une fois la livraison terminée.</span>
                 </p>
 
                 <hr>
-                <h3>🚚 <span data-translate="livreur.ongoingDeliveries">Livraisons en cours</span></h3>
-                <div id="livraisonsEnCours"><div class="empty-state"><span class="icon">🚚</span><span data-translate="livreur.noOngoingDeliveries">Aucune livraison en cours</span></div></div>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg> <span data-translate="livreur.ongoingDeliveries">Livraisons en cours</span></h3>
+                <div id="livraisonsEnCours"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span><span data-translate="livreur.noOngoingDeliveries">Aucune livraison en cours</span></div></div>
             </section>
 
             <!-- LIVRAISONS -->
             <section id="livraisons" class="card" style="display:none;">
-                <h2>🚚 <span data-translate="section.myDeliveries">Mes livraisons</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg> <span data-translate="section.myDeliveries">Mes livraisons</span></h2>
                 <p data-translate="livreur.myDeliveriesSubtitle">Toutes vos livraisons assignées.</p>
                 <div class="actions-group">
                     <select id="filterDelivery" style="padding:0.6rem 1rem;border-radius:40px;border:1px solid #e2e8f0;">
@@ -1894,41 +1896,41 @@
                     </select>
                     <button onclick="loadData()"><i class="fa-solid fa-rotate"></i></button>
                 </div>
-                <div id="listeLivraisons"><div class="empty-state"><span class="icon">🚚</span><span data-translate="livreur.noDeliveries">Aucune livraison</span></div></div>
+                <div id="listeLivraisons"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span><span data-translate="livreur.noDeliveries">Aucune livraison</span></div></div>
             </section>
 
             <!-- HISTORIQUE -->
             <section id="historique" class="card" style="display:none;">
-                <h2>📜 <span data-translate="nav.history">Historique</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scroll-text"></use></svg> <span data-translate="nav.history">Historique</span></h2>
                 <p data-translate="livreur.historySubtitle">Consultez l'historique complet de vos livraisons.</p>
-                <div id="historiqueLivraisons"><div class="empty-state"><span class="icon">📜</span><span data-translate="livreur.noHistory">Aucun historique</span></div></div>
+                <div id="historiqueLivraisons"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scroll-text"></use></svg></span><span data-translate="livreur.noHistory">Aucun historique</span></div></div>
             </section>
 
             <!-- GAINS -->
             <section id="gains" class="card" style="display:none;">
-                <h2>💰 <span data-translate="section.myEarnings">Mes gains</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="section.myEarnings">Mes gains</span></h2>
                 <p data-translate="livreur.earningsSubtitle">Consultez vos gains et commissions.</p>
                 <div class="stats-grid">
-                    <div class="stat-box"><h3 id="gainTotal">0 FCFA</h3><p>💰 <span data-translate="livreur.totalEarned">Total gagné</span></p></div>
-                    <div class="stat-box"><h3 id="gainMois">0 FCFA</h3><p>📅 <span data-translate="livreur.thisMonth">Ce mois</span></p></div>
-                    <div class="stat-box"><h3 id="gainSemaine">0 FCFA</h3><p>📆 <span data-translate="livreur.thisWeek">Cette semaine</span></p></div>
-                    <div class="stat-box"><h3 id="gainAujourdhui">0 FCFA</h3><p>📅 <span data-translate="livreur.today">Aujourd'hui</span></p></div>
+                    <div class="stat-box"><h3 id="gainTotal">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="livreur.totalEarned">Total gagné</span></p></div>
+                    <div class="stat-box"><h3 id="gainMois">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> <span data-translate="livreur.thisMonth">Ce mois</span></p></div>
+                    <div class="stat-box"><h3 id="gainSemaine">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> <span data-translate="livreur.thisWeek">Cette semaine</span></p></div>
+                    <div class="stat-box"><h3 id="gainAujourdhui">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> <span data-translate="livreur.today">Aujourd'hui</span></p></div>
                 </div>
                 <hr>
-                <h3>📋 <span data-translate="livreur.earningsDetail">Détail des gains</span></h3>
-                <div id="detailGains"><div class="empty-state"><span class="icon">💰</span><span data-translate="livreur.noEarnings">Aucun gain</span></div></div>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="livreur.earningsDetail">Détail des gains</span></h3>
+                <div id="detailGains"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg></span><span data-translate="livreur.noEarnings">Aucun gain</span></div></div>
             </section>
 
             <!-- MESSAGES -->
             <section id="messages" class="card" style="display:none;">
-                <h2>💬 <span data-translate="nav.messages">Messages</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> <span data-translate="nav.messages">Messages</span></h2>
                 <p data-translate="livreur.messagesSubtitle">Discutez avec vos clients et vendeurs — texte, photos, vidéos, fichiers, localisation, appels.</p>
 
                 <div class="chat-layout">
                     <div class="chat-conv-list" id="chatConvList">
                         <button id="btnToggleArchives" style="width:100%;text-align:left;padding:8px 12px;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.85rem;margin-bottom:8px;color:#334155;border:none;cursor:pointer;"><i class="fa-solid fa-box-archive"></i> <span data-translate="messages.archives">Archives</span></button>
                         <div id="chatConvListItems">
-                            <div class="empty-state"><span class="icon">💬</span><span data-translate="messages.noConversations">Aucune conversation</span></div>
+                            <div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg></span><span data-translate="messages.noConversations">Aucune conversation</span></div>
                         </div>
                     </div>
 
@@ -1975,7 +1977,7 @@
                             <input type="file" id="chatFilePhoto" accept="image/*" style="display:none;">
                             <input type="file" id="chatFileVideo" accept="video/*" style="display:none;">
                             <input type="file" id="chatFileDoc" style="display:none;">
-                            <button id="btnEmoji" style="background:none;border:none;cursor:pointer;">😊</button>
+                            <button id="btnEmoji" hidden></button>
                             <div class="chat-emoji-picker" id="chatEmojiPicker"></div>
                             <textarea id="chatInput" rows="1" placeholder="Écrire un message..."></textarea>
                             <button id="btnRecordVoice" style="background:none;border:none;cursor:pointer;" title="Message vocal"><i class="fa-solid fa-microphone"></i></button>
@@ -1985,7 +1987,7 @@
 
                     <div id="forwardModal" class="chat-modal-overlay">
                         <div class="chat-modal">
-                            <h3 style="margin-bottom:1rem;">↪️ Transférer à...</h3>
+                            <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-redo-2"></use></svg> Transférer à...</h3>
                             <div id="forwardConvPicker"></div>
                             <button class="chat-modal-close" onclick="document.getElementById('forwardModal').classList.remove('open');" style="background:none;border:none;cursor:pointer;">Annuler</button>
                         </div>
@@ -2035,7 +2037,7 @@
             <!-- MODAL PARTAGE -->
             <div id="shareModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
                 <div style="background:white;border-radius:20px;padding:1.5rem;max-width:400px;width:100%;max-height:80vh;overflow-y:auto;">
-                    <h3 style="margin-bottom:1rem;">📤 Partager dans une conversation</h3>
+                    <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Partager dans une conversation</h3>
                     <div id="shareConvPicker"></div>
                     <button onclick="document.getElementById('shareModal').style.display='none';" style="margin-top:1rem;width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;border:none;cursor:pointer;">Annuler</button>
                 </div>
@@ -2056,7 +2058,7 @@
             <!-- CHANGER LE FOND DE LA DISCUSSION -->
             <div id="bgConvModal" class="chat-modal-overlay">
                 <div class="chat-modal">
-                    <h3 style="margin-bottom:1rem;">🖼️ Fond de la discussion</h3>
+                    <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-image"></use></svg> Fond de la discussion</h3>
                     <div class="bg-presets-grid">
                         <button class="bg-preset-swatch" data-bg="default" style="background:#eef4fb;border:none;cursor:pointer;"><span>Défaut</span></button>
                         <button class="bg-preset-swatch" data-bg="ocean" style="background:linear-gradient(160deg,#dceefc,#eef8ff);border:none;cursor:pointer;"><span>Océan</span></button>
@@ -2072,29 +2074,29 @@
 
             <!-- NOTIFICATIONS -->
             <section id="notifications" class="card" style="display:none;">
-                <h2>🔔 <span data-translate="nav.notifications">Notifications</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bell"></use></svg> <span data-translate="nav.notifications">Notifications</span></h2>
                 <p data-translate="seller.notificationsSubtitle">Retrouvez toutes vos notifications.</p>
-                <div id="listeNotifications"><div class="empty-state"><span class="icon">🔔</span><span data-translate="notifications.empty">Aucune notification</span></div></div>
+                <div id="listeNotifications"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bell"></use></svg></span><span data-translate="notifications.empty">Aucune notification</span></div></div>
             </section>
 
             <!-- VÉRIFICATION D'IDENTITÉ (KYC) -->
             <section id="verification" class="card" style="display:none;">
-                <h2>🪪 <span data-translate="section.identityVerification">Vérification d'identité</span></h2>
-                <p data-translate="livreur.kycSubtitle">Confirmez votre identité pour obtenir le badge "✔️ Vérifié" et rassurer clients et vendeurs.</p>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-id-card"></use></svg> <span data-translate="section.identityVerification">Vérification d'identité</span></h2>
+                <p data-translate="livreur.kycSubtitle">Confirmez votre identité pour obtenir le badge "<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> Vérifié" et rassurer clients et vendeurs.</p>
 
                 <div id="kycStatusApproved" style="display:none;background:#dcfce7;border-radius:14px;padding:1.2rem;text-align:center;">
-                    <div style="font-size:2rem;">✅</div>
+                    <div style="font-size:2rem;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></div>
                     <p style="font-weight:700;color:#16a34a;margin-top:0.5rem;" data-translate="kyc.approved">Votre identité est vérifiée</p>
                 </div>
 
                 <div id="kycStatusPending" style="display:none;background:#fef9c3;border-radius:14px;padding:1.2rem;text-align:center;">
-                    <div style="font-size:2rem;">⏳</div>
+                    <div style="font-size:2rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-hourglass"></use></svg></div>
                     <p style="font-weight:700;color:#a16207;margin-top:0.5rem;" data-translate="kyc.pending">Votre vérification est en cours d'examen</p>
                     <p style="font-size:0.85rem;color:#854d0e;" data-translate="kyc.pendingNote">Vous recevrez une réponse sous peu.</p>
                 </div>
 
                 <div id="kycStatusRejected" style="display:none;background:#fee2e2;border-radius:14px;padding:1.2rem;margin-bottom:1rem;">
-                    <div style="font-size:2rem;text-align:center;">❌</div>
+                    <div style="font-size:2rem;text-align:center;"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></div>
                     <p style="font-weight:700;color:#dc2626;margin-top:0.5rem;text-align:center;" data-translate="kyc.rejected">Votre demande a été rejetée</p>
                     <p id="kycRejectReason" style="font-size:0.85rem;color:#991b1b;text-align:center;"></p>
                     <p style="font-size:0.85rem;color:#991b1b;text-align:center;" data-translate="kyc.rejectedNote">Vous pouvez soumettre une nouvelle demande ci-dessous.</p>
@@ -2107,9 +2109,9 @@
                             <label data-translate="kyc.docType">Type de pièce d'identité *</label>
                             <select id="kycDocType">
                                 <option value="" data-translate="kyc.choose">Choisir</option>
-                                <option value="national_id" data-translate="kyc.nationalId">🪪 Carte nationale d'identité</option>
-                                <option value="passport" data-translate="kyc.passport">📘 Passeport</option>
-                                <option value="driver_license" data-translate="kyc.driverLicense">🚗 Permis de conduire</option>
+                                <option value="national_id" data-translate="kyc.nationalId">Carte nationale d'identité</option>
+                                <option value="passport" data-translate="kyc.passport">Passeport</option>
+                                <option value="driver_license" data-translate="kyc.driverLicense">Permis de conduire</option>
                             </select>
                         </div>
                         <div class="form-group full">
@@ -2149,14 +2151,14 @@
 
             <!-- PROFIL -->
             <section id="profil" class="card" style="display:none;">
-                <h2>👤 <span data-translate="section.livreurProfile">Mon profil livreur</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> <span data-translate="section.livreurProfile">Mon profil livreur</span></h2>
                 <p data-translate="livreur.profileSubtitle">Gérez vos informations personnelles. Le nom et le téléphone deviennent définitifs une fois enregistrés. Le pays et la ville restent modifiables à tout moment.</p>
                 <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem;">
                     <img id="photoProfil" src="" alt="Photo" style="width:90px;height:90px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:3px solid #f1f5f9;">
                     <div>
                         <h2 id="nomProfil">Livreur</h2>
-                        <p><span id="livreurFlag"></span> 🚚 <span id="zoneProfil">Zone: Non définie</span> <span id="verifiedBadge" style="display:none;color:#22c55e;font-size:0.8rem;font-weight:700;">✔️ <span data-translate="seller.verified">Vérifié</span></span></p>
-                        <button id="btnChangerPhoto" style="padding:0.4rem 1.2rem;border-radius:40px;background:#f1f5f9;font-weight:600;font-size:0.85rem;margin-top:0.4rem;border:none;cursor:pointer;">📷 <span data-translate="seller.modify">Modifier</span></button>
+                        <p><span id="livreurFlag"></span> <svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg> <span id="zoneProfil">Zone: Non définie</span> <span id="verifiedBadge" style="display:none;color:#22c55e;font-size:0.8rem;font-weight:700;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> <span data-translate="seller.verified">Vérifié</span></span></p>
+                        <button id="btnChangerPhoto" style="padding:0.4rem 1.2rem;border-radius:40px;background:#f1f5f9;font-weight:600;font-size:0.85rem;margin-top:0.4rem;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-camera"></use></svg> <span data-translate="seller.modify">Modifier</span></button>
                         <input type="file" id="inputPhotoProfil" accept="image/*" style="display:none;">
                     </div>
                 </div>
@@ -2167,67 +2169,67 @@
                     <div class="form-group"><label data-translate="settings.email">Email</label>
                         <div style="display:flex;gap:0.4rem;align-items:center;">
                             <input type="email" id="livreurEmail" disabled style="flex:1;">
-                            <button type="button" id="btnChangerEmail" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.78rem;white-space:nowrap;border:none;cursor:pointer;">✏️ Modifier</button>
+                            <button type="button" id="btnChangerEmail" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.78rem;white-space:nowrap;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> Modifier</button>
                         </div>
                     </div>
                     <div class="form-group"><label data-translate="seller.phone">Téléphone</label>
                         <div style="display:flex;gap:0.4rem;align-items:center;">
                             <input type="tel" id="livreurPhone" style="flex:1;">
-                            <button type="button" id="btnValiderTelephone" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.78rem;white-space:nowrap;border:none;cursor:pointer;">📲 Valider</button>
+                            <button type="button" id="btnValiderTelephone" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.78rem;white-space:nowrap;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> Valider</button>
                         </div>
                         <p id="statutTelephoneLivreur" style="font-size:0.75rem;margin-top:0.2rem;"></p>
                     </div>
                     <div class="form-group"><label data-translate="livreur.deliveryZone">Zone de livraison</label><input type="text" id="livreurZone"></div>
                     <div class="form-group"><label data-translate="livreur.transportMeans">Moyen de transport</label>
                         <select id="livreurTransport">
-                            <option value="moto" data-translate="livreur.moto">🛵 Moto</option>
-                            <option value="voiture" data-translate="livreur.car">🚗 Voiture</option>
-                            <option value="velo" data-translate="livreur.bike">🚲 Vélo</option>
-                            <option value="camionnette" data-translate="livreur.van">🚐 Camionnette</option>
-                            <option value="pied" data-translate="livreur.foot">🚶 À pied</option>
+                            <option value="moto" data-translate="livreur.moto">Moto</option>
+                            <option value="voiture" data-translate="livreur.car">Voiture</option>
+                            <option value="velo" data-translate="livreur.bike">Vélo</option>
+                            <option value="camionnette" data-translate="livreur.van">Camionnette</option>
+                            <option value="pied" data-translate="livreur.foot">À pied</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label data-translate="seller.country">Pays</label>
                         <select id="livreurCountry">
                             <option value="" data-translate="kyc.choose">Choisir</option>
-                            <option value="CI">🇨🇮 Côte d'Ivoire</option>
-                            <option value="SN">🇸🇳 Sénégal</option>
-                            <option value="MA">🇲🇦 Maroc</option>
-                            <option value="FR">🇫🇷 France</option>
-                            <option value="US">🇺🇸 États-Unis</option>
-                            <option value="GB">🇬🇧 Royaume-Uni</option>
-                            <option value="DE">🇩🇪 Allemagne</option>
-                            <option value="IT">🇮🇹 Italie</option>
-                            <option value="ES">🇪🇸 Espagne</option>
-                            <option value="PT">🇵🇹 Portugal</option>
-                            <option value="BE">🇧🇪 Belgique</option>
-                            <option value="CH">🇨🇭 Suisse</option>
-                            <option value="CA">🇨🇦 Canada</option>
-                            <option value="NG">🇳🇬 Nigeria</option>
-                            <option value="GH">🇬🇭 Ghana</option>
-                            <option value="CM">🇨🇲 Cameroun</option>
-                            <option value="BJ">🇧🇯 Bénin</option>
-                            <option value="TG">🇹🇬 Togo</option>
-                            <option value="BF">🇧🇫 Burkina Faso</option>
-                            <option value="ML">🇲🇱 Mali</option>
-                            <option value="NE">🇳🇪 Niger</option>
-                            <option value="GN">🇬🇳 Guinée</option>
-                            <option value="ZA">🇿🇦 Afrique du Sud</option>
-                            <option value="EG">🇪🇬 Égypte</option>
-                            <option value="AE">🇦🇪 Émirats Arabes Unis</option>
-                            <option value="SA">🇸🇦 Arabie Saoudite</option>
-                            <option value="IN">🇮🇳 Inde</option>
-                            <option value="CN">🇨🇳 Chine</option>
-                            <option value="JP">🇯🇵 Japon</option>
-                            <option value="BR">🇧🇷 Brésil</option>
+                            <option value="CI">Côte d'Ivoire</option>
+                            <option value="SN">Sénégal</option>
+                            <option value="MA">Maroc</option>
+                            <option value="FR">France</option>
+                            <option value="US">États-Unis</option>
+                            <option value="GB">Royaume-Uni</option>
+                            <option value="DE">Allemagne</option>
+                            <option value="IT">Italie</option>
+                            <option value="ES">Espagne</option>
+                            <option value="PT">Portugal</option>
+                            <option value="BE">Belgique</option>
+                            <option value="CH">Suisse</option>
+                            <option value="CA">Canada</option>
+                            <option value="NG">Nigeria</option>
+                            <option value="GH">Ghana</option>
+                            <option value="CM">Cameroun</option>
+                            <option value="BJ">Bénin</option>
+                            <option value="TG">Togo</option>
+                            <option value="BF">Burkina Faso</option>
+                            <option value="ML">Mali</option>
+                            <option value="NE">Niger</option>
+                            <option value="GN">Guinée</option>
+                            <option value="ZA">Afrique du Sud</option>
+                            <option value="EG">Égypte</option>
+                            <option value="AE">Émirats Arabes Unis</option>
+                            <option value="SA">Arabie Saoudite</option>
+                            <option value="IN">Inde</option>
+                            <option value="CN">Chine</option>
+                            <option value="JP">Japon</option>
+                            <option value="BR">Brésil</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label data-translate="seller.city">Ville</label>
                         <div style="display:flex;gap:0.5rem;">
                             <input type="text" id="livreurCity" style="flex:1;min-width:0;">
-                            <button type="button" id="btnDetecterLocalisationLivreur" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.8rem;white-space:nowrap;border:none;cursor:pointer;">📍</button>
+                            <button type="button" id="btnDetecterLocalisationLivreur" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.8rem;white-space:nowrap;border:none;cursor:pointer;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg></button>
                         </div>
                     </div>
                     <div class="form-group full"><label data-translate="seller.address">Adresse</label><input type="text" id="livreurAddress"></div>
@@ -2236,7 +2238,7 @@
                 </div>
 
                 <hr>
-                <h3 style="font-size:0.9rem;color:#64748b;">🔗 <span data-translate="seller.socialLinks">Réseaux sociaux</span></h3>
+                <h3 style="font-size:0.9rem;color:#64748b;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg> <span data-translate="seller.socialLinks">Réseaux sociaux</span></h3>
                 <div class="form-grid">
                     <div class="form-group"><label><i class="fa-brands fa-instagram"></i> Instagram</label><input type="text" id="instaLivreur" placeholder="https://instagram.com/..."></div>
                     <div class="form-group"><label><i class="fa-brands fa-facebook"></i> Facebook</label><input type="text" id="fbLivreur" placeholder="https://facebook.com/..."></div>
@@ -2245,7 +2247,7 @@
                 </div>
 
                 <hr>
-                <h3 style="font-size:0.9rem;color:#64748b;">🔒 Visibilité de mon profil</h3>
+                <h3 style="font-size:0.9rem;color:#64748b;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> Visibilité de mon profil</h3>
                 <p style="font-size:0.78rem;color:#94a3b8;margin-bottom:0.6rem;">Le nom, la localisation, l'adresse et l'email restent toujours visibles publiquement (nécessaire pour les livraisons). Ces réglages ne concernent que les champs optionnels ci-dessous.</p>
                 <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem;">
                     <label style="display:flex;align-items:center;gap:0.6rem;font-size:0.88rem;"><input type="checkbox" id="visShowPhone" style="width:18px;height:18px;"> Afficher mon numéro de téléphone</label>
@@ -2255,23 +2257,23 @@
 
                 <hr>
                 <div class="actions-group">
-                    <button id="btnEnregistrerProfil" class="btn-primary">💾 <span data-translate="account.saveBtn">Enregistrer</span></button>
+                    <button id="btnEnregistrerProfil" class="btn-primary"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-save"></use></svg> <span data-translate="account.saveBtn">Enregistrer</span></button>
                 </div>
             </section>
 
             <!-- PARAMÈTRES -->
             <section id="parametres" class="card" style="display:none;">
-                <h2>⚙️ <span data-translate="nav.settings">Paramètres</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-settings"></use></svg> <span data-translate="nav.settings">Paramètres</span></h2>
                 <p data-translate="livreur.settingsSubtitle">Personnalisez votre compte livreur.</p>
 
                 <hr>
-                <h3>🎨 <span data-translate="settings.appearance">Apparence</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-palette"></use></svg> <span data-translate="settings.appearance">Apparence</span></h3>
                 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
                     <div><label style="font-weight:600;display:block;font-size:0.85rem;" data-translate="settings.theme">Thème</label>
                         <select id="themeLivreur" style="width:100%;padding:0.6rem 1rem;border-radius:14px;border:1px solid #d1d9e6;font-size:0.95rem;">
-                            <option value="light">☀️ Clair</option>
-                            <option value="dark">🌙 Sombre</option>
-                            <option value="system">💻 Système</option>
+                            <option value="light">Clair</option>
+                            <option value="dark">Sombre</option>
+                            <option value="system">Système</option>
                         </select>
                     </div>
                     <div><label style="font-weight:600;display:block;font-size:0.85rem;" data-translate="settings.language">Langue</label>
@@ -2305,21 +2307,21 @@
                 </div>
 
                 <hr>
-                <h3>🔐 <span data-translate="settings.security">Sécurité</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-keyhole"></use></svg> <span data-translate="settings.security">Sécurité</span></h3>
                 <div class="actions-group">
-                    <button id="btnModifierMotPasse">🔑 <span data-translate="settings.changePassword">Modifier le mot de passe</span></button>
-                    <button id="btnModifierEmail">✉️ <span data-translate="settings.changeEmail">Modifier mon email</span></button>
-                    <button id="btnDeconnecterTous" class="btn-danger">🚪 <span data-translate="seller.logoutAllShort">Déconnecter tous</span></button>
+                    <button id="btnModifierMotPasse"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-key-round"></use></svg> <span data-translate="settings.changePassword">Modifier le mot de passe</span></button>
+                    <button id="btnModifierEmail"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> <span data-translate="settings.changeEmail">Modifier mon email</span></button>
+                    <button id="btnDeconnecterTous" class="btn-danger"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-door-open"></use></svg> <span data-translate="seller.logoutAllShort">Déconnecter tous</span></button>
                 </div>
 
                 <hr>
-                <h3>🧭 <span data-translate="seller.myRoles">Mes rôles</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-compass"></use></svg> <span data-translate="seller.myRoles">Mes rôles</span></h3>
                 <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.75rem;" data-translate="livreur.myRolesNote">Un même compte peut aussi opérer comme vendeur et/ou partenaire d'affiliation, sans créer de second compte. Jamais de bascule possible vers un espace administrateur.</p>
                 <div id="rolesActifs" class="actions-group" style="margin-bottom:0.5rem;"></div>
                 <div id="rolesAjoutables" class="actions-group"></div>
 
                 <hr>
-                <h3>💬 <span data-translate="settings.helpCenter">Centre d'aide</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> <span data-translate="settings.helpCenter">Centre d'aide</span></h3>
                 <div id="faqAccordion" style="display:flex;flex-direction:column;gap:0.5rem;">
                     <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
                         <button class="faq-question" style="width:100%;text-align:left;padding:0.8rem 1rem;font-weight:600;font-size:0.9rem;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;border:none;cursor:pointer;">
@@ -2355,31 +2357,31 @@
                     </div>
                 </div>
                 <div class="actions-group" style="margin-top:0.75rem;">
-                    <button id="btnOuvrirContact">✉️ <span data-translate="settings.contactForm">Contacter le service client</span></button>
-                    <button onclick="window.open('https://wa.me/2250546248319','_blank')">💬 WhatsApp</button>
+                    <button id="btnOuvrirContact"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> <span data-translate="settings.contactForm">Contacter le service client</span></button>
+                    <button onclick="window.open('https://wa.me/2250546248319','_blank')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> WhatsApp</button>
                 </div>
 
                 <hr>
-                <h3>📜 <span data-translate="legal.sectionTitle">Informations légales</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scroll-text"></use></svg> <span data-translate="legal.sectionTitle">Informations légales</span></h3>
                 <div class="actions-group">
-                    <button onclick="window.location.href='/conditions-livreur'">🚚 <span data-translate="legalLivreur.title">Conditions applicables aux livreurs</span></button>
-                    <button onclick="window.location.href='/cgu'">📄 CGU</button>
-                    <button onclick="window.location.href='/cgv'">📄 CGV</button>
-                    <button onclick="window.location.href='/confidentialite'">🔒 <span data-translate="legal.privacy">Confidentialité</span></button>
+                    <button onclick="window.location.href='/conditions-livreur'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg> <span data-translate="legalLivreur.title">Conditions applicables aux livreurs</span></button>
+                    <button onclick="window.location.href='/cgu'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> CGU</button>
+                    <button onclick="window.location.href='/cgv'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> CGV</button>
+                    <button onclick="window.location.href='/confidentialite'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> <span data-translate="legal.privacy">Confidentialité</span></button>
                 </div>
 
                 <hr>
-                <h3>🗑️ <span data-translate="account.management">Gestion du compte</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.management">Gestion du compte</span></h3>
                 <div class="actions-group">
-                    <button id="btnMasquerCompte">👁️‍🗨️ <span data-translate="account.hideTemporarily">Masquer temporairement</span></button>
-                    <button id="btnFermerCompte" style="color:#d97706;">⏸️ <span data-translate="account.close">Fermer le compte</span></button>
-                    <button id="btnSupprimerCompte" class="btn-danger">🗑️ <span data-translate="account.deletePermanently">Supprimer définitivement</span></button>
+                    <button id="btnMasquerCompte"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> <span data-translate="account.hideTemporarily">Masquer temporairement</span></button>
+                    <button id="btnFermerCompte" style="color:#d97706;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pause"></use></svg> <span data-translate="account.close">Fermer le compte</span></button>
+                    <button id="btnSupprimerCompte" class="btn-danger"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.deletePermanently">Supprimer définitivement</span></button>
                 </div>
                 <p style="font-size:0.8rem;color:#94a3b8;margin-top:0.5rem;"><i class="fa-solid fa-info-circle"></i> <span data-translate="account.managementNote">Une demande sera envoyée à notre équipe pour validation — rien n'est appliqué immédiatement, sauf la suppression définitive qui met fin à votre session sur-le-champ (le compte reste néanmoins actif tant que la demande n'est pas traitée).</span></p>
 
                 <hr>
                 <div class="actions-group">
-                    <button id="btnSauvegarderParametres" class="btn-primary">💾 <span data-translate="settings.save">Sauvegarder</span></button>
+                    <button id="btnSauvegarderParametres" class="btn-primary"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-save"></use></svg> <span data-translate="settings.save">Sauvegarder</span></button>
                 </div>
             </section>
 
@@ -2389,7 +2391,7 @@
     <!-- SCAN PAY SINE.SHOP -->
     <div id="scanPayModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:28px;max-width:380px;width:100%;text-align:center;">
-            <h3 style="margin-bottom:4px;">📱 SCAN PAY SINE.SHOP</h3>
+            <h3 style="margin-bottom:4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> SCAN PAY SINE.SHOP</h3>
             <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:16px;">Commande <strong id="scanPayOrderNumber">—</strong></p>
 
             <div id="scanPayLoading" style="padding:30px;color:#94a3b8;">Chargement...</div>
@@ -2399,15 +2401,15 @@
 
                 <div id="scanPayPendingBlock" style="display:none;">
                     <img id="scanPayQrImage" src="" alt="QR Code" style="width:200px;height:200px;margin:0 auto 12px;border-radius:12px;border:1px solid #eef2f6;">
-                    <p style="font-size:0.82rem;color:#64748b;margin-bottom:10px;">⚠️ Le client doit scanner ce QR pour effectuer le paiement.</p>
-                    <div style="padding:10px;border-radius:12px;background:#fef3c7;color:#b45309;font-weight:700;font-size:0.9rem;">🔴 PAIEMENT EN ATTENTE</div>
+                    <p style="font-size:0.82rem;color:#64748b;margin-bottom:10px;"><svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg> Le client doit scanner ce QR pour effectuer le paiement.</p>
+                    <div style="padding:10px;border-radius:12px;background:#fef3c7;color:#b45309;font-weight:700;font-size:0.9rem;"><svg class="si si-dot-red" aria-hidden="true"><use href="/icons.svg#i-circle"></use></svg> PAIEMENT EN ATTENTE</div>
                     <p id="scanPayFallback" style="font-size:0.72rem;color:#94a3b8;margin-top:12px;"></p>
                 </div>
 
                 <div id="scanPayPaidBlock" style="display:none;">
-                    <div style="padding:14px;border-radius:14px;background:#dcfce7;color:#16a34a;font-weight:700;font-size:1rem;margin-bottom:10px;">🟢 DÉJÀ PAYÉ</div>
+                    <div style="padding:14px;border-radius:14px;background:#dcfce7;color:#16a34a;font-weight:700;font-size:1rem;margin-bottom:10px;"><svg class="si si-dot-green" aria-hidden="true"><use href="/icons.svg#i-circle"></use></svg> DÉJÀ PAYÉ</div>
                     <p style="font-size:0.85rem;color:#475569;">Mode : <strong id="scanPayMethod">—</strong></p>
-                    <p style="font-size:0.72rem;color:#94a3b8;margin-top:6px;">✓ Paiement confirmé — aucune action requise, la livraison peut se poursuivre normalement.</p>
+                    <p style="font-size:0.72rem;color:#94a3b8;margin-top:6px;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> Paiement confirmé — aucune action requise, la livraison peut se poursuivre normalement.</p>
                 </div>
             </div>
 
@@ -2419,7 +2421,7 @@
     <div id="passwordModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:1.5rem;max-width:420px;width:100%;max-height:85vh;overflow-y:auto;">
             <div id="pwStepCurrent">
-                <h3 style="margin-bottom:1rem;">🔑 Modifier le mot de passe</h3>
+                <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-key-round"></use></svg> Modifier le mot de passe</h3>
                 <div class="form-group">
                     <label>Mot de passe actuel</label>
                     <input type="password" id="pwCurrent" autocomplete="current-password">
@@ -2441,7 +2443,7 @@
                 </div>
             </div>
             <div id="pwStepForgot" style="display:none;">
-                <h3 style="margin-bottom:1rem;">📧 Mot de passe oublié</h3>
+                <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Mot de passe oublié</h3>
                 <p style="font-size:0.85rem;color:#64748b;margin-bottom:1rem;">Un code vous sera envoyé par email pour définir un nouveau mot de passe.</p>
                 <div class="actions-group" style="margin-bottom:1rem;">
                     <button id="btnEnvoyerCodeOubli" class="btn-primary" type="button">Envoyer le code</button>
@@ -2470,7 +2472,7 @@
     <div id="emailModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:1.5rem;max-width:420px;width:100%;max-height:85vh;overflow-y:auto;">
             <div id="emailStep1">
-                <h3 style="margin-bottom:1rem;">✉️ Modifier mon email</h3>
+                <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Modifier mon email</h3>
                 <div class="form-group">
                     <label>Email actuel</label>
                     <input type="email" id="emailCurrent" disabled>
@@ -2485,7 +2487,7 @@
                 </div>
             </div>
             <div id="emailStep2" style="display:none;">
-                <h3 style="margin-bottom:1rem;">📧 Confirmez votre nouvel email</h3>
+                <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Confirmez votre nouvel email</h3>
                 <p style="font-size:0.85rem;color:#64748b;margin-bottom:1rem;">Un code a été envoyé à votre nouvelle adresse. Saisissez-le ci-dessous.</p>
                 <div class="form-group">
                     <label>Code reçu</label>
@@ -2501,7 +2503,7 @@
 
     <div id="contactModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:1.5rem;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;">
-            <h3 style="margin-bottom:4px;">✉️ Contacter le service livraison</h3>
+            <h3 style="margin-bottom:4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Contacter le service livraison</h3>
             <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:1rem;">Nous répondons généralement sous 24 à 48h.</p>
             <div class="form-group">
                 <label>Objet</label>
@@ -2663,8 +2665,8 @@
                         const div = document.createElement('div');
                         div.className = 'preview-item';
                         div.innerHTML = kind === 'video'
-                            ? `<video src="${url}" muted></video><span class="remove">✕</span>`
-                            : `<img src="${url}" alt="${file.name}"><span class="remove">✕</span>`;
+                            ? `<video src="${url}" muted></video><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`
+                            : `<img src="${url}" alt="${file.name}"><span class="remove"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>`;
                         div.querySelector('.remove').addEventListener('click', function() {
                             mediaSelections[inputId].splice(index, 1);
                             renderPreview();
@@ -2748,11 +2750,11 @@
 
                 const statutTelL = document.getElementById('statutTelephoneLivreur');
                 if (currentUser.isPhoneVerified) {
-                    statutTelL.textContent = '✅ Numéro validé';
+                    statutTelL.textContent = 'Numéro validé';
                     statutTelL.style.color = '#16a34a';
                     document.getElementById('btnValiderTelephone').style.display = 'none';
                 } else {
-                    statutTelL.textContent = '⚠️ Numéro non validé';
+                    statutTelL.textContent = 'Numéro non validé';
                     statutTelL.style.color = '#d97706';
                     document.getElementById('btnValiderTelephone').style.display = '';
                 }
@@ -2771,14 +2773,14 @@
                 const badge = document.getElementById('statusBadge');
                 const toggleBtn = document.getElementById('toggleStatus');
                 if (isAvailable) {
-                    badge.textContent = '🟢 Disponible';
+                    badge.textContent = 'Disponible';
                     badge.className = 'status-badge status-available';
-                    toggleBtn.textContent = '🟢 Disponible';
+                    toggleBtn.textContent = 'Disponible';
                     toggleBtn.className = 'toggle-btn available';
                 } else {
-                    badge.textContent = '🔴 Indisponible';
+                    badge.textContent = 'Indisponible';
                     badge.className = 'status-badge status-busy';
-                    toggleBtn.textContent = '🔴 Indisponible';
+                    toggleBtn.textContent = 'Indisponible';
                     toggleBtn.className = 'toggle-btn busy';
                 }
 
@@ -2800,7 +2802,7 @@
                 const enCoursList = allOrders.filter(o => o.status !== 'delivered' && o.status !== 'cancelled');
                 const container = document.getElementById('livraisonsEnCours');
                 if (enCoursList.length === 0) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">🚚</span><span data-translate="livreur.noOngoingDeliveries">Aucune livraison en cours</span></div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span><span data-translate="livreur.noOngoingDeliveries">Aucune livraison en cours</span></div>';
                 } else {
                     container.innerHTML = enCoursList.map(o => `
                         <div class="card-item">
@@ -2808,10 +2810,10 @@
                             <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
                             <span class="status status-${o.status || 'pending'}">${o.status || 'En attente'}</span>
                             <span class="price">${formatPrice(o.shippingCost || 0)}</span>
-                            ${o.status === 'processing' ? `<button class="btn-detail" onclick="markInTransit('${o._id}')" style="color:#2d73ff;">🚴 En route</button>` : ''}
-                            ${o.status === 'shipped' ? `<button class="btn-detail" onclick="updateDeliveryStatus('${o._id}')">📦 Livrer</button>` : ''}
-                            ${o.paymentStatus !== 'paid' ? `<button class="btn-detail" onclick="openScanPay('${o._id}')" style="color:#f59e0b;">📱 SCAN PAY</button>` : `<span class="status" style="background:#dcfce7;color:#16a34a;">🟢 Payé</span>`}
-                            <button class="btn-detail" onclick="viewDelivery('${o._id}')">📋</button>
+                            ${o.status === 'processing' ? `<button class="btn-detail" onclick="markInTransit('${o._id}')" style="color:#2d73ff;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bike"></use></svg> En route</button>` : ''}
+                            ${o.status === 'shipped' ? `<button class="btn-detail" onclick="updateDeliveryStatus('${o._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Livrer</button>` : ''}
+                            ${o.paymentStatus !== 'paid' ? `<button class="btn-detail" onclick="openScanPay('${o._id}')" style="color:#f59e0b;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> SCAN PAY</button>` : `<span class="status" style="background:#dcfce7;color:#16a34a;"><svg class="si si-dot-green" aria-hidden="true"><use href="/icons.svg#i-circle"></use></svg> Payé</span>`}
+                            <button class="btn-detail" onclick="viewDelivery('${o._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></button>
                         </div>
                     `).join('');
                 }
@@ -2864,11 +2866,11 @@
             function formatMessagePreview(msg) {
                 if (!msg) return '';
                 switch (msg.type) {
-                    case 'image': return '📷 Photo';
-                    case 'video': return '🎬 Vidéo';
-                    case 'file': return '📎 Fichier';
-                    case 'location': return '📍 Localisation';
-                    case 'share': return '🔗 Partage';
+                    case 'image': return 'Photo';
+                    case 'video': return 'Vidéo';
+                    case 'file': return 'Fichier';
+                    case 'location': return 'Localisation';
+                    case 'share': return 'Partage';
                     default: return (msg.content || '').substring(0, 40);
                 }
             }
@@ -2882,7 +2884,7 @@
 
                 if (vueArchivesActive) {
                     if (!archivedConversationsCache.length) {
-                        container.innerHTML = '<div class="empty-state"><span class="icon">📦</span>Aucune conversation archivée</div>';
+                        container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>Aucune conversation archivée</div>';
                         return;
                     }
                     container.innerHTML = archivedConversationsCache.map(conv => {
@@ -2905,7 +2907,7 @@
                 }
 
                 if (!allConversations.length) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">💬</span><span data-translate="messages.noConversations">Aucune conversation</span></div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg></span><span data-translate="messages.noConversations">Aucune conversation</span></div>';
                     return;
                 }
                 container.innerHTML = allConversations.map(conv => {
@@ -3090,7 +3092,7 @@
                 if (filter) filtered = orders.filter(o => o.status === filter);
 
                 if (filtered.length === 0) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">🚚</span><span data-translate="livreur.noDeliveries">Aucune livraison</span></div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span><span data-translate="livreur.noDeliveries">Aucune livraison</span></div>';
                     return;
                 }
                 container.innerHTML = filtered.map(o => `
@@ -3099,10 +3101,10 @@
                         <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
                         <span class="status status-${o.status || 'pending'}">${o.status || 'En attente'}</span>
                         <span class="price">${formatPrice(o.shippingCost || 0)}</span>
-                        ${o.status === 'processing' ? `<button class="btn-detail" onclick="markInTransit('${o._id}')" style="color:#2d73ff;">🚴 En route</button>` : ''}
-                        ${o.status === 'shipped' ? `<button class="btn-detail" onclick="updateDeliveryStatus('${o._id}')">📦 Livrer</button>` : ''}
-                        ${o.paymentStatus !== 'paid' ? `<button class="btn-detail" onclick="openScanPay('${o._id}')" style="color:#f59e0b;">📱 SCAN PAY</button>` : `<span class="status" style="background:#dcfce7;color:#16a34a;">🟢 Payé</span>`}
-                        <button class="btn-detail" onclick="viewDelivery('${o._id}')">📋</button>
+                        ${o.status === 'processing' ? `<button class="btn-detail" onclick="markInTransit('${o._id}')" style="color:#2d73ff;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bike"></use></svg> En route</button>` : ''}
+                        ${o.status === 'shipped' ? `<button class="btn-detail" onclick="updateDeliveryStatus('${o._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Livrer</button>` : ''}
+                        ${o.paymentStatus !== 'paid' ? `<button class="btn-detail" onclick="openScanPay('${o._id}')" style="color:#f59e0b;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> SCAN PAY</button>` : `<span class="status" style="background:#dcfce7;color:#16a34a;"><svg class="si si-dot-green" aria-hidden="true"><use href="/icons.svg#i-circle"></use></svg> Payé</span>`}
+                        <button class="btn-detail" onclick="viewDelivery('${o._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></button>
                     </div>
                 `).join('');
             }
@@ -3110,7 +3112,7 @@
             function displayHistory(orders) {
                 const container = document.getElementById('historiqueLivraisons');
                 if (orders.length === 0) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">📜</span><span data-translate="livreur.noHistory">Aucun historique</span></div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scroll-text"></use></svg></span><span data-translate="livreur.noHistory">Aucun historique</span></div>';
                     return;
                 }
                 container.innerHTML = orders.map(o => `
@@ -3148,7 +3150,7 @@
                 document.getElementById('gainAujourdhui').textContent = formatPrice(aujourdhui);
 
                 if (delivered.length === 0) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">💰</span><span data-translate="livreur.noEarnings">Aucun gain</span></div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg></span><span data-translate="livreur.noEarnings">Aucun gain</span></div>';
                     return;
                 }
                 container.innerHTML = delivered.slice(0, 10).map(o => `
@@ -3164,7 +3166,7 @@
             function displayNotifications(notifs) {
                 const container = document.getElementById('listeNotifications');
                 if (notifs.length === 0) {
-                    container.innerHTML = '<div class="empty-state"><span class="icon">🔔</span><span data-translate="notifications.empty">Aucune notification</span></div>';
+                    container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bell"></use></svg></span><span data-translate="notifications.empty">Aucune notification</span></div>';
                     return;
                 }
                 container.innerHTML = notifs.slice(0, 10).map(n => `
@@ -3184,7 +3186,7 @@
                 const order = allOrders.find(o => o._id === orderId);
                 if (!order) return;
                 if (order.status === 'delivered') {
-                    showNotification('✅ Déjà livrée', 'warning');
+                    showNotification('Déjà livrée', 'warning');
                     return;
                 }
                 try {
@@ -3192,7 +3194,7 @@
                     const data = await window.SineAPI.getLivreurDeliveries();
                     allOrders = data.orders || [];
                     updateUI();
-                    showNotification('✅ Livraison marquée comme livrée', 'success');
+                    showNotification('Livraison marquée comme livrée', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de la mise à jour.', 'error');
                 }
@@ -3204,7 +3206,7 @@
                     const data = await window.SineAPI.getLivreurDeliveries();
                     allOrders = data.orders || [];
                     updateUI();
-                    showNotification('🚴 Client informé — vous êtes en route', 'success');
+                    showNotification('Client informé — vous êtes en route', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de la mise à jour.', 'error');
                 }
@@ -3224,7 +3226,7 @@
             window.viewDelivery = function(id) {
                 const order = allOrders.find(o => o._id === id);
                 if (!order) {
-                    showNotification('❌ Livraison introuvable.', 'error');
+                    showNotification('Livraison introuvable.', 'error');
                     return;
                 }
                 const adresse = [order.shippingAddress?.street, order.shippingAddress?.city, order.shippingAddress?.country]
@@ -3245,19 +3247,19 @@
                         const adr = s.seller?.storeAddress || [s.seller?.address?.street, s.seller?.address?.city].filter(Boolean).join(', ') || 'adresse non précisée';
                         return `   • ${nom} (${adr}) — statut : ${s.status}`;
                     }).join('\n');
-                    groupInfo = `\n\n⚠️ Commande groupée — ce client a aussi commandé chez d'autres vendeurs à assembler avant livraison :\n${autres}`;
+                    groupInfo = `\n\nCommande groupée — ce client a aussi commandé chez d'autres vendeurs à assembler avant livraison :\n${autres}`;
                 }
 
                 alert(
-                    `📦 Commande #${order.orderNumber || order._id}\n\n` +
-                    `🏪 RETRAIT chez : ${vendeurNom}\n` +
-                    `📍 Adresse de retrait : ${vendeurAdresse}\n` +
-                    `📞 Téléphone vendeur : ${vendeurTel}\n\n` +
-                    `👤 LIVRAISON à : ${client}\n` +
-                    `📍 Adresse de livraison : ${adresse}\n` +
-                    `📞 Téléphone client : ${order.user?.phone || 'non renseigné'}\n\n` +
-                    `🛍️ Articles : ${articles}\n` +
-                    `💰 Frais de livraison : ${formatPrice(order.shippingCost || 0)}` +
+                    `Commande #${order.orderNumber || order._id}\n\n` +
+                    `RETRAIT chez : ${vendeurNom}\n` +
+                    `Adresse de retrait : ${vendeurAdresse}\n` +
+                    `Téléphone vendeur : ${vendeurTel}\n\n` +
+                    `LIVRAISON à : ${client}\n` +
+                    `Adresse de livraison : ${adresse}\n` +
+                    `Téléphone client : ${order.user?.phone || 'non renseigné'}\n\n` +
+                    `Articles : ${articles}\n` +
+                    `Frais de livraison : ${formatPrice(order.shippingCost || 0)}` +
                     groupInfo
                 );
             };
@@ -3297,7 +3299,7 @@
                         }, 5000);
                     }
                 } catch (e) {
-                    loading.textContent = '❌ ' + (e.message || 'Erreur de chargement.');
+                    loading.textContent = '' + (e.message || 'Erreur de chargement.');
                 }
             };
 
@@ -3338,7 +3340,7 @@
                     currentUser = await window.SineAPI.updateProfile({ isAvailable: newStatus });
                     isAvailable = currentUser.isAvailable !== false;
                     updateUI();
-                    showNotification(isAvailable ? '✅ Vous êtes maintenant disponible' : '⏸️ Vous êtes maintenant indisponible', isAvailable ? 'success' : 'warning');
+                    showNotification(isAvailable ? 'Vous êtes maintenant disponible' : 'Vous êtes maintenant indisponible', isAvailable ? 'success' : 'warning');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors du changement de statut.', 'error');
                 }
@@ -3350,7 +3352,7 @@
             function updateLocationDisplay() {
                 const text = document.getElementById('locationText');
                 if (currentPosition.lat && currentPosition.lng) {
-                    text.textContent = `📍 ${currentPosition.lat.toFixed(6)}, ${currentPosition.lng.toFixed(6)}`;
+                    text.textContent = `${currentPosition.lat.toFixed(6)}, ${currentPosition.lng.toFixed(6)}`;
                     document.getElementById('locationDisplay').style.background = '#dcfce7';
                     document.getElementById('locationDisplay').style.borderColor = '#16a34a';
                 } else {
@@ -3369,17 +3371,17 @@
                             try {
                                 await window.SineAPI.updateLivreurLocation(currentPosition.lat, currentPosition.lng);
                                 updateLocationDisplay();
-                                showNotification('📍 Position mise à jour !', 'success');
+                                showNotification('Position mise à jour !', 'success');
                             } catch (e) {
                                 showNotification(e.message || 'Erreur lors de l\'envoi de la position.', 'error');
                             }
                         },
                         function() {
-                            showNotification('❌ Impossible d\'obtenir la position', 'error');
+                            showNotification('Impossible d\'obtenir la position', 'error');
                         }
                     );
                 } else {
-                    showNotification('❌ Géolocalisation non supportée', 'error');
+                    showNotification('Géolocalisation non supportée', 'error');
                 }
             };
 
@@ -3396,13 +3398,13 @@
                     liveTrackingWatchId = null;
                 }
                 const btn = document.getElementById('btnToggleLiveTracking');
-                btn.textContent = '🔴 Activer le suivi en direct';
+                btn.textContent = 'Activer le suivi en direct';
                 btn.classList.remove('btn-danger');
             }
 
             function startLiveTracking() {
                 if (!navigator.geolocation) {
-                    showNotification('❌ Géolocalisation non supportée', 'error');
+                    showNotification('Géolocalisation non supportée', 'error');
                     return;
                 }
                 liveTrackingWatchId = navigator.geolocation.watchPosition(
@@ -3419,15 +3421,15 @@
                         } catch (e) { /* continue */ }
                     },
                     function() {
-                        showNotification('❌ Impossible d\'obtenir la position en continu', 'error');
+                        showNotification('Impossible d\'obtenir la position en continu', 'error');
                         stopLiveTracking();
                     },
                     { enableHighAccuracy: true, maximumAge: 10000 }
                 );
                 const btn = document.getElementById('btnToggleLiveTracking');
-                btn.textContent = '🟢 Suivi en direct actif — désactiver';
+                btn.textContent = 'Suivi en direct actif — désactiver';
                 btn.classList.add('btn-danger');
-                showNotification('🟢 Suivi en direct activé.', 'success');
+                showNotification('Suivi en direct activé.', 'success');
             }
 
             document.getElementById('btnToggleLiveTracking').addEventListener('click', function() {
@@ -3513,7 +3515,7 @@
                     currentKyc = await window.SineAPI.submitKyc(formData);
                     resetKycSelections();
                     renderKycStatus();
-                    showNotification('✅ Demande de vérification envoyée !', 'success');
+                    showNotification('Demande de vérification envoyée !', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de l\'envoi de la vérification.', 'error');
                 } finally {
@@ -3525,10 +3527,10 @@
             // MES RÔLES
             // =========================================================
             const ROLE_INFO = {
-                client: { label: '👤 Client', page: '/client' },
-                seller: { label: '🛍️ Vendeur', page: '/vendeur' },
-                livreur: { label: '🚚 Livreur', page: '/livreur' },
-                affiliate: { label: '🤝 Affiliation', page: '/affiliation' },
+                client: { label: 'Client', page: '/client' },
+                seller: { label: 'Vendeur', page: '/vendeur' },
+                livreur: { label: 'Livreur', page: '/livreur' },
+                affiliate: { label: 'Affiliation', page: '/affiliation' },
             };
             const ADDABLE_ROLES = ['seller', 'affiliate'];
 
@@ -3549,12 +3551,12 @@
                         btn.disabled = true;
                         btn.className = 'btn-primary';
                     } else {
-                        btn.textContent = '🔄 Basculer vers ' + info.label;
+                        btn.textContent = 'Basculer vers ' + info.label;
                         btn.addEventListener('click', async function() {
                             btn.disabled = true;
                             try {
                                 currentUser = await window.SineAPI.switchRole(role);
-                                showNotification('✅ Basculement effectué — redirection...', 'success');
+                                showNotification('Basculement effectué — redirection...', 'success');
                                 setTimeout(() => { window.location.href = info.page; }, 800);
                             } catch (e) {
                                 showNotification(e.message || 'Erreur lors du changement de rôle.', 'error');
@@ -3569,13 +3571,13 @@
                 ADDABLE_ROLES.filter(r => !myRoles.includes(r)).forEach(function(role) {
                     const info = ROLE_INFO[role];
                     const btn = document.createElement('button');
-                    btn.textContent = '➕ Devenir aussi ' + info.label;
+                    btn.textContent = 'Devenir aussi ' + info.label;
                     btn.addEventListener('click', async function() {
                         if (!confirm(`Ajouter le rôle "${info.label}" à votre compte actuel ?`)) return;
                         btn.disabled = true;
                         try {
                             currentUser = await window.SineAPI.addRole({ role });
-                            showNotification('✅ Rôle ajouté — redirection vers votre nouvel espace...', 'success');
+                            showNotification('Rôle ajouté — redirection vers votre nouvel espace...', 'success');
                             setTimeout(() => { window.location.href = info.page; }, 800);
                         } catch (e) {
                             showNotification(e.message || 'Erreur lors de l\'ajout du rôle.', 'error');
@@ -3590,18 +3592,18 @@
             // NAVIGATION
             // =========================================================
             function navigateTo(sectionId) {
-                console.log('📂 navigateTo appelé avec:', sectionId);
+                console.log('navigateTo appelé avec:', sectionId);
                 
                 const container = document.querySelector('.livreur-container');
                 if (!container) {
-                    console.error('❌ Conteneur introuvable');
+                    console.error('Conteneur introuvable');
                     return;
                 }
 
                 const target = document.getElementById(sectionId);
                 if (!target) {
-                    console.error('❌ Section introuvable:', sectionId);
-                    showNotification('❌ Section introuvable', 'error');
+                    console.error('Section introuvable:', sectionId);
+                    showNotification('Section introuvable', 'error');
                     return;
                 }
 
@@ -3710,7 +3712,7 @@
                     btn.disabled = true;
                     try {
                         await window.SineAPI.createTicket(formData);
-                        showNotification('✅ Votre message a bien été envoyé', 'success');
+                        showNotification('Votre message a bien été envoyé', 'success');
                         document.getElementById('contactModal').style.display = 'none';
                         document.getElementById('contactSubject').value = '';
                         document.getElementById('contactMessage').value = '';
@@ -3718,7 +3720,7 @@
                             document.getElementById(id).value = '';
                         });
                     } catch (e) {
-                        showNotification('❌ ' + (e.message || 'Erreur lors de l\'envoi.'), 'error');
+                        showNotification('' + (e.message || 'Erreur lors de l\'envoi.'), 'error');
                     } finally {
                         btn.disabled = false;
                     }
@@ -3780,7 +3782,7 @@
                     const res = await window.SineAPI.uploadFile(file, 'avatars');
                     currentUser = await window.SineAPI.updateProfile({ profilePicture: res.url });
                     updateUI();
-                    showNotification('✅ Photo mise à jour', 'success');
+                    showNotification('Photo mise à jour', 'success');
                 } catch (err) {
                     showNotification(err.message || 'Erreur lors de l\'upload de la photo.', 'error');
                 }
@@ -3815,9 +3817,9 @@
                     });
                     updateUI();
                     if (currentUser.lockedFieldsIgnored && currentUser.lockedFieldsIgnored.length) {
-                        showNotification('✅ Profil mis à jour. Non modifiés (délai en cours) : ' + currentUser.lockedFieldsIgnored.join(', '), 'warning');
+                        showNotification('Profil mis à jour. Non modifiés (délai en cours) : ' + currentUser.lockedFieldsIgnored.join(', '), 'warning');
                     } else {
-                        showNotification('✅ Profil mis à jour', 'success');
+                        showNotification('Profil mis à jour', 'success');
                     }
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de la mise à jour.', 'error');
@@ -3829,12 +3831,12 @@
             // =========================================================
             document.getElementById('btnValiderTelephone').addEventListener('click', async function() {
                 if (!currentUser) {
-                    showNotification('❌ Utilisateur non connecté. Veuillez vous reconnecter.', 'error');
+                    showNotification('Utilisateur non connecté. Veuillez vous reconnecter.', 'error');
                     return;
                 }
                 const phone = currentUser.phone;
                 if (!phone) {
-                    showNotification('❌ Aucun numéro de téléphone enregistré. Veuillez le renseigner dans votre profil.', 'error');
+                    showNotification('Aucun numéro de téléphone enregistré. Veuillez le renseigner dans votre profil.', 'error');
                     return;
                 }
                 try {
@@ -3849,7 +3851,7 @@
                 e.preventDefault();
                 try {
                     await window.SineAPI.requestPhoneVerification();
-                    showNotification('📤 Nouveau code envoyé.', 'success');
+                    showNotification('Nouveau code envoyé.', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors du renvoi.', 'error');
                 }
@@ -3862,7 +3864,7 @@
                     currentUser.isPhoneVerified = true;
                     document.getElementById('phoneVerifyModal').style.display = 'none';
                     updateUI();
-                    showNotification('✅ Numéro validé avec succès.', 'success');
+                    showNotification('Numéro validé avec succès.', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Code incorrect.', 'error');
                 }
@@ -3884,7 +3886,7 @@
                     await window.SineAPI.requestEmailChange(newEmail);
                     document.getElementById('emailChangeStep1').style.display = 'none';
                     document.getElementById('emailChangeStep2').style.display = '';
-                    showNotification('📤 Code envoyé à la nouvelle adresse.', 'success');
+                    showNotification('Code envoyé à la nouvelle adresse.', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de la demande.', 'error');
                 }
@@ -3897,7 +3899,7 @@
                     currentUser.email = result.email;
                     document.getElementById('emailChangeModal').style.display = 'none';
                     updateUI();
-                    showNotification('✅ Adresse email mise à jour.', 'success');
+                    showNotification('Adresse email mise à jour.', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Code incorrect.', 'error');
                 }
@@ -3921,7 +3923,7 @@
                     if (geo.country_code) document.getElementById('livreurCountry').value = geo.country_code;
                     if (geo.city) document.getElementById('livreurCity').value = geo.city;
                     document.getElementById('livreurFlag').textContent = flagEmoji(geo.country_code);
-                    showNotification('📍 Localisation détectée — vérifiez et enregistrez.', 'success');
+                    showNotification('Localisation détectée — vérifiez et enregistrez.', 'success');
                 } catch (err) {
                     showNotification('Détection automatique indisponible, merci de choisir manuellement.', 'warning');
                 } finally {
@@ -3943,7 +3945,7 @@
                     applyLanguage(lang);
                     applyCurrency(devise);
                     updateUI();
-                    showNotification('✅ Paramètres sauvegardés', 'success');
+                    showNotification('Paramètres sauvegardés', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de la sauvegarde.', 'error');
                 }
@@ -3984,7 +3986,7 @@
                 btn.disabled = true;
                 try {
                     await window.SineAPI.updatePassword(current, newPass);
-                    showNotification('✅ Mot de passe mis à jour.', 'success');
+                    showNotification('Mot de passe mis à jour.', 'success');
                     passwordModal.style.display = 'none';
                 } catch (e) {
                     showNotification((e.message || 'Mot de passe actuel incorrect.') + ' Vous pouvez utiliser "Mot de passe oublié".', 'error');
@@ -4020,7 +4022,7 @@
             async function sendForgotPasswordCode() {
                 try {
                     await window.SineAPI.forgotPassword(currentUser.email);
-                    showNotification('📧 Code envoyé à votre adresse email.', 'success');
+                    showNotification('Code envoyé à votre adresse email.', 'success');
                     startPwResendCountdown();
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de l\'envoi du code.', 'error');
@@ -4045,7 +4047,7 @@
                 btn.disabled = true;
                 try {
                     await window.SineAPI.resetPassword(currentUser.email, code, newPass);
-                    showNotification('✅ Mot de passe réinitialisé avec succès.', 'success');
+                    showNotification('Mot de passe réinitialisé avec succès.', 'success');
                     passwordModal.style.display = 'none';
                     clearInterval(pwResendTimer);
                 } catch (e) {
@@ -4080,7 +4082,7 @@
                 btn.disabled = true;
                 try {
                     await window.SineAPI.requestEmailChange(newEmail);
-                    showNotification('📧 Code de validation envoyé à votre nouvelle adresse.', 'success');
+                    showNotification('Code de validation envoyé à votre nouvelle adresse.', 'success');
                     document.getElementById('emailStep1').style.display = 'none';
                     document.getElementById('emailStep2').style.display = 'block';
                 } catch (e) {
@@ -4101,7 +4103,7 @@
                 try {
                     const updated = await window.SineAPI.confirmEmailChange(code);
                     currentUser = updated || currentUser;
-                    showNotification('✅ Email modifié et authentifié avec succès.', 'success');
+                    showNotification('Email modifié et authentifié avec succès.', 'success');
                     emailModal.style.display = 'none';
                 } catch (e) {
                     showNotification(e.message || 'Code invalide ou expiré.', 'error');
@@ -4126,26 +4128,26 @@
                         setTimeout(() => { window.location.href = '/connexion'; }, 1500);
                     }
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors de l\'envoi de la demande.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors de l\'envoi de la demande.'), 'error');
                 }
             };
 
             document.getElementById('btnMasquerCompte').addEventListener('click', function() {
                 window.envoyerDemandeCompte('hide_temporary',
-                    '👁️‍🗨️ Envoyer une demande de masquage temporaire de votre compte livreur ? Vous serez déconnecté immédiatement, avec 30 jours pour vous reconnecter vous-même et annuler.',
-                    '✅ Compte masqué — vous allez être déconnecté. Reconnectez-vous dans les 30 jours pour annuler.');
+                    'Envoyer une demande de masquage temporaire de votre compte livreur ? Vous serez déconnecté immédiatement, avec 30 jours pour vous reconnecter vous-même et annuler.',
+                    'Compte masqué — vous allez être déconnecté. Reconnectez-vous dans les 30 jours pour annuler.');
             });
 
             document.getElementById('btnFermerCompte').addEventListener('click', function() {
                 window.envoyerDemandeCompte('close',
-                    '⏸️ Envoyer une demande de fermeture de votre compte livreur ?',
-                    '✅ Demande de fermeture envoyée — votre compte reste actif en attendant le traitement.');
+                    'Envoyer une demande de fermeture de votre compte livreur ?',
+                    'Demande de fermeture envoyée — votre compte reste actif en attendant le traitement.');
             });
 
             document.getElementById('btnSupprimerCompte').addEventListener('click', function() {
                 window.envoyerDemandeCompte('delete_permanent',
-                    '⚠️ Envoyer une demande de suppression définitive de votre compte livreur ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
-                    '✅ Demande de suppression envoyée. Vous allez être déconnecté...');
+                    'Envoyer une demande de suppression définitive de votre compte livreur ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
+                    'Demande de suppression envoyée. Vous allez être déconnecté...');
             });
 
             // =========================================================
@@ -4234,7 +4236,7 @@
                     } catch (e) { /* silencieux */ }
                 })();
 
-                console.log('✅ Espace livreur SINE.SHOP chargé');
+                console.log('Espace livreur SINE.SHOP chargé');
             }
 
             initLivreurPage();

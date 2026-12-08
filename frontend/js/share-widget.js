@@ -35,7 +35,7 @@
 
         try {
             await navigator.clipboard.writeText(url);
-            notify('🔗 Lien du produit copié !', 'success');
+            notify('Lien du produit copié !', 'success');
         } catch (e) {
             notify(url, 'info');
         }

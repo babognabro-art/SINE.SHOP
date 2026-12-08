@@ -461,6 +461,8 @@
         }
         @media (max-width: 400px) { .escrow-info { grid-template-columns: 1fr; } }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -546,7 +548,7 @@
                      depuis /api/payment-methods (jamais codées en dur) :
                      un prestataire verrouillé (Orange/MTN/Carte tant que
                      leurs vraies clés ne sont pas configurées) s'affiche
-                     "🔒 Indisponible" et n'est pas sélectionnable. -->
+                     "Indisponible" et n'est pas sélectionnable. -->
                 <div class="payment-methods" id="paymentMethods">
                     <div class="method" style="opacity:0.6;"><span>Chargement des moyens de paiement…</span></div>
                 </div>
@@ -567,10 +569,10 @@
                         Solde disponible : <strong id="walletBalanceInline">—</strong>
                     </div>
                     <div id="waveDirectInfoBlock" style="display:none;padding:14px;border-radius:14px;background:#fff7ed;font-size:0.82rem;color:#9a3412;">
-                        ⚠️ Vous serez redirigé vers Wave pour effectuer le paiement. Votre commande sera confirmée dès que le paiement sera vérifié (vérification manuelle en attendant l'intégration automatique complète).
+                        <svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg> Vous serez redirigé vers Wave pour effectuer le paiement. Votre commande sera confirmée dès que le paiement sera vérifié (vérification manuelle en attendant l'intégration automatique complète).
                     </div>
                     <div id="codInfoBlock" style="display:none;padding:14px;border-radius:14px;background:#f0fdf4;font-size:0.82rem;color:#166534;">
-                        💵 Vous payez en espèces directement au livreur à la réception de votre commande.
+                        <svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> Vous payez en espèces directement au livreur à la réception de votre commande.
                     </div>
                 </div>
 
@@ -621,7 +623,7 @@
     <!-- MODAL SUCCÈS -->
     <div class="modal" id="successModal">
         <div class="modal-content">
-            <div class="icon">✅</div>
+            <div class="icon"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></div>
             <h2 id="successTitle">Paiement confirmé !</h2>
             <p id="successDesc">Votre paiement a été effectué avec succès. L'argent est bloqué en toute sécurité jusqu'à la livraison.</p>
             <p style="font-size:0.9rem;color:#6a8aaa;" id="successNotif">
@@ -641,7 +643,7 @@
     <!-- MODAL ERREUR -->
     <div class="modal" id="errorModal">
         <div class="modal-content">
-            <div class="icon">❌</div>
+            <div class="icon"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></div>
             <h2 id="errorTitle">Erreur de paiement</h2>
             <p id="errorMessage">Une erreur est survenue lors du paiement. Veuillez réessayer.</p>
             <button class="btn-modal" onclick="closeModal('errorModal')">
@@ -744,11 +746,11 @@
                     success_track: 'Suivre ma commande',
                     error_title: 'Erreur de paiement',
                     error_retry: 'Réessayer',
-                    error_empty: '❌ Aucune commande à payer',
-                    error_phone: '❌ Veuillez entrer un numéro de téléphone',
-                    error_email: '⚠️ Veuillez entrer une adresse email valide',
-                    success_payment: '✅ Paiement effectué avec succès !',
-                    redirect: '🔄 Redirection vers SINE.PAY...',
+                    error_empty: 'Aucune commande à payer',
+                    error_phone: 'Veuillez entrer un numéro de téléphone',
+                    error_email: 'Veuillez entrer une adresse email valide',
+                    success_payment: 'Paiement effectué avec succès !',
+                    redirect: 'Redirection vers SINE.PAY...',
                     login_required: 'Veuillez vous connecter pour effectuer un paiement'
                 },
                 en: {
@@ -785,11 +787,11 @@
                     success_track: 'Track my order',
                     error_title: 'Payment error',
                     error_retry: 'Try again',
-                    error_empty: '❌ No order to pay',
-                    error_phone: '❌ Please enter a phone number',
-                    error_email: '⚠️ Please enter a valid email address',
-                    success_payment: '✅ Payment successful!',
-                    redirect: '🔄 Redirecting to SINE.PAY...',
+                    error_empty: 'No order to pay',
+                    error_phone: 'Please enter a phone number',
+                    error_email: 'Please enter a valid email address',
+                    success_payment: 'Payment successful!',
+                    redirect: 'Redirecting to SINE.PAY...',
                     login_required: 'Please log in to make a payment'
                 },
                 es: {
@@ -826,11 +828,11 @@
                     success_track: 'Seguir mi pedido',
                     error_title: 'Error de pago',
                     error_retry: 'Reintentar',
-                    error_empty: '❌ No hay pedido para pagar',
-                    error_phone: '❌ Por favor ingresa un número de teléfono',
-                    error_email: '⚠️ Por favor ingresa un correo electrónico válido',
-                    success_payment: '✅ ¡Pago exitoso!',
-                    redirect: '🔄 Redirigiendo a SINE.PAY...',
+                    error_empty: 'No hay pedido para pagar',
+                    error_phone: 'Por favor ingresa un número de teléfono',
+                    error_email: 'Por favor ingresa un correo electrónico válido',
+                    success_payment: '¡Pago exitoso!',
+                    redirect: 'Redirigiendo a SINE.PAY...',
                     login_required: 'Por favor inicia sesión para realizar un pago'
                 },
                 ar: {
@@ -867,11 +869,11 @@
                     success_track: 'تتبع طلبي',
                     error_title: 'خطأ في الدفع',
                     error_retry: 'إعادة المحاولة',
-                    error_empty: '❌ لا يوجد طلب للدفع',
-                    error_phone: '❌ يرجى إدخال رقم هاتف',
-                    error_email: '⚠️ يرجى إدخال بريد إلكتروني صالح',
-                    success_payment: '✅ تم الدفع بنجاح!',
-                    redirect: '🔄 جارٍ التوجيه إلى SINE.PAY...',
+                    error_empty: 'لا يوجد طلب للدفع',
+                    error_phone: 'يرجى إدخال رقم هاتف',
+                    error_email: 'يرجى إدخال بريد إلكتروني صالح',
+                    success_payment: 'تم الدفع بنجاح!',
+                    redirect: 'جارٍ التوجيه إلى SINE.PAY...',
                     login_required: 'يرجى تسجيل الدخول لإجراء الدفع'
                 }
             };
@@ -1007,7 +1009,7 @@
                 const orderId = getOrderIdFromUrl();
 
                 if (!orderId) {
-                    showNotification('⚠️ Aucune commande à payer. Redirection...', 'warning');
+                    showNotification('Aucune commande à payer. Redirection...', 'warning');
                     setTimeout(() => { window.location.href = '/commande'; }, 1500);
                     return;
                 }
@@ -1037,7 +1039,7 @@
                     afficherResume(orderData);
                 } catch (error) {
                     console.error('Impossible de récupérer la commande:', error);
-                    showNotification('❌ Commande non trouvée', 'error');
+                    showNotification('Commande non trouvée', 'error');
                     document.getElementById('produitsList').innerHTML = `
                         <div style="text-align:center;padding:30px;color:#6a8aaa;">
                             <i class="fa-solid fa-exclamation-circle" style="font-size:2rem;"></i>
@@ -1132,7 +1134,7 @@
                                 <div class="icon"><i class="${meta.icon}" style="color:${meta.color};"></i></div>
                                 <div class="info">
                                     <div class="name">${meta.name}</div>
-                                    <div class="desc">${m.enabled ? meta.desc : '🔒 Indisponible'}</div>
+                                    <div class="desc">${m.enabled ? meta.desc : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> Indisponible'}</div>
                                 </div>
                                 <div class="check"><i class="fa-solid fa-check"></i></div>
                             </div>
@@ -1157,7 +1159,7 @@
                         updateFormFields(selectedMethod);
                     }
                 } catch (e) {
-                    document.getElementById('paymentMethods').innerHTML = '<div class="method">❌ Erreur de chargement des moyens de paiement.</div>';
+                    document.getElementById('paymentMethods').innerHTML = '<div class="method"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Erreur de chargement des moyens de paiement.</div>';
                 }
             }
 
@@ -1270,11 +1272,11 @@
 
                 updateFormFields('wave');
 
-                console.log('✅ SINE.PAY initialisé avec succès');
-                console.log('📊 Commission SINE.SHOP:', (COMMISSION_RATE * 100) + '%');
-                console.log('👤 Utilisateur:', userData?.email);
-                console.log('💱 Devise:', getDevise());
-                console.log('🌐 Langue:', getLangue());
+                console.log('SINE.PAY initialisé avec succès');
+                console.log('Commission SINE.SHOP:', (COMMISSION_RATE * 100) + '%');
+                console.log('Utilisateur:', userData?.email);
+                console.log('Devise:', getDevise());
+                console.log('Langue:', getLangue());
             });
 
         })();

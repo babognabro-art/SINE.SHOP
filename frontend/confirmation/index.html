@@ -291,6 +291,8 @@
         }
     </style>
     <link rel="stylesheet" href="/css/shared-header.css">
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -322,7 +324,7 @@
         <div class="confirmation-header-actions">
         </div>
 
-        <span class="icon success" id="iconConfirmation">✅</span>
+        <span class="icon success" id="iconConfirmation"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></span>
         <h1 id="titreConfirmation">Confirmation</h1>
         <p class="subtitle" id="sousTitreConfirmation">Votre demande a été enregistrée avec succès.</p>
 
@@ -337,13 +339,13 @@
         <div class="total-final" id="totalFinal">0 FCFA</div>
 
         <div class="btn-actions">
-            <button class="btn-payer btn-actions-full" id="btnPayer">💳 Procéder au paiement</button>
-            <button class="btn-precedent" id="btnPrecedent">⬅️ Précédent</button>
-            <button class="btn-suivant" id="btnSuivant">Suivant ➡️</button>
-            <button class="btn-annuler" id="btnAnnuler">🗑️ Annuler la commande</button>
-            <button class="btn-retour" id="btnRetour">← Retour à l'accueil</button>
-            <button class="btn-imprimer" id="btnImprimer">🖨 Imprimer</button>
-            <button class="btn-partager" id="btnPartager">📤 Partager</button>
+            <button class="btn-payer btn-actions-full" id="btnPayer"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-credit-card"></use></svg> Procéder au paiement</button>
+            <button class="btn-precedent" id="btnPrecedent"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg> Précédent</button>
+            <button class="btn-suivant" id="btnSuivant">Suivant <svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg></button>
+            <button class="btn-annuler" id="btnAnnuler"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> Annuler la commande</button>
+            <button class="btn-retour" id="btnRetour"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg> Retour à l'accueil</button>
+            <button class="btn-imprimer" id="btnImprimer"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-printer"></use></svg> Imprimer</button>
+            <button class="btn-partager" id="btnPartager"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Partager</button>
         </div>
 
         <div class="nav-info" id="navInfo">Page 1/1 • Sauvegardé automatiquement</div>
@@ -413,155 +415,155 @@
             // =====================================================
             const TRADUCTIONS = {
                 fr: {
-                    title: '✅ Confirmation',
+                    title: 'Confirmation',
                     subtitle: 'Votre demande a été enregistrée avec succès.',
-                    order_title: '📦 Commande confirmée !',
+                    order_title: 'Commande confirmée !',
                     order_subtitle: 'Votre commande a été enregistrée avec succès.',
-                    reservation_title: '📅 Réservation confirmée !',
+                    reservation_title: 'Réservation confirmée !',
                     reservation_subtitle: 'Votre réservation a été enregistrée avec succès.',
-                    error_title: '⚠️ Aucune confirmation trouvée',
+                    error_title: 'Aucune confirmation trouvée',
                     error_subtitle: 'Nous n\'avons pas pu retrouver les détails.',
                     ref: 'Référence',
                     date: 'Date',
                     type: 'Type',
-                    type_order: '📦 Commande',
-                    type_reservation: '📅 Réservation',
+                    type_order: 'Commande',
+                    type_reservation: 'Réservation',
                     client: 'Client',
                     phone: 'Téléphone',
                     email: 'Email',
                     address: 'Adresse',
-                    products: '📦 Produits',
-                    delivery: '🚚 Mode de livraison',
-                    poids: '⚖️ Poids total',
+                    products: 'Produits',
+                    delivery: 'Mode de livraison',
+                    poids: 'Poids total',
                     deposit: 'Acompte (30%)',
                     total: 'Total',
                     status: 'Statut',
                     not_found: 'Non trouvé',
-                    pay: '💳 Procéder au paiement',
-                    pay_deposit: '💳 Payer l\'acompte',
-                    back: '⬅️ Précédent',
-                    next: 'Suivant ➡️',
+                    pay: 'Procéder au paiement',
+                    pay_deposit: 'Payer l\'acompte',
+                    back: 'Précédent',
+                    next: 'Suivant ',
                     return_home: '← Retour à l\'accueil',
-                    print: '🖨 Imprimer',
-                    share: '📤 Partager',
-                    cancel: '🗑️ Annuler la commande',
-                    cancel_confirm: '⚠️ Voulez-vous vraiment annuler cette commande ?',
-                    cancel_success: '🗑️ Commande annulée avec succès',
-                    cancel_error: '❌ Erreur lors de l\'annulation',
+                    print: 'Imprimer',
+                    share: 'Partager',
+                    cancel: 'Annuler la commande',
+                    cancel_confirm: 'Voulez-vous vraiment annuler cette commande ?',
+                    cancel_success: 'Commande annulée avec succès',
+                    cancel_error: 'Erreur lors de l\'annulation',
                     page_info: 'Page 1/1 • Sauvegardé automatiquement • Devise: '
                 },
                 en: {
-                    title: '✅ Confirmation',
+                    title: 'Confirmation',
                     subtitle: 'Your request has been successfully recorded.',
-                    order_title: '📦 Order confirmed!',
+                    order_title: 'Order confirmed!',
                     order_subtitle: 'Your order has been successfully recorded.',
-                    reservation_title: '📅 Reservation confirmed!',
+                    reservation_title: 'Reservation confirmed!',
                     reservation_subtitle: 'Your reservation has been successfully recorded.',
-                    error_title: '⚠️ No confirmation found',
+                    error_title: 'No confirmation found',
                     error_subtitle: 'We could not find the details.',
                     ref: 'Reference',
                     date: 'Date',
                     type: 'Type',
-                    type_order: '📦 Order',
-                    type_reservation: '📅 Reservation',
+                    type_order: 'Order',
+                    type_reservation: 'Reservation',
                     client: 'Client',
                     phone: 'Phone',
                     email: 'Email',
                     address: 'Address',
-                    products: '📦 Products',
-                    delivery: '🚚 Delivery method',
-                    poids: '⚖️ Total weight',
+                    products: 'Products',
+                    delivery: 'Delivery method',
+                    poids: 'Total weight',
                     deposit: 'Deposit (30%)',
                     total: 'Total',
                     status: 'Status',
                     not_found: 'Not found',
-                    pay: '💳 Proceed to payment',
-                    pay_deposit: '💳 Pay the deposit',
-                    back: '⬅️ Previous',
-                    next: 'Next ➡️',
+                    pay: 'Proceed to payment',
+                    pay_deposit: 'Pay the deposit',
+                    back: 'Previous',
+                    next: 'Next ',
                     return_home: '← Back to home',
-                    print: '🖨 Print',
-                    share: '📤 Share',
-                    cancel: '🗑️ Cancel order',
-                    cancel_confirm: '⚠️ Are you sure you want to cancel this order?',
-                    cancel_success: '🗑️ Order cancelled successfully',
-                    cancel_error: '❌ Error cancelling order',
+                    print: 'Print',
+                    share: 'Share',
+                    cancel: 'Cancel order',
+                    cancel_confirm: 'Are you sure you want to cancel this order?',
+                    cancel_success: 'Order cancelled successfully',
+                    cancel_error: 'Error cancelling order',
                     page_info: 'Page 1/1 • Auto-saved • Currency: '
                 },
                 es: {
-                    title: '✅ Confirmación',
+                    title: 'Confirmación',
                     subtitle: 'Su solicitud ha sido registrada con éxito.',
-                    order_title: '📦 ¡Pedido confirmado!',
+                    order_title: '¡Pedido confirmado!',
                     order_subtitle: 'Su pedido ha sido registrado con éxito.',
-                    reservation_title: '📅 ¡Reserva confirmada!',
+                    reservation_title: '¡Reserva confirmada!',
                     reservation_subtitle: 'Su reserva ha sido registrada con éxito.',
-                    error_title: '⚠️ No se encontró confirmación',
+                    error_title: 'No se encontró confirmación',
                     error_subtitle: 'No pudimos encontrar los detalles.',
                     ref: 'Referencia',
                     date: 'Fecha',
                     type: 'Tipo',
-                    type_order: '📦 Pedido',
-                    type_reservation: '📅 Reserva',
+                    type_order: 'Pedido',
+                    type_reservation: 'Reserva',
                     client: 'Cliente',
                     phone: 'Teléfono',
                     email: 'Email',
                     address: 'Dirección',
-                    products: '📦 Productos',
-                    delivery: '🚚 Método de entrega',
-                    poids: '⚖️ Peso total',
+                    products: 'Productos',
+                    delivery: 'Método de entrega',
+                    poids: 'Peso total',
                     deposit: 'Depósito (30%)',
                     total: 'Total',
                     status: 'Estado',
                     not_found: 'No encontrado',
-                    pay: '💳 Proceder al pago',
-                    pay_deposit: '💳 Pagar el depósito',
-                    back: '⬅️ Anterior',
-                    next: 'Siguiente ➡️',
+                    pay: 'Proceder al pago',
+                    pay_deposit: 'Pagar el depósito',
+                    back: 'Anterior',
+                    next: 'Siguiente ',
                     return_home: '← Volver al inicio',
-                    print: '🖨 Imprimir',
-                    share: '📤 Compartir',
-                    cancel: '🗑️ Cancelar pedido',
-                    cancel_confirm: '⚠️ ¿Estás seguro de que quieres cancelar este pedido?',
-                    cancel_success: '🗑️ Pedido cancelado con éxito',
-                    cancel_error: '❌ Error al cancelar el pedido',
+                    print: 'Imprimir',
+                    share: 'Compartir',
+                    cancel: 'Cancelar pedido',
+                    cancel_confirm: '¿Estás seguro de que quieres cancelar este pedido?',
+                    cancel_success: 'Pedido cancelado con éxito',
+                    cancel_error: 'Error al cancelar el pedido',
                     page_info: 'Página 1/1 • Guardado automático • Moneda: '
                 },
                 ar: {
-                    title: '✅ التأكيد',
+                    title: 'التأكيد',
                     subtitle: 'تم تسجيل طلبك بنجاح.',
-                    order_title: '📦 تم تأكيد الطلب!',
+                    order_title: 'تم تأكيد الطلب!',
                     order_subtitle: 'تم تسجيل طلبك بنجاح.',
-                    reservation_title: '📅 تم تأكيد الحجز!',
+                    reservation_title: 'تم تأكيد الحجز!',
                     reservation_subtitle: 'تم تسجيل حجزك بنجاح.',
-                    error_title: '⚠️ لم يتم العثور على تأكيد',
+                    error_title: 'لم يتم العثور على تأكيد',
                     error_subtitle: 'لم نتمكن من العثور على التفاصيل.',
                     ref: 'المرجع',
                     date: 'التاريخ',
                     type: 'النوع',
-                    type_order: '📦 طلب',
-                    type_reservation: '📅 حجز',
+                    type_order: 'طلب',
+                    type_reservation: 'حجز',
                     client: 'العميل',
                     phone: 'الهاتف',
                     email: 'البريد الإلكتروني',
                     address: 'العنوان',
-                    products: '📦 المنتجات',
-                    delivery: '🚚 طريقة التوصيل',
-                    poids: '⚖️ الوزن الإجمالي',
+                    products: 'المنتجات',
+                    delivery: 'طريقة التوصيل',
+                    poids: 'الوزن الإجمالي',
                     deposit: 'الدفعة المقدمة (30%)',
                     total: 'المجموع',
                     status: 'الحالة',
                     not_found: 'غير موجود',
-                    pay: '💳 المتابعة إلى الدفع',
-                    pay_deposit: '💳 دفع العربون',
-                    back: '➡️ السابق',
-                    next: 'التالي ⬅️',
+                    pay: 'المتابعة إلى الدفع',
+                    pay_deposit: 'دفع العربون',
+                    back: 'السابق',
+                    next: 'التالي ',
                     return_home: '→ العودة إلى الرئيسية',
-                    print: '🖨 طباعة',
-                    share: '📤 مشاركة',
-                    cancel: '🗑️ إلغاء الطلب',
-                    cancel_confirm: '⚠️ هل تريد حقاً إلغاء هذا الطلب؟',
-                    cancel_success: '🗑️ تم إلغاء الطلب بنجاح',
-                    cancel_error: '❌ خطأ أثناء الإلغاء',
+                    print: 'طباعة',
+                    share: 'مشاركة',
+                    cancel: 'إلغاء الطلب',
+                    cancel_confirm: 'هل تريد حقاً إلغاء هذا الطلب؟',
+                    cancel_success: 'تم إلغاء الطلب بنجاح',
+                    cancel_error: 'خطأ أثناء الإلغاء',
                     page_info: 'صفحة 1/1 • حفظ تلقائي • العملة: '
                 }
             };
@@ -584,14 +586,14 @@
                 if (type === 'commande') {
                     document.getElementById('titreConfirmation').textContent = t('order_title');
                     document.getElementById('sousTitreConfirmation').textContent = t('order_subtitle');
-                    document.getElementById('iconConfirmation').textContent = '✅';
+                    document.getElementById('iconConfirmation').innerHTML = '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg>';
                     if (btnPayer) {
                         btnPayer.textContent = t('pay');
                     }
                 } else if (type === 'reservation') {
                     document.getElementById('titreConfirmation').textContent = t('reservation_title');
                     document.getElementById('sousTitreConfirmation').textContent = t('reservation_subtitle');
-                    document.getElementById('iconConfirmation').textContent = '📅';
+                    document.getElementById('iconConfirmation').innerHTML = '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg>';
                     if (btnPayer) {
                         btnPayer.textContent = t('pay_deposit');
                     }
@@ -775,12 +777,12 @@
                 if (type === 'commande') {
                     document.getElementById('titreConfirmation').textContent = t('order_title');
                     document.getElementById('sousTitreConfirmation').textContent = t('order_subtitle');
-                    document.getElementById('iconConfirmation').textContent = '✅';
+                    document.getElementById('iconConfirmation').innerHTML = '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg>';
                     btnPayer.textContent = t('pay');
                 } else {
                     document.getElementById('titreConfirmation').textContent = t('reservation_title');
                     document.getElementById('sousTitreConfirmation').textContent = t('reservation_subtitle');
-                    document.getElementById('iconConfirmation').textContent = '📅';
+                    document.getElementById('iconConfirmation').innerHTML = '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg>';
                     btnPayer.textContent = t('pay_deposit');
                 }
 
@@ -819,7 +821,7 @@
                         }).join('');
                         return `
                             <div style="margin-bottom:10px;">
-                                <div style="font-weight:600;font-size:0.82rem;color:#64748b;margin-bottom:4px;">🏪 ${nomVendeur} — ${order.orderNumber}</div>
+                                <div style="font-weight:600;font-size:0.82rem;color:#64748b;margin-bottom:4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> ${nomVendeur} — ${order.orderNumber}</div>
                                 ${lignesProduits}
                                 <div class="produit-item" style="border-top:1px dashed #e2e8f0;padding-top:4px;margin-top:2px;">
                                     <span style="font-size:0.78rem;color:#94a3b8;">Statut : ${order.status || 'En attente'}</span>
@@ -866,7 +868,7 @@
 
                     ${isGroupView && groupOrders.length > 1 ? `
                     <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:0.85rem;color:#1e40af;">
-                        📦 Votre achat est réparti en <strong>${groupOrders.length} commandes</strong> (${groupOrders.length} vendeurs différents) — chacune est suivie et livrée séparément.
+                        <svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Votre achat est réparti en <strong>${groupOrders.length} commandes</strong> (${groupOrders.length} vendeurs différents) — chacune est suivie et livrée séparément.
                     </div>
                     ` : ''}
 
@@ -912,7 +914,7 @@
             function afficherErreur() {
                 document.getElementById('titreConfirmation').textContent = t('error_title');
                 document.getElementById('sousTitreConfirmation').textContent = t('error_subtitle');
-                document.getElementById('iconConfirmation').textContent = '⚠️';
+                document.getElementById('iconConfirmation').innerHTML = '<svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg>';
                 document.getElementById('iconConfirmation').className = 'icon error';
                 detailsConfirmation.innerHTML = `
                     <div class="ligne">
@@ -1026,7 +1028,7 @@
             // =====================================================
             btnImprimer.addEventListener('click', function() {
                 window.print();
-                showNotification('🖨 Impression en cours...', 'info');
+                showNotification('Impression en cours...', 'info');
             });
 
             // =====================================================
@@ -1035,7 +1037,7 @@
             btnPartager.addEventListener('click', function() {
                 const url = window.location.href;
                 const text =
-                    `🧾 Confirmation ${confirmationType === 'commande' ? 'commande' : 'réservation'} ${orderId || ''}\nTotal: ${totalFinal.textContent}`;
+                    `Confirmation ${confirmationType === 'commande' ? 'commande' : 'réservation'} ${orderId || ''}\nTotal: ${totalFinal.textContent}`;
                 if (navigator.share) {
                     navigator.share({
                         title: 'Confirmation SINE.SHOP',
@@ -1044,9 +1046,9 @@
                     }).catch(() => {});
                 } else {
                     navigator.clipboard.writeText(url).then(() => {
-                        showNotification('📤 Lien copié dans le presse-papier', 'success');
+                        showNotification('Lien copié dans le presse-papier', 'success');
                     }).catch(() => {
-                        showNotification('📤 Copiez le lien : ' + url, 'info');
+                        showNotification('Copiez le lien : ' + url, 'info');
                     });
                 }
             });
@@ -1135,10 +1137,10 @@
                     t('page_info') + getDevise() + ' • ' + now;
             }, 30000);
 
-            console.log('✅ Confirmation SINE.SHOP initialisée');
-            console.log('📋 Type:', confirmationType);
-            console.log('💱 Devise:', getDevise());
-            console.log('📦 Données:', confirmationData);
+            console.log('Confirmation SINE.SHOP initialisée');
+            console.log('Type:', confirmationType);
+            console.log('Devise:', getDevise());
+            console.log('Données:', confirmationData);
 
         })();
     </script>

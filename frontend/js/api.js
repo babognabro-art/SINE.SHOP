@@ -220,7 +220,7 @@
         });
         
         // =========================================================
-        // ✅ FALLBACK : Si le nom est "Utilisateur" ou vide,
+        // FALLBACK : Si le nom est "Utilisateur" ou vide,
         // on l'extrait de l'email pour avoir un nom plus parlant
         // =========================================================
         if (data.user) {
@@ -242,7 +242,7 @@
                 const firstName = nameParts[0] || 'Client';
                 const lastName = nameParts.slice(1).join(' ') || '';
                 
-                // ✅ Sauvegarde le nom extrait dans le profil
+                // Sauvegarde le nom extrait dans le profil
                 try {
                     await apiCall('/users/me', {
                         method: 'PUT',
@@ -256,9 +256,9 @@
                     data.user.firstName = firstName;
                     data.user.lastName = lastName;
                     
-                    console.log(`📝 Nom extrait de l'email et sauvegardé: ${firstName} ${lastName}`);
+                    console.log(`Nom extrait de l'email et sauvegardé: ${firstName} ${lastName}`);
                 } catch (e) {
-                    console.warn('⚠️ Impossible de mettre à jour le nom:', e.message);
+                    console.warn('Impossible de mettre à jour le nom:', e.message);
                     // Continue quand même, le nom reste extrait localement
                     data.user.firstName = firstName;
                     data.user.lastName = lastName;

@@ -116,7 +116,7 @@
         tray.innerHTML = `
             <div class="cmp-tray-thumbs" id="cmpTrayThumbs"></div>
             <div class="cmp-tray-info"><span id="cmpTrayCount">0</span> produit(s) à comparer</div>
-            <button class="cmp-tray-btn" id="cmpTrayBtn">⚖ Comparer</button>
+            <button class="cmp-tray-btn" id="cmpTrayBtn"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> Comparer</button>
             <button class="cmp-tray-close" id="cmpTrayClose"><i class="fa-solid fa-xmark"></i></button>
         `;
         document.body.appendChild(tray);
@@ -127,7 +127,7 @@
         modal.innerHTML = `
             <div class="cmp-modal-content">
                 <button class="cmp-modal-close" id="cmpModalClose"><i class="fa-solid fa-xmark"></i></button>
-                <h2>⚖ Comparaison de produits</h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> Comparaison de produits</h2>
                 <div id="cmpModalBody"></div>
             </div>
         `;
@@ -171,7 +171,7 @@
         ).join('');
         const btn = document.getElementById('cmpTrayBtn');
         btn.disabled = items.length < 2;
-        btn.textContent = items.length < 2 ? '⚖ Ajoutez-en 1 autre' : `⚖ Comparer (${items.length})`;
+        btn.textContent = items.length < 2 ? 'Ajoutez-en 1 autre' : `Comparer (${items.length})`;
     }
 
     // Recommandation transparente : priorité aux avis réels (note pondérée
@@ -210,7 +210,7 @@
         const reco = computeRecommendation();
 
         body.innerHTML = `
-            <div class="cmp-reco">🏆 Recommandé : <strong>${reco.product.name || 'Produit'}</strong> — ${reco.reason}</div>
+            <div class="cmp-reco"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trophy"></use></svg> Recommandé : <strong>${reco.product.name || 'Produit'}</strong> — ${reco.reason}</div>
             <div class="cmp-grid">
                 ${items.map(p => {
                     const isReco = p._id === reco.product._id;
@@ -221,17 +221,17 @@
                     const vendeur = p.seller?.storeName || `${p.seller?.firstName || ''} ${p.seller?.lastName || ''}`.trim() || 'Vendeur';
                     return `
                         <div class="cmp-item ${isReco ? 'reco' : ''}">
-                            ${isReco ? '<div class="cmp-badge">🏆 Recommandé</div>' : ''}
+                            ${isReco ? '<div class="cmp-badge"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trophy"></use></svg> Recommandé</div>' : ''}
                             <button class="cmp-remove" onclick="window.ComparisonWidget.remove('${p._id}')"><i class="fa-solid fa-xmark"></i></button>
                             <img src="${image}" alt="${p.name || 'Produit'}" onerror="this.src='/images/produit.png'">
                             <h4>${p.name || 'Produit'}</h4>
                             <div class="cmp-price">${formatPrix(prix)}</div>
                             <div class="cmp-line"><span>Catégorie</span><span>${p.category?.name || '—'}</span></div>
                             <div class="cmp-line"><span>Stock</span><span class="${estDispo ? 'ok' : 'ko'}">${estDispo ? p.stock + ' dispo' : 'Rupture'}</span></div>
-                            <div class="cmp-line"><span>Avis</span><span>${p.numReviews > 0 ? '⭐ ' + (p.rating || 0).toFixed(1) + ' (' + p.numReviews + ')' : 'Aucun avis'}</span></div>
+                            <div class="cmp-line"><span>Avis</span><span>${p.numReviews > 0 ? '<svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> ' + (p.rating || 0).toFixed(1) + ' (' + p.numReviews + ')' : 'Aucun avis'}</span></div>
                             <div class="cmp-line"><span>Vendeur</span><span>${vendeur}</span></div>
                             ${p.brand ? `<div class="cmp-line"><span>Marque</span><span>${p.brand}</span></div>` : ''}
-                            <button class="cmp-add" onclick="window.ComparisonWidget.addToCart('${p._id}')">🛒 Ajouter au panier</button>
+                            <button class="cmp-add" onclick="window.ComparisonWidget.addToCart('${p._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter au panier</button>
                         </div>
                     `;
                 }).join('')}
@@ -285,7 +285,7 @@
         addToCart: async function(id) {
             try {
                 await window.SineAPI.addToCart(id, 1);
-                notify('🛒 Ajouté au panier', 'success');
+                notify('Ajouté au panier', 'success');
             } catch (e) {
                 notify(e.message || 'Erreur lors de l\'ajout au panier.', 'error');
             }

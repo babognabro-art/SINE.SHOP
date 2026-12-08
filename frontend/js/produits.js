@@ -43,23 +43,23 @@ const CONFIG = {
 // juste à associer une icône à un nom de catégorie connu.
 // =====================================================
 const CATEGORIES = {
-    'vetements': { nom: 'Vêtements', emoji: '👕', icon: 'fa-tshirt' },
-    'chaussures': { nom: 'Chaussures', emoji: '👟', icon: 'fa-shoe-prints' },
-    'montres': { nom: 'Montres', emoji: '⌚', icon: 'fa-clock' },
-    'sport': { nom: 'Sport', emoji: '⚽', icon: 'fa-futbol' },
-    'sineguy': { nom: 'SINEGUY', emoji: '💎', icon: 'fa-gem' },
-    'electronique': { nom: 'Électronique', emoji: '📱', icon: 'fa-mobile-screen' },
-    'maison': { nom: 'Maison', emoji: '🏠', icon: 'fa-house' },
-    'beaute': { nom: 'Beauté', emoji: '💄', icon: 'fa-spa' },
-    'alimentation': { nom: 'Alimentation', emoji: '🍎', icon: 'fa-apple-whole' },
-    'service': { nom: 'Service', emoji: '🛠️', icon: 'fa-tools' },
-    'auto': { nom: 'Automobile', emoji: '🚗', icon: 'fa-car' },
-    'immobilier': { nom: 'Immobilier', emoji: '🏢', icon: 'fa-building' },
-    'livres': { nom: 'Livres', emoji: '📚', icon: 'fa-book' },
-    'jeux': { nom: 'Jeux & Consoles', emoji: '🎮', icon: 'fa-gamepad' },
-    'billets': { nom: 'Billets', emoji: '🎟️', icon: 'fa-ticket' },
-    'formation': { nom: 'Formation', emoji: '🎓', icon: 'fa-graduation-cap' },
-    'abonnement': { nom: 'Abonnement', emoji: '📋', icon: 'fa-clipboard' }
+    'vetements': { nom: 'Vêtements', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-shirt"></use></svg>', icon: 'fa-tshirt' },
+    'chaussures': { nom: 'Chaussures', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-footprints"></use></svg>', icon: 'fa-shoe-prints' },
+    'montres': { nom: 'Montres', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-watch"></use></svg>', icon: 'fa-clock' },
+    'sport': { nom: 'Sport', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-volleyball"></use></svg>', icon: 'fa-futbol' },
+    'sineguy': { nom: 'SINEGUY', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-gem"></use></svg>', icon: 'fa-gem' },
+    'electronique': { nom: 'Électronique', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg>', icon: 'fa-mobile-screen' },
+    'maison': { nom: 'Maison', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-house"></use></svg>', icon: 'fa-house' },
+    'beaute': { nom: 'Beauté', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-sparkles"></use></svg>', icon: 'fa-spa' },
+    'alimentation': { nom: 'Alimentation', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-apple"></use></svg>', icon: 'fa-apple-whole' },
+    'service': { nom: 'Service', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-wrench"></use></svg>', icon: 'fa-tools' },
+    'auto': { nom: 'Automobile', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-car"></use></svg>', icon: 'fa-car' },
+    'immobilier': { nom: 'Immobilier', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-building-2"></use></svg>', icon: 'fa-building' },
+    'livres': { nom: 'Livres', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-book-open"></use></svg>', icon: 'fa-book' },
+    'jeux': { nom: 'Jeux & Consoles', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-gamepad-2"></use></svg>', icon: 'fa-gamepad' },
+    'billets': { nom: 'Billets', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-ticket"></use></svg>', icon: 'fa-ticket' },
+    'formation': { nom: 'Formation', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-graduation-cap"></use></svg>', icon: 'fa-graduation-cap' },
+    'abonnement': { nom: 'Abonnement', emoji: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg>', icon: 'fa-clipboard' }
 };
 
 // =====================================================
@@ -211,7 +211,7 @@ function formatPrix(montant, devise = null) {
 // =====================================================
 const TRADUCTIONS = {
     fr: {
-        en_stock: '✅ En stock', rupture: '❌ Rupture', ajouter_panier: 'Ajouter au panier',
+        en_stock: 'En stock', rupture: 'Rupture', ajouter_panier: 'Ajouter au panier',
         voir: 'Voir', favoris: 'Favoris', commander: 'Commander', total: 'Total',
         sous_total: 'Sous-total', livraison: 'Livraison', livraison_gratuite: 'Livraison gratuite',
         paiement: 'Paiement', confirmation: 'Confirmation', suivi: 'Suivi', annuler: 'Annuler',
@@ -224,7 +224,7 @@ const TRADUCTIONS = {
         disponible: 'Disponible', indisponible: 'Indisponible', promotion: 'Promotion', nouveau: 'Nouveau'
     },
     en: {
-        en_stock: '✅ In stock', rupture: '❌ Out of stock', ajouter_panier: 'Add to cart',
+        en_stock: 'In stock', rupture: 'Out of stock', ajouter_panier: 'Add to cart',
         voir: 'View', favoris: 'Favorites', commander: 'Order', total: 'Total',
         sous_total: 'Subtotal', livraison: 'Delivery', livraison_gratuite: 'Free delivery',
         paiement: 'Payment', confirmation: 'Confirmation', suivi: 'Tracking', annuler: 'Cancel',
@@ -237,7 +237,7 @@ const TRADUCTIONS = {
         disponible: 'Available', indisponible: 'Unavailable', promotion: 'Promotion', nouveau: 'New'
     },
     es: {
-        en_stock: '✅ En stock', rupture: '❌ Agotado', ajouter_panier: 'Añadir al carrito',
+        en_stock: 'En stock', rupture: 'Agotado', ajouter_panier: 'Añadir al carrito',
         voir: 'Ver', favoris: 'Favoritos', commander: 'Pedir', total: 'Total',
         sous_total: 'Subtotal', livraison: 'Entrega', livraison_gratuite: 'Entrega gratuita',
         paiement: 'Pago', confirmation: 'Confirmación', suivi: 'Seguimiento', annuler: 'Cancelar',
@@ -269,7 +269,7 @@ function traduction(key) {
 function showNotification(message, type = 'info', duration = 4000) {
     const notif = document.getElementById('notificationToast') || document.getElementById('notification');
     if (!notif) {
-        console.log('🔔', message);
+        console.log('', message);
         return;
     }
     notif.textContent = message;
@@ -349,10 +349,10 @@ async function ajouterAuPanier(productId, quantite = 1) {
     try {
         await API.addToCart(productId, quantite);
         panier = await API.getPanier();
-        showNotification('🛒 Produit ajouté au panier', 'success');
+        showNotification('Produit ajouté au panier', 'success');
         return true;
     } catch (error) {
-        showNotification('❌ ' + (error.message || 'Erreur lors de l\'ajout au panier.'), 'error');
+        showNotification('' + (error.message || 'Erreur lors de l\'ajout au panier.'), 'error');
         return false;
     }
 }
@@ -363,7 +363,7 @@ async function retirerDuPanier(productId) {
         panier = await API.getPanier();
         return true;
     } catch (error) {
-        showNotification('❌ ' + (error.message || 'Erreur lors du retrait du panier.'), 'error');
+        showNotification('' + (error.message || 'Erreur lors du retrait du panier.'), 'error');
         return false;
     }
 }
@@ -374,7 +374,7 @@ async function viderPanier() {
         panier = await API.getPanier();
         return true;
     } catch (error) {
-        showNotification('❌ ' + (error.message || 'Erreur lors du vidage du panier.'), 'error');
+        showNotification('' + (error.message || 'Erreur lors du vidage du panier.'), 'error');
         return false;
     }
 }
@@ -394,15 +394,15 @@ async function toggleFavori(productId) {
     try {
         if (isFavori(productId)) {
             await API.removeFavori(productId);
-            showNotification('❤️ Retiré des favoris', 'warning');
+            showNotification('Retiré des favoris', 'warning');
         } else {
             await API.toggleFavori(productId);
-            showNotification('❤️ Ajouté aux favoris', 'success');
+            showNotification('Ajouté aux favoris', 'success');
         }
         favoris = await API.getFavoris();
         return true;
     } catch (error) {
-        showNotification('❌ ' + (error.message || 'Erreur favoris.'), 'error');
+        showNotification('' + (error.message || 'Erreur favoris.'), 'error');
         return false;
     }
 }
@@ -415,10 +415,10 @@ async function creerCommande(commandeData) {
         const commande = await API.createCommande(commandeData);
         commandes.unshift(commande);
         panier = await API.getPanier();
-        showNotification('✅ Commande créée avec succès', 'success');
+        showNotification('Commande créée avec succès', 'success');
         return commande;
     } catch (error) {
-        showNotification('❌ Erreur lors de la création de la commande : ' + error.message, 'error');
+        showNotification('Erreur lors de la création de la commande : ' + error.message, 'error');
         throw error;
     }
 }
@@ -448,10 +448,10 @@ async function creerReservation(reservationData) {
     try {
         const reservation = await API.createReservation(reservationData);
         reservations.unshift(reservation);
-        showNotification('✅ Réservation créée avec succès', 'success');
+        showNotification('Réservation créée avec succès', 'success');
         return reservation;
     } catch (error) {
-        showNotification('❌ Erreur lors de la création de la réservation : ' + error.message, 'error');
+        showNotification('Erreur lors de la création de la réservation : ' + error.message, 'error');
         throw error;
     }
 }
@@ -462,10 +462,10 @@ async function creerReservation(reservationData) {
 async function initierPaiement(paymentData) {
     try {
         const result = await API.initiatePayment(paymentData);
-        showNotification('💳 Paiement initié avec succès', 'success');
+        showNotification('Paiement initié avec succès', 'success');
         return result;
     } catch (error) {
-        showNotification('❌ Erreur lors de l\'initiation du paiement : ' + error.message, 'error');
+        showNotification('Erreur lors de l\'initiation du paiement : ' + error.message, 'error');
         throw error;
     }
 }
@@ -500,7 +500,7 @@ function calculerFraisLivraison(poidsTotal, devise = 'XOF') {
 // =====================================================
 async function initialiserMoteur() {
     if (!window.SineAPI) {
-        console.error('❌ produits.js nécessite js/config.js et js/api.js, chargés avant lui.');
+        console.error('produits.js nécessite js/config.js et js/api.js, chargés avant lui.');
         return false;
     }
 
@@ -521,13 +521,13 @@ async function initialiserMoteur() {
         panier = results[2].status === 'fulfilled' ? results[2].value : null;
         commandes = results[3].status === 'fulfilled' ? results[3].value : [];
 
-        console.log('✅ Moteur SINE.SHOP v' + CONFIG.VERSION + ' initialisé (branché sur le vrai backend)');
-        console.log('📦 Produits:', produits.length, '❤️ Favoris:', favoris.length,
-            '🛒 Panier:', getPanierNombreItems(), '📋 Commandes:', commandes.length);
+        console.log('Moteur SINE.SHOP v' + CONFIG.VERSION + ' initialisé (branché sur le vrai backend)');
+        console.log('Produits:', produits.length, 'Favoris:', favoris.length,
+            'Panier:', getPanierNombreItems(), 'Commandes:', commandes.length);
 
         return true;
     } catch (error) {
-        console.error('❌ Erreur initialisation moteur:', error);
+        console.error('Erreur initialisation moteur:', error);
         return false;
     }
 }

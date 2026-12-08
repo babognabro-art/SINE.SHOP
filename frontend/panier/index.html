@@ -555,6 +555,8 @@
             .panier-table .product-cell .info .vendor { font-size: 0.65rem; }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -586,7 +588,7 @@
                 <i class="fa-solid fa-arrow-left"></i> Précédent
             </a>
             <a href="/commande" class="btn-next">
-                Suivant ➡️
+                Suivant <svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg>
             </a>
         </div>
     </header>
@@ -596,7 +598,7 @@
     <!-- ===================================================== -->
     <main class="panier-container">
 
-        <h1 class="page-title" id="pageTitle">🛒 Mon panier</h1>
+        <h1 class="page-title" id="pageTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Mon panier</h1>
         <p class="page-subtitle" id="pageSubtitle">Vérifiez vos articles avant de passer votre commande.</p>
 
         <!-- OUTILS -->
@@ -630,7 +632,7 @@
                 </tbody>
             </table>
             <div id="panierVide" class="empty-state" style="display:none;">
-                <span class="icon">🛒</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg></span>
                 <h3>Votre panier est vide</h3>
                 <p>Explorez nos collections et trouvez vos produits préférés.</p>
                 <a href="/collections">Découvrir la collection</a>
@@ -640,7 +642,7 @@
         <!-- RÉCAPITULATIF -->
         <div class="panier-summary">
             <div class="summary-card">
-                <h3>📋 Récapitulatif</h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> Récapitulatif</h3>
                 <div class="ligne">
                     <span>Sous-total</span>
                     <span class="valeur" id="sousTotal">0 FCFA</span>
@@ -664,7 +666,7 @@
             </div>
 
             <div class="summary-card">
-                <h3>🚀 Action</h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-rocket"></use></svg> Action</h3>
                 <div class="actions">
                     <button class="btn-commander" id="btnCommander">
                         <i class="fa-solid fa-check"></i> Passer la commande
@@ -695,7 +697,7 @@
     <!-- MODAL D'ÉDITION DES VARIANTES -->
     <div class="variantes-overlay" id="variantesOverlay">
         <div class="variantes-modal">
-            <h3>✏️ Modifier les options</h3>
+            <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> Modifier les options</h3>
             <p class="sous-titre" id="variantesProduitNom"></p>
             <div id="variantesChampsContainer"></div>
             <div class="actions">
@@ -760,7 +762,7 @@
             // =====================================================
             const TRADUCTIONS = {
                 fr: {
-                    title: '🛒 Mon panier',
+                    title: 'Mon panier',
                     subtitle: 'Vérifiez vos articles avant de passer votre commande.',
                     empty_title: 'Votre panier est vide',
                     empty_text: 'Explorez nos collections et trouvez vos produits préférés.',
@@ -783,7 +785,7 @@
                     delivery_available: 'Livraison disponible'
                 },
                 en: {
-                    title: '🛒 My cart',
+                    title: 'My cart',
                     subtitle: 'Check your items before ordering.',
                     empty_title: 'Your cart is empty',
                     empty_text: 'Explore our collections and find your favorite products.',
@@ -806,7 +808,7 @@
                     delivery_available: 'Delivery available'
                 },
                 es: {
-                    title: '🛒 Mi carrito',
+                    title: 'Mi carrito',
                     subtitle: 'Revisa tus artículos antes de pedir.',
                     empty_title: 'Tu carrito está vacío',
                     empty_text: 'Explora nuestras colecciones y encuentra tus productos favoritos.',
@@ -829,7 +831,7 @@
                     delivery_available: 'Entrega disponible'
                 },
                 ar: {
-                    title: '🛒 سلتي',
+                    title: 'سلتي',
                     subtitle: 'تحقق من منتجاتك قبل إتمام الطلب.',
                     empty_title: 'سلتك فارغة',
                     empty_text: 'استكشف مجموعاتنا واعثر على منتجاتك المفضلة.',
@@ -913,7 +915,7 @@
                         for (const item of items) {
                             if (item.productId) await window.SineAPI.addToCart(item.productId, item.quantity || 1);
                         }
-                        showNotification(`🛒 ${items.length} produit(s) ajouté(s) depuis la proposition du vendeur.`, 'success');
+                        showNotification(`${items.length} produit(s) ajouté(s) depuis la proposition du vendeur.`, 'success');
                     } catch (e) {
                         console.error('Erreur proposition panier:', e);
                     }
@@ -991,7 +993,7 @@
                                     <img src="${image}" alt="${produit.name || 'Produit'}" onerror="this.src='/images/produit.png'">
                                     <div class="info">
                                         <div class="name">${produit.name || 'Produit'}</div>
-                                        <div class="vendor">🏪 ${vendeurNom}</div>
+                                        <div class="vendor"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> ${vendeurNom}</div>
                                         ${attrsResume ? `<div class="variantes-resume">${attrsResume}</div>` : ''}
                                         <button type="button" class="btn-modifier-variantes" onclick="window.ouvrirEditionVariantes('${produit._id}')">
                                             <i class="fa-solid fa-pen"></i> Modifier
@@ -1041,9 +1043,9 @@
                     const data = await window.SineAPI.getCart();
                     cartData = data.cart;
                     afficherPanier();
-                    showNotification('🔄 Panier mis à jour', 'info');
+                    showNotification('Panier mis à jour', 'info');
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors de la mise à jour.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors de la mise à jour.'), 'error');
                 }
             };
 
@@ -1056,9 +1058,9 @@
                     const data = await window.SineAPI.getCart();
                     cartData = data.cart;
                     afficherPanier();
-                    showNotification('🗑️ Article retiré du panier', 'warning');
+                    showNotification('Article retiré du panier', 'warning');
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors du retrait.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors du retrait.'), 'error');
                 }
             };
 
@@ -1074,7 +1076,7 @@
             window.ouvrirEditionVariantes = function(productId) {
                 const item = (cartData?.items || []).find(i => (i.product?._id || i.product) === productId);
                 if (!item) {
-                    showNotification('❌ Article introuvable dans le panier.', 'error');
+                    showNotification('Article introuvable dans le panier.', 'error');
                     return;
                 }
 
@@ -1141,9 +1143,9 @@
 
                     document.getElementById('variantesOverlay').classList.remove('active');
                     variantesProductIdActif = null;
-                    showNotification('✅ Options mises à jour', 'success');
+                    showNotification('Options mises à jour', 'success');
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors de la mise à jour.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors de la mise à jour.'), 'error');
                 } finally {
                     btn.disabled = false;
                 }
@@ -1163,9 +1165,9 @@
                         const data = await window.SineAPI.getCart();
                         cartData = data.cart;
                         afficherPanier();
-                        showNotification('🗑️ Panier vidé', 'warning');
+                        showNotification('Panier vidé', 'warning');
                     } catch (e) {
-                        showNotification('❌ ' + (e.message || 'Erreur lors du vidage.'), 'error');
+                        showNotification('' + (e.message || 'Erreur lors du vidage.'), 'error');
                     }
                 }
             });
@@ -1175,7 +1177,7 @@
             // =====================================================
             document.getElementById('btnMettreAJour').addEventListener('click', function() {
                 afficherPanier();
-                showNotification('🔄 Panier mis à jour', 'success');
+                showNotification('Panier mis à jour', 'success');
             });
 
             // =====================================================
@@ -1183,7 +1185,7 @@
             // =====================================================
             document.getElementById('btnCommander').addEventListener('click', async function() {
                 if (!cartData?.items?.length) {
-                    showNotification('🛒 Votre panier est vide', 'warning');
+                    showNotification('Votre panier est vide', 'warning');
                     return;
                 }
 
@@ -1206,13 +1208,13 @@
                     // L'ancien code lisait commande._id (toujours undefined) et envoyait
                     // /confirmation?id=undefined, cassant toute la suite du parcours.
                     showNotification(resultat.orders?.length > 1
-                        ? `✅ Commande créée avec succès ! Répartie en ${resultat.orders.length} commandes (${resultat.orders.length} vendeurs différents).`
-                        : '✅ Commande créée avec succès !', 'success');
+                        ? `Commande créée avec succès ! Répartie en ${resultat.orders.length} commandes (${resultat.orders.length} vendeurs différents).`
+                        : 'Commande créée avec succès !', 'success');
                     setTimeout(() => {
                         window.location.href = '/confirmation?group=' + resultat.orderGroup + '&type=commande';
                     }, 1000);
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur lors de la commande.'), 'error');
+                    showNotification('' + (e.message || 'Erreur lors de la commande.'), 'error');
                     btn.disabled = false;
                 }
             });
@@ -1225,7 +1227,7 @@
                 // porte sur UN seul produit avec des dates de début/fin — pas sur un
                 // panier multi-articles. Cette action n'a donc pas d'équivalent réel
                 // depuis cette page ; la réservation se fait produit par produit.
-                showNotification('📅 La réservation se fait produit par produit, pas depuis le panier pour l\'instant.', 'warning');
+                showNotification('La réservation se fait produit par produit, pas depuis le panier pour l\'instant.', 'warning');
             });
 
             // =====================================================
@@ -1241,12 +1243,12 @@
             document.getElementById('btnAppliquerPromo').addEventListener('click', function() {
                 const code = document.getElementById('codePromo').value.trim();
                 if (!code) {
-                    showNotification('📝 Veuillez entrer un code promo', 'warning');
+                    showNotification('Veuillez entrer un code promo', 'warning');
                     return;
                 }
                 // NB: il n'existe pas encore de système de codes promo côté backend —
                 // pas de simulation de réduction ici tant que ce n'est pas réel.
-                showNotification('🚧 Les codes promo arrivent bientôt.', 'warning');
+                showNotification('Les codes promo arrivent bientôt.', 'warning');
             });
 
             // =====================================================
@@ -1258,8 +1260,8 @@
                 document.documentElement.lang = lang;
                 document.getElementById('pageTitle').textContent = t('title');
                 document.getElementById('pageSubtitle').textContent = t('subtitle');
-                document.getElementById('btnViderPanier').textContent = '🗑️ ' + t('clear');
-                document.getElementById('btnMettreAJour').textContent = '🔄 ' + t('update');
+                document.getElementById('btnViderPanier').textContent = '' + t('clear');
+                document.getElementById('btnMettreAJour').textContent = '' + t('update');
                 document.getElementById('btnCommander').innerHTML = '<i class="fa-solid fa-check"></i> ' + t('order');
                 document.getElementById('btnReserver').innerHTML = '<i class="fa-regular fa-calendar-plus"></i> ' + t(
                 'reserve');
@@ -1365,8 +1367,8 @@
                 chargerPanier();
             }, 30000);
 
-            console.log('✅ Panier SINE.SHOP chargé');
-            console.log('🛒 Articles:', cartData?.items?.length || 0);
+            console.log('Panier SINE.SHOP chargé');
+            console.log('Articles:', cartData?.items?.length || 0);
 
         })();
     </script>

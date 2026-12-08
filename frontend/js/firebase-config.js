@@ -40,7 +40,7 @@ const firebaseConfig = {
   measurementId: "G-2K3K8VXS5S"
 };
 
-// ✅ CORRECTIF : Vérifier si Firebase est déjà initialisé
+// CORRECTIF : Vérifier si Firebase est déjà initialisé
 function getFirebaseApp() {
   if (getApps().length === 0) {
     return initializeApp(firebaseConfig);

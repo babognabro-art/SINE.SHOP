@@ -701,6 +701,8 @@
             transform: translateY(0);
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -708,13 +710,13 @@
     <!-- BANNIÈRE "OUVRIR DANS L'APPLI" (façon Alibaba) -->
     <!-- ===================================================== -->
     <div id="appOpenBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999998;background:linear-gradient(135deg,#1f6fe0,#0a2a44);color:#fff;padding:10px 14px;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,0.25);">
-        <span style="font-size:1.6rem;">💙</span>
+        <span style="font-size:1.6rem;"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg></span>
         <div style="flex:1;">
             <div style="font-weight:700;font-size:0.85rem;">SINE.SH♡P</div>
             <div style="font-size:0.72rem;opacity:0.85;">Profitez d'une meilleure expérience dans l'appli</div>
         </div>
         <button id="btnOpenApp" style="background:#fff;color:#1f6fe0;font-weight:700;font-size:0.8rem;padding:7px 16px;border-radius:20px;white-space:nowrap;">Ouvrir</button>
-        <button id="btnCloseAppBanner" style="background:none;color:rgba(255,255,255,0.7);font-size:1.1rem;padding:0 4px;">✕</button>
+        <button id="btnCloseAppBanner" style="background:none;color:rgba(255,255,255,0.7);font-size:1.1rem;padding:0 4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
     </div>
 
     <!-- ===================================================== -->
@@ -807,22 +809,22 @@
         </div>
         <div class="features-grid">
             <div class="feature-card">
-                <span class="icon">🛒</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg></span>
                 <h3>Achat sécurisé</h3>
                 <p>Payez après réception et vérification de votre commande.</p>
             </div>
             <div class="feature-card">
-                <span class="icon">🚚</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span>
                 <h3>Livraison rapide</h3>
                 <p>Suivez votre colis en temps réel jusqu'à votre porte.</p>
             </div>
             <div class="feature-card">
-                <span class="icon">💬</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg></span>
                 <h3>Assistance 24/7</h3>
                 <p>Notre assistant IA est disponible à tout moment pour vous aider.</p>
             </div>
             <div class="feature-card">
-                <span class="icon">🤝</span>
+                <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-handshake"></use></svg></span>
                 <h3>Confiance totale</h3>
                 <p>Transactions sécurisées et médiation en cas de litige.</p>
             </div>
@@ -837,15 +839,15 @@
         <div class="app-review-backdrop" data-app-review-close></div>
         <section class="app-review-card" role="dialog" aria-modal="true" aria-labelledby="appReviewTitle">
             <button class="app-review-close" type="button" data-app-review-close aria-label="Fermer">×</button>
-            <div class="app-review-icon">★</div>
+            <div class="app-review-icon"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></div>
             <h2 id="appReviewTitle">Votre avis compte</h2>
             <p>Après quelques utilisations, dites-nous comment vous trouvez SINE.SHOP.</p>
             <div class="app-review-stars" id="appReviewStars" role="radiogroup" aria-label="Note de l'application">
-                <button type="button" data-rating="1" aria-label="1 étoile">★</button>
-                <button type="button" data-rating="2" aria-label="2 étoiles">★</button>
-                <button type="button" data-rating="3" aria-label="3 étoiles">★</button>
-                <button type="button" data-rating="4" aria-label="4 étoiles">★</button>
-                <button type="button" data-rating="5" aria-label="5 étoiles">★</button>
+                <button type="button" data-rating="1" aria-label="1 étoile"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></button>
+                <button type="button" data-rating="2" aria-label="2 étoiles"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></button>
+                <button type="button" data-rating="3" aria-label="3 étoiles"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></button>
+                <button type="button" data-rating="4" aria-label="4 étoiles"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></button>
+                <button type="button" data-rating="5" aria-label="5 étoiles"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></button>
             </div>
             <div class="app-review-selected" id="appReviewSelected">Choisissez une note</div>
             <textarea id="appReviewComment" maxlength="1000" placeholder="Votre commentaire (facultatif)"></textarea>
@@ -1059,7 +1061,7 @@
                         localStorage.setItem('isLoggedIn', 'false');
                     }
                 }).catch(function(err) {
-                    console.warn('⚠️ Vérification de session impossible (backend injoignable) :', err.message);
+                    console.warn('Vérification de session impossible (backend injoignable) :', err.message);
                 });
             }
 
@@ -1234,7 +1236,7 @@
                 setTimeout(open, 2500);
             })();
 
-            console.log('✅ SINE.SHOP Accueil - Session gérée, étoiles filantes actives');
+            console.log('SINE.SHOP Accueil - Session gérée, étoiles filantes actives');
         })();
     </script>
 

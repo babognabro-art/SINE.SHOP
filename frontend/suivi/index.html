@@ -756,6 +756,8 @@
             .timeline-grid { grid-template-columns: 1fr 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -777,10 +779,10 @@
                 <i class="fa-solid fa-arrow-left"></i> <span id="backLabel">Retour à mon espace</span>
             </a>
             <select class="lang-select" id="langSelect">
-                <option value="fr">🇫🇷 FR</option>
-                <option value="en">🇬🇧 EN</option>
-                <option value="es">🇪🇸 ES</option>
-                <option value="ar">🇸🇦 AR</option>
+                <option value="fr">FR</option>
+                <option value="en">EN</option>
+                <option value="es">ES</option>
+                <option value="ar">AR</option>
             </select>
         </div>
     </header>
@@ -800,7 +802,7 @@
             <!-- EN-TÊTE -->
             <div class="suivi-header-card">
                 <div>
-                    <h1 id="suiviTitle">📦 Suivi de commande</h1>
+                    <h1 id="suiviTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Suivi de commande</h1>
                     <div class="ref">
                         <span id="refLabel">Référence :</span> <strong id="refCommande">#CMD-001</strong>
                     </div>
@@ -814,8 +816,8 @@
 
             <!-- GRANDE SCÈNE ILLUSTRÉE -->
             <div class="journey-scene time-day level-1" id="journeyScene">
-                <span class="scene-caption" id="sceneCaption">🛣️ Autoroute</span>
-                <div class="scene-celestial" id="sceneCelestial">☀️</div>
+                <span class="scene-caption" id="sceneCaption"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-route"></use></svg> Autoroute</span>
+                <div class="scene-celestial" id="sceneCelestial"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-sun"></use></svg></div>
                 <div class="scene-stars" id="sceneStars"></div>
                 <div class="scene-weather" id="sceneWeather"></div>
                 <div class="scene-layer scene-hills level-1" id="sceneHillsGreen"></div>
@@ -851,25 +853,25 @@
             <div class="timeline-grid" id="timelineGrid">
                 <div class="timeline-step" data-step="pending">
                     <span class="step-check"><i class="fa-solid fa-check"></i></span>
-                    <span class="icon">📝</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-square-pen"></use></svg></span>
                     <div class="label" id="step1_label">Commande créée</div>
                     <div class="time" id="timePending">-</div>
                 </div>
                 <div class="timeline-step" data-step="confirmed">
                     <span class="step-check"><i class="fa-solid fa-check"></i></span>
-                    <span class="icon">✅</span>
+                    <span class="icon"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></span>
                     <div class="label" id="step2_label">Confirmée</div>
                     <div class="time" id="timeConfirmed">-</div>
                 </div>
                 <div class="timeline-step" data-step="processing">
                     <span class="step-check"><i class="fa-solid fa-check"></i></span>
-                    <span class="icon">📦</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>
                     <div class="label" id="step3_label">En préparation</div>
                     <div class="time" id="timeProcessing">-</div>
                 </div>
                 <div class="timeline-step" data-step="shipped">
                     <span class="step-check"><i class="fa-solid fa-check"></i></span>
-                    <span class="icon">🚚</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></span>
                     <div class="label" id="step4_label">Expédiée</div>
                     <div class="time" id="timeShipped">-</div>
                     <div class="delivery-animation">
@@ -880,7 +882,7 @@
                 </div>
                 <div class="timeline-step" data-step="delivered">
                     <span class="step-check"><i class="fa-solid fa-check"></i></span>
-                    <span class="icon">🏠</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-house"></use></svg></span>
                     <div class="label" id="step5_label">Livrée</div>
                     <div class="time" id="timeDelivered">-</div>
                 </div>
@@ -889,7 +891,7 @@
             <!-- BANNIÈRE CONTACT LIVREUR -->
             <div class="contact-livreur-banner" id="contactLivreurBanner" style="display:none;">
                 <div class="info">
-                    <div class="avatar" id="livreurAvatar">🚚</div>
+                    <div class="avatar" id="livreurAvatar"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></div>
                     <div>
                         <div class="name" id="livreurName">Livreur</div>
                         <div class="sub" id="livreurInfo">En route vers vous</div>
@@ -918,7 +920,7 @@
             <!-- DÉTAILS -->
             <div class="details-grid">
                 <div class="detail-card">
-                    <h3 id="infoTitle">📋 Informations</h3>
+                    <h3 id="infoTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> Informations</h3>
                     <div class="ligne">
                         <span id="dateLabel">Date de commande</span>
                         <span class="valeur" id="dateCommande">-</span>
@@ -942,7 +944,7 @@
                 </div>
 
                 <div class="detail-card">
-                    <h3 id="deliveryTitle">📍 Livraison</h3>
+                    <h3 id="deliveryTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg> Livraison</h3>
                     <div class="ligne">
                         <span id="addressLabel">Adresse</span>
                         <span class="valeur" id="adresseLivraison">-</span>
@@ -968,14 +970,14 @@
 
             <!-- PRODUITS -->
             <div class="detail-card" style="margin-bottom:30px;">
-                <h3 id="productsTitle">🛒 Produits commandés</h3>
+                <h3 id="productsTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Produits commandés</h3>
                 <div id="produitsList"></div>
             </div>
 
             <!-- CARTE -->
             <div class="map-container" id="mapContainer">
                 <div class="map-placeholder">
-                    <span class="icon">🗺️</span>
+                    <span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map"></use></svg></span>
                     <p id="mapText">Suivi en temps réel disponible</p>
                     <p style="font-size:0.8rem;color:#94a3b8;" id="mapSubtext">Position du livreur mise à jour automatiquement</p>
                 </div>
@@ -983,7 +985,7 @@
 
             <!-- HISTORIQUE -->
             <div class="detail-card" style="margin-bottom:30px;">
-                <h3 id="historyTitle">📜 Historique</h3>
+                <h3 id="historyTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scroll-text"></use></svg> Historique</h3>
                 <div class="historique-list" id="historiqueList"></div>
             </div>
 
@@ -1069,7 +1071,7 @@
             const TRADUCTIONS = {
                 fr: {
                     loading: 'Chargement du suivi...',
-                    suivi_title: '📦 Suivi de commande',
+                    suivi_title: 'Suivi de commande',
                     ref_label: 'Référence :',
                     back_label: 'Retour à mon espace',
                     status_pending: 'En attente',
@@ -1083,25 +1085,25 @@
                     step3: 'En préparation',
                     step4: 'Expédiée',
                     step5: 'Livrée',
-                    info_title: '📋 Informations',
+                    info_title: 'Informations',
                     date_label: 'Date de commande',
                     status_label2: 'Statut',
                     payment_label: 'Mode de paiement',
                     total_label: 'Total',
                     weight_label: 'Poids total',
-                    delivery_title: '📍 Livraison',
+                    delivery_title: 'Livraison',
                     address_label: 'Adresse',
                     driver_label: 'Livreur',
                     phone_label2: 'Téléphone',
                     estimation_label: 'Estimation',
                     tracking_label: 'Suivi',
-                    products_title: '🛒 Produits commandés',
+                    products_title: 'Produits commandés',
                     map_text: 'Suivi en temps réel disponible',
                     map_subtext: 'Position du livreur mise à jour automatiquement',
                     online_label: 'Suivi en direct',
                     last_update_label: 'Dernière mise à jour :',
                     progress_label: 'Progression :',
-                    history_title: '📜 Historique',
+                    history_title: 'Historique',
                     refresh_label: 'Rafraîchir',
                     contact_seller_label: 'Contacter le vendeur',
                     share_label: 'Partager le suivi',
@@ -1126,15 +1128,15 @@
                     order_shipped_desc: 'Votre commande est en route vers vous',
                     order_delivered: 'Livrée',
                     order_delivered_desc: 'Votre commande a été livrée avec succès',
-                    no_order: '❌ Aucune commande à suivre',
+                    no_order: 'Aucune commande à suivre',
                     cancel_confirm: 'Êtes-vous sûr de vouloir annuler cette commande ?',
-                    cancel_success: '✅ Commande annulée avec succès',
-                    cancel_error: '❌ Impossible d\'annuler la commande',
-                    refresh_success: '🔄 Rafraîchissement en cours...'
+                    cancel_success: 'Commande annulée avec succès',
+                    cancel_error: 'Impossible d\'annuler la commande',
+                    refresh_success: 'Rafraîchissement en cours...'
                 },
                 en: {
                     loading: 'Loading tracking...',
-                    suivi_title: '📦 Order tracking',
+                    suivi_title: 'Order tracking',
                     ref_label: 'Reference:',
                     back_label: 'Back to my space',
                     status_pending: 'Pending',
@@ -1148,25 +1150,25 @@
                     step3: 'Processing',
                     step4: 'Shipped',
                     step5: 'Delivered',
-                    info_title: '📋 Information',
+                    info_title: 'Information',
                     date_label: 'Order date',
                     status_label2: 'Status',
                     payment_label: 'Payment method',
                     total_label: 'Total',
                     weight_label: 'Total weight',
-                    delivery_title: '📍 Delivery',
+                    delivery_title: 'Delivery',
                     address_label: 'Address',
                     driver_label: 'Driver',
                     phone_label2: 'Phone',
                     estimation_label: 'Estimation',
                     tracking_label: 'Tracking',
-                    products_title: '🛒 Ordered products',
+                    products_title: 'Ordered products',
                     map_text: 'Real-time tracking available',
                     map_subtext: 'Driver position updated automatically',
                     online_label: 'Live tracking',
                     last_update_label: 'Last update:',
                     progress_label: 'Progress:',
-                    history_title: '📜 History',
+                    history_title: 'History',
                     refresh_label: 'Refresh',
                     contact_seller_label: 'Contact seller',
                     share_label: 'Share tracking',
@@ -1191,15 +1193,15 @@
                     order_shipped_desc: 'Your order is on its way',
                     order_delivered: 'Delivered',
                     order_delivered_desc: 'Your order has been successfully delivered',
-                    no_order: '❌ No order to track',
+                    no_order: 'No order to track',
                     cancel_confirm: 'Are you sure you want to cancel this order?',
-                    cancel_success: '✅ Order cancelled successfully',
-                    cancel_error: '❌ Unable to cancel order',
-                    refresh_success: '🔄 Refreshing...'
+                    cancel_success: 'Order cancelled successfully',
+                    cancel_error: 'Unable to cancel order',
+                    refresh_success: 'Refreshing...'
                 },
                 es: {
                     loading: 'Cargando seguimiento...',
-                    suivi_title: '📦 Seguimiento de pedido',
+                    suivi_title: 'Seguimiento de pedido',
                     ref_label: 'Referencia:',
                     back_label: 'Volver a mi espacio',
                     status_pending: 'Pendiente',
@@ -1213,25 +1215,25 @@
                     step3: 'Preparando',
                     step4: 'Enviado',
                     step5: 'Entregado',
-                    info_title: '📋 Información',
+                    info_title: 'Información',
                     date_label: 'Fecha del pedido',
                     status_label2: 'Estado',
                     payment_label: 'Método de pago',
                     total_label: 'Total',
                     weight_label: 'Peso total',
-                    delivery_title: '📍 Entrega',
+                    delivery_title: 'Entrega',
                     address_label: 'Dirección',
                     driver_label: 'Repartidor',
                     phone_label2: 'Teléfono',
                     estimation_label: 'Estimación',
                     tracking_label: 'Seguimiento',
-                    products_title: '🛒 Productos pedidos',
+                    products_title: 'Productos pedidos',
                     map_text: 'Seguimiento en tiempo real disponible',
                     map_subtext: 'Posición del repartidor actualizada automáticamente',
                     online_label: 'Seguimiento en directo',
                     last_update_label: 'Última actualización:',
                     progress_label: 'Progreso:',
-                    history_title: '📜 Historial',
+                    history_title: 'Historial',
                     refresh_label: 'Actualizar',
                     contact_seller_label: 'Contactar vendedor',
                     share_label: 'Compartir seguimiento',
@@ -1256,15 +1258,15 @@
                     order_shipped_desc: 'Tu pedido está en camino',
                     order_delivered: 'Entregado',
                     order_delivered_desc: 'Tu pedido ha sido entregado con éxito',
-                    no_order: '❌ No hay pedido para seguir',
+                    no_order: 'No hay pedido para seguir',
                     cancel_confirm: '¿Estás seguro de que quieres cancelar este pedido?',
-                    cancel_success: '✅ Pedido cancelado con éxito',
-                    cancel_error: '❌ No se pudo cancelar el pedido',
-                    refresh_success: '🔄 Actualizando...'
+                    cancel_success: 'Pedido cancelado con éxito',
+                    cancel_error: 'No se pudo cancelar el pedido',
+                    refresh_success: 'Actualizando...'
                 },
                 ar: {
                     loading: 'جارٍ تحميل التتبع...',
-                    suivi_title: '📦 تتبع الطلب',
+                    suivi_title: 'تتبع الطلب',
                     ref_label: 'المرجع:',
                     back_label: 'العودة إلى مساحتي',
                     status_pending: 'قيد الانتظار',
@@ -1278,25 +1280,25 @@
                     step3: 'قيد التحضير',
                     step4: 'تم الشحن',
                     step5: 'تم التوصيل',
-                    info_title: '📋 المعلومات',
+                    info_title: 'المعلومات',
                     date_label: 'تاريخ الطلب',
                     status_label2: 'الحالة',
                     payment_label: 'طريقة الدفع',
                     total_label: 'المجموع',
                     weight_label: 'الوزن الإجمالي',
-                    delivery_title: '📍 التوصيل',
+                    delivery_title: 'التوصيل',
                     address_label: 'العنوان',
                     driver_label: 'الموصّل',
                     phone_label2: 'الهاتف',
                     estimation_label: 'الوقت المقدر',
                     tracking_label: 'رقم التتبع',
-                    products_title: '🛒 المنتجات المطلوبة',
+                    products_title: 'المنتجات المطلوبة',
                     map_text: 'التتبع المباشر متاح',
                     map_subtext: 'يتم تحديث موقع الموصّل تلقائياً',
                     online_label: 'تتبع مباشر',
                     last_update_label: 'آخر تحديث:',
                     progress_label: 'التقدم:',
-                    history_title: '📜 السجل',
+                    history_title: 'السجل',
                     refresh_label: 'تحديث',
                     contact_seller_label: 'التواصل مع البائع',
                     share_label: 'مشاركة التتبع',
@@ -1321,11 +1323,11 @@
                     order_shipped_desc: 'طلبك في طريقه إليك',
                     order_delivered: 'تم التوصيل',
                     order_delivered_desc: 'تم توصيل طلبك بنجاح',
-                    no_order: '❌ لا يوجد طلب للتتبع',
+                    no_order: 'لا يوجد طلب للتتبع',
                     cancel_confirm: 'هل أنت متأكد من رغبتك في إلغاء هذا الطلب؟',
-                    cancel_success: '✅ تم إلغاء الطلب بنجاح',
-                    cancel_error: '❌ تعذّر إلغاء الطلب',
-                    refresh_success: '🔄 جارٍ التحديث...'
+                    cancel_success: 'تم إلغاء الطلب بنجاح',
+                    cancel_error: 'تعذّر إلغاء الطلب',
+                    refresh_success: 'جارٍ التحديث...'
                 }
             };
 
@@ -1529,7 +1531,7 @@
                     startRealtimeUpdates(orderId);
                 } catch (error) {
                     console.error('Impossible de récupérer le suivi:', error);
-                    showNotification('❌ ' + (error.message || 'Commande introuvable'), 'error');
+                    showNotification('' + (error.message || 'Commande introuvable'), 'error');
                     document.getElementById('refCommande').textContent = '#INTROUVABLE';
                 }
 
@@ -1649,7 +1651,7 @@
                     banner.style.display = 'flex';
                     document.getElementById('livreurName').textContent = livreurName;
                     document.getElementById('livreurInfo').textContent = status === 'shipped' ? t('en_route') : (status ===
-                        'delivered' ? '✅ Livraison terminée' : 'En attente de prise en charge');
+                        'delivered' ? 'Livraison terminée' : 'En attente de prise en charge');
 
                     const statusEl = document.getElementById('livreurStatus');
                     const isOnline = livreur.isOnline !== false;
@@ -1670,7 +1672,7 @@
                         if (diff > 0) {
                             document.getElementById('arrivalTime').textContent = t('arriving_soon', { time: diff });
                         } else {
-                            document.getElementById('arrivalTime').textContent = '🚀 Arrivée imminente';
+                            document.getElementById('arrivalTime').textContent = 'Arrivée imminente';
                         }
                     } else {
                         arrivalEl.style.display = 'none';
@@ -1682,7 +1684,7 @@
                         avatarEl.innerHTML =
                             `<img src="${livreur.profilePicture}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
                     } else {
-                        avatarEl.textContent = '🚚';
+                        avatarEl.innerHTML = '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg>';
                     }
 
                     currentLivreurId = livreur.id;
@@ -1865,7 +1867,7 @@
 
                 scene.classList.toggle('time-day', timeOfDay === 'day');
                 scene.classList.toggle('time-night', timeOfDay === 'night');
-                document.getElementById('sceneCelestial').textContent = timeOfDay === 'day' ? '☀️' : '🌙';
+                document.getElementById('sceneCelestial').innerHTML = timeOfDay === 'day' ? '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-sun"></use></svg>' : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-moon"></use></svg>';
 
                 if (!sceneInitialized) {
                     const starsEl = document.getElementById('sceneStars');
@@ -1883,7 +1885,7 @@
                     startTrafficLightCycle();
 
                     const pedestrians = document.getElementById('scenePedestrians');
-                    const figures = ['🚶', '🚶‍♀️', '🚶‍♂️'];
+                    const figures = ['<svg class="si" aria-hidden="true"><use href="/icons.svg#i-footprints"></use></svg>', '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-footprints"></use></svg>', '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-footprints"></use></svg>'];
                     pedestrians.innerHTML = figures.map((f, i) =>
                         `<span class="scene-pedestrian" style="animation-duration:${8 + i * 2}s;animation-delay:${i * 3}s;">${f}</span>`
                     ).join('');
@@ -1905,7 +1907,7 @@
                     let html = '';
                     for (let i = 0; i < 22; i++) {
                         html +=
-                            `<div class="snowflake" style="left:${Math.random() * 100}%;animation-duration:${3 + Math.random() * 2}s;animation-delay:${(Math.random() * 2).toFixed(2)}s;">❄</div>`;
+                            `<div class="snowflake" style="left:${Math.random() * 100}%;animation-duration:${3 + Math.random() * 2}s;animation-delay:${(Math.random() * 2).toFixed(2)}s;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-snowflake"></use></svg></div>`;
                     }
                     weatherEl.innerHTML = html;
                 } else {
@@ -1917,10 +1919,10 @@
                 document.getElementById('sceneHillsOrange').style.display = (level === 3) ? 'block' : 'none';
 
                 const captions = {
-                    1: '🛣️ Sur l\'autoroute',
-                    2: '🌉 Pont Alassane Ouattara — Abidjan',
-                    3: '🌴 Paysage brésilien',
-                    4: '🏘️ Arrivée dans le quartier',
+                    1: 'Sur l\'autoroute',
+                    2: 'Pont Alassane Ouattara — Abidjan',
+                    3: 'Paysage brésilien',
+                    4: 'Arrivée dans le quartier',
                 };
                 document.getElementById('sceneCaption').textContent = captions[level] || captions[1];
 
@@ -1989,7 +1991,7 @@
 
                     const icon = L.divIcon({
                         className: '',
-                        html: '<div class="leaflet-marker-livreur">🚚</div>',
+                        html: '<div class="leaflet-marker-livreur"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg></div>',
                         iconSize: [40, 40],
                         iconAnchor: [20, 20],
                     });
@@ -2014,7 +2016,7 @@
                         const fresh = await window.SineAPI.trackOrder(orderId);
                         suiviData = fresh;
                         afficherSuivi(fresh);
-                        showNotification(`📦 Mise à jour en direct : ${getStatusLabel(fresh.order.status).label}`,
+                        showNotification(`Mise à jour en direct : ${getStatusLabel(fresh.order.status).label}`,
                         'success');
                     } catch (e) { /* silencieux */ }
                 });
@@ -2038,7 +2040,7 @@
                         if (data.order?.status !== suiviData?.order?.status) {
                             suiviData = data;
                             afficherSuivi(data);
-                            showNotification(`📦 Mise à jour : ${getStatusLabel(data.order.status).label}`, 'success');
+                            showNotification(`Mise à jour : ${getStatusLabel(data.order.status).label}`, 'success');
                         }
                     } catch (error) {
                         // Silencieux en cas d'erreur réseau
@@ -2056,7 +2058,7 @@
                 const whatsapp = banner.dataset.livreurWhatsapp;
 
                 if (!livreurId) {
-                    showNotification('❌ Aucun livreur assigné à cette commande', 'error');
+                    showNotification('Aucun livreur assigné à cette commande', 'error');
                     return;
                 }
 
@@ -2069,14 +2071,14 @@
                             const clean = whatsapp.replace(/[\s()+-]/g, '');
                             window.open(`https://wa.me/${clean}`, '_blank');
                         } else {
-                            showNotification('❌ Numéro WhatsApp non disponible', 'error');
+                            showNotification('Numéro WhatsApp non disponible', 'error');
                         }
                         break;
                     case 'phone':
                         if (phone) {
                             window.location.href = `tel:${phone.replace(/\s/g, '')}`;
                         } else {
-                            showNotification('❌ Numéro de téléphone non disponible', 'error');
+                            showNotification('Numéro de téléphone non disponible', 'error');
                         }
                         break;
                     case 'sine-call':
@@ -2094,7 +2096,7 @@
             function contacterVendeur() {
                 const sellerId = suiviData?.order?.sellerId;
                 if (!sellerId) {
-                    showNotification('❌ Aucun vendeur associé à cette commande', 'error');
+                    showNotification('Aucun vendeur associé à cette commande', 'error');
                     return;
                 }
                 window.location.href = `/client?section=messages&to=${sellerId}`;
@@ -2105,7 +2107,7 @@
             // =========================================================
             async function annulerCommande() {
                 if (!currentOrderId) {
-                    showNotification('❌ Aucune commande à annuler', 'error');
+                    showNotification('Aucune commande à annuler', 'error');
                     return;
                 }
 
@@ -2135,9 +2137,9 @@
                     }).catch(() => {});
                 } else {
                     navigator.clipboard.writeText(url).then(() => {
-                        showNotification('📋 Lien copié !', 'success');
+                        showNotification('Lien copié !', 'success');
                     }).catch(() => {
-                        showNotification('🔗 ' + url, 'info');
+                        showNotification('' + url, 'info');
                     });
                 }
             }
@@ -2163,7 +2165,7 @@
                 localStorage.setItem('sineUser', JSON.stringify(user));
                 appliquerLangue();
                 if (suiviData) afficherSuivi(suiviData);
-                showNotification('🌐 Langue: ' + lang.toUpperCase(), 'info');
+                showNotification('Langue: ' + lang.toUpperCase(), 'info');
             });
 
             // =========================================================
@@ -2203,9 +2205,9 @@
                     setTimeout(chargerSuivi, 500);
                 }
 
-                console.log('✅ SINE.SHOP Suivi initialisé avec succès');
-                console.log('💱 Devise:', getDevise());
-                console.log('🌐 Langue:', getLangue());
+                console.log('SINE.SHOP Suivi initialisé avec succès');
+                console.log('Devise:', getDevise());
+                console.log('Langue:', getLangue());
             });
 
         })();

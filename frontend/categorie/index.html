@@ -242,6 +242,8 @@
             .cat-card .cat-actions button { font-size: 0.68rem; padding: 7px; }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -267,16 +269,16 @@
 
     <!-- BANDEAU CATÉGORIE -->
     <section class="cat-hero">
-        <div class="cat-icon" id="catIcon">📦</div>
+        <div class="cat-icon" id="catIcon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></div>
         <h1 id="catTitle">Catégorie</h1>
         <p id="catDescription">Découvrez notre sélection.</p>
         <span class="cat-count" id="catCount">0 produit(s)</span>
     </section>
 
     <div class="cat-utility">
-        <button id="btnFavoris">❤️ Favoris <span class="badge" id="badgeFavoris">0</span></button>
-        <button id="btnPanier">🛒 Panier <span class="badge" id="badgePanier">0</span></button>
-        <button id="btnProfil">👤 Profil</button>
+        <button id="btnFavoris"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Favoris <span class="badge" id="badgeFavoris">0</span></button>
+        <button id="btnPanier"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Panier <span class="badge" id="badgePanier">0</span></button>
+        <button id="btnProfil"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> Profil</button>
     </div>
 
     <!-- FILTRES -->
@@ -295,13 +297,13 @@
 
     <!-- GRILLE PRODUITS -->
     <section class="cat-grid" id="catGrid">
-        <div class="cat-empty"><span class="icon">📦</span>Chargement...</div>
+        <div class="cat-empty"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>Chargement...</div>
     </section>
 
     <!-- MODAL PRODUIT -->
     <div class="cat-modal" id="catModal">
         <div class="cat-modal-content">
-            <span class="cat-modal-close" id="catModalClose">✕</span>
+            <span class="cat-modal-close" id="catModalClose"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>
             <div id="catModalContent"></div>
         </div>
     </div>
@@ -468,7 +470,7 @@
 
             function afficherProduits() {
                 if (produitsFiltres.length === 0) {
-                    grid.innerHTML = '<div class="cat-empty"><span class="icon">📦</span>Aucun produit dans cette catégorie pour le moment</div>';
+                    grid.innerHTML = '<div class="cat-empty"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>Aucun produit dans cette catégorie pour le moment</div>';
                     return;
                 }
                 grid.style.gridTemplateColumns = `repeat(auto-fill, minmax(${densiteGrille(produitsFiltres.length)}px, 1fr))`;
@@ -508,18 +510,18 @@
                                     <span class="now">${formatPrix(prixAffiche)}</span>
                                     ${enPromo ? `<span class="old">${formatPrix(p.price)}</span>` : ''}
                                 </div>
-                                <div class="cat-stock ${estDispo ? 'in' : 'out'}">${estDispo ? '✔ En stock' : '✕ Rupture'}</div>
+                                <div class="cat-stock ${estDispo ? 'in' : 'out'}">${estDispo ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> En stock' : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg> Rupture'}</div>
                                 <div class="cat-vendor">
                                     <img src="${vendeurPhoto}" alt="" onclick="window.voirVendeurCat('${p.seller?._id || ''}')" onerror="this.src='/images/profil.png'">
                                     <span onclick="window.voirVendeurCat('${p.seller?._id || ''}')">${vendeur}</span>
                                 </div>
                             </div>
                             <div class="cat-actions">
-                                <button class="btn-add" onclick="window.ajouterAuPanierCat('${id}')">🛒 Ajouter</button>
-                                <button class="btn-ghost" onclick="window.reserverProduitCat('${id}')">📅 Réserver</button>
-                                <button class="btn-ghost" onclick="window.voirProduitCat('${id}')">👁 Aperçu</button>
-                                <button class="btn-ghost ${enComparaison ? 'active' : ''}" onclick="window.ajouterComparaisonCat('${id}')">⚖ Comparer</button>
-                                <button class="btn-ghost" onclick="window.ouvrirAvisCat('${id}')">⭐ Avis</button>
+                                <button class="btn-add" onclick="window.ajouterAuPanierCat('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter</button>
+                                <button class="btn-ghost" onclick="window.reserverProduitCat('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver</button>
+                                <button class="btn-ghost" onclick="window.voirProduitCat('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> Aperçu</button>
+                                <button class="btn-ghost ${enComparaison ? 'active' : ''}" onclick="window.ajouterComparaisonCat('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> Comparer</button>
+                                <button class="btn-ghost" onclick="window.ouvrirAvisCat('${id}')"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> Avis</button>
                             </div>
                         </div>
                     `;
@@ -538,7 +540,7 @@
                 const estFavori = favoris.some(f => (f.product?._id || f.product) === id);
 
                 let thumbs = images.map(img => `<img src="${img}" onclick="window.showCatModalImage('${img}')" onerror="this.src='/images/produit.png'">`).join('');
-                thumbs += videos.map(v => `<div class="thumb-video" onclick="window.showCatModalVideo('${v}')"><video src="${v}" muted preload="metadata" playsinline loop onerror="this.closest('.media-scroll')?.classList.add('has-broken-media');this.style.display='none'" class="media-video"></video><span class="play">▶</span></div>`).join('');
+                thumbs += videos.map(v => `<div class="thumb-video" onclick="window.showCatModalVideo('${v}')"><video src="${v}" muted preload="metadata" playsinline loop onerror="this.closest('.media-scroll')?.classList.add('has-broken-media');this.style.display='none'" class="media-video"></video><span class="play"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg></span></div>`).join('');
 
                 modalContent.innerHTML = `
                     <div class="cat-modal-product">
@@ -560,10 +562,10 @@
                                 ${p.weight ? `<div><strong>Poids</strong><br>${p.weight} kg</div>` : ''}
                             </div>
                             <div class="modal-actions">
-                                <button class="btn-add" onclick="window.ajouterAuPanierCat('${id}');fermerCatModal();">🛒 Ajouter au panier</button>
-                                <button class="btn-ghost" onclick="window.reserverProduitCat('${id}');fermerCatModal();">📅 Réserver</button>
-                                <button class="btn-ghost full" onclick="window.toggleFavoriCat('${id}');fermerCatModal();">${estFavori ? '❤️ Retirer des favoris' : '🤍 Ajouter aux favoris'}</button>
-                                <button class="btn-ghost full" onclick="window.ouvrirAvisCat('${id}')">⭐ Laisser un avis</button>
+                                <button class="btn-add" onclick="window.ajouterAuPanierCat('${id}');fermerCatModal();"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter au panier</button>
+                                <button class="btn-ghost" onclick="window.reserverProduitCat('${id}');fermerCatModal();"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver</button>
+                                <button class="btn-ghost full" onclick="window.toggleFavoriCat('${id}');fermerCatModal();">${estFavori ? '<svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Retirer des favoris' : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Ajouter aux favoris'}</button>
+                                <button class="btn-ghost full" onclick="window.ouvrirAvisCat('${id}')"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> Laisser un avis</button>
                             </div>
                         </div>
                     </div>
@@ -598,10 +600,10 @@
                     const estFavori = favoris.some(f => (f.product?._id || f.product) === id);
                     if (estFavori) {
                         await window.SineAPI.removeFavorite(id);
-                        showToast('❤️ Retiré des favoris', 'warning');
+                        showToast('Retiré des favoris', 'warning');
                     } else {
                         await window.SineAPI.toggleFavorite(id);
-                        showToast('❤️ Ajouté aux favoris', 'success');
+                        showToast('Ajouté aux favoris', 'success');
                     }
                     const data = await window.SineAPI.getFavorites();
                     favoris = Array.isArray(data) ? data : (data?.favorites || []);
@@ -620,7 +622,7 @@
                     const data = await window.SineAPI.getCart();
                     panier = data.cart;
                     mettreAJourCompteurs();
-                    showToast('🛒 Ajouté au panier', 'success');
+                    showToast('Ajouté au panier', 'success');
                 } catch (e) {
                     showToast(e.message || 'Erreur lors de l\'ajout au panier.', 'error');
                 }
@@ -641,7 +643,7 @@
                         startDate: startDate.toISOString(), endDate: endDate.toISOString(),
                         totalPrice: p.discountedPrice || p.price || 0,
                     });
-                    showToast('📅 Réservation effectuée ! Vous avez 7 jours pour finaliser.', 'success');
+                    showToast('Réservation effectuée ! Vous avez 7 jours pour finaliser.', 'success');
                     setTimeout(() => { window.location.href = '/confirmation?id=' + reservation._id + '&type=reservation'; }, 1000);
                 } catch (e) {
                     showToast(e.message || 'Erreur lors de la réservation.', 'error');
@@ -660,7 +662,7 @@
                 const commentaire = prompt('Votre commentaire (optionnel) :', '');
                 try {
                     await window.SineAPI.addReview(id, numNote, commentaire || '');
-                    showToast('✅ Avis envoyé, merci !', 'success');
+                    showToast('Avis envoyé, merci !', 'success');
                 } catch (e) {
                     showToast(e.message || 'Erreur lors de l\'envoi de l\'avis.', 'error');
                 }
@@ -673,7 +675,7 @@
                 try {
                     const result = await window.SineAPI.toggleComparison(id);
                     comparaisonIds = (result.comparisonList || []).map(cid => cid.toString ? cid.toString() : cid);
-                    showToast(result.added ? '⚖ Produit ajouté à la comparaison' : '⚖ Produit retiré de la comparaison', result.added ? 'success' : 'warning');
+                    showToast(result.added ? 'Produit ajouté à la comparaison' : 'Produit retiré de la comparaison', result.added ? 'success' : 'warning');
                     afficherProduits();
                     if (window.ComparisonWidget) window.ComparisonWidget.refresh();
                 } catch (e) {
@@ -701,7 +703,7 @@
             });
 
             init();
-            console.log('✅ Page Catégorie dynamique SINE.SHOP chargée');
+            console.log('Page Catégorie dynamique SINE.SHOP chargée');
         })();
     </script>
 

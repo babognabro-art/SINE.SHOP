@@ -804,6 +804,8 @@
             50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(239,68,68,0.12); }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
     <!-- ========================================================= -->
@@ -857,10 +859,10 @@
             <i class="fa-solid fa-headset"></i> Support <span class="count" id="contextSupportCount">0</span>
         </div>
         <div class="context-item" id="contextMemory" title="Ce que je sais de vous">
-            <i class="fa-solid fa-brain"></i> Mémoire <span class="count success" id="contextMemoryCount">🧠</span>
+            <i class="fa-solid fa-brain"></i> Mémoire <span class="count success" id="contextMemoryCount"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-brain"></use></svg></span>
         </div>
         <div style="margin-left:auto;font-size:0.7rem;color:var(--text-secondary);">
-            <span id="contextTime">⏱️ Actif</span>
+            <span id="contextTime"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-timer"></use></svg> Actif</span>
         </div>
     </div>
 
@@ -869,7 +871,7 @@
     <!-- ========================================================= -->
     <div id="memoryIndicator">
         <i class="fa-solid fa-brain"></i> 
-        <span id="memoryText">🧠 Assistant connecté</span>
+        <span id="memoryText"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-brain"></use></svg> Assistant connecté</span>
         · <span id="memoryTopics">0 sujets appris</span>
         · <span id="memorySince">Première interaction</span>
     </div>
@@ -886,7 +888,7 @@
                 <button id="btnArchiveAll">Archiver tout</button>
             </div>
             <div class="search-conv">
-                <input type="text" id="searchHistory" placeholder="🔍 Rechercher une conversation...">
+                <input type="text" id="searchHistory" placeholder="Rechercher une conversation...">
             </div>
             <div id="conversationList" class="conversation-list">
                 <!-- Généré dynamiquement -->
@@ -908,7 +910,7 @@
                     <img id="chatAvatar" src="/images/logo.png.png" alt="AI" onerror="this.src='/images/logo.png.png'">
                     <div class="chat-user-info">
                         <div class="name" id="chatName">AI-SINE.SHOP</div>
-                        <div class="status" id="chatStatus"><span id="chatStatusText">🧠 Prêt à vous aider</span></div>
+                        <div class="status" id="chatStatus"><span id="chatStatusText"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-brain"></use></svg> Prêt à vous aider</span></div>
                     </div>
                 </div>
                 <div class="chat-actions">
@@ -934,7 +936,7 @@
                         <label for="fileInput" title="Joindre un fichier"><i class="fa-solid fa-paperclip"></i></label>
                         <input type="file" id="fileInput" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.rtf,.txt,.md">
                         <button id="btnVoiceRecord" type="button" title="Enregistrer un vocal"><i class="fa-solid fa-microphone"></i></button>
-                        <button id="btnEmoji" type="button" title="Émojis"><i class="fa-regular fa-face-smile"></i></button>
+                        <button id="btnEmoji" type="button" title="Émojis" hidden><i class="fa-regular fa-face-smile"></i></button>
                         <button id="btnSuggestAction" type="button" title="Suggestions proactives"><i class="fa-regular fa-lightbulb"></i></button>
                     </div>
                     <textarea id="messageInput" rows="1" placeholder="Écrivez votre message... (Shift+Enter pour nouvelle ligne)"></textarea>
@@ -1015,7 +1017,7 @@
     <div id="emojiPanel" class="emoji-panel">
         <div class="emoji-toolbar">
             <input id="emojiSearch" class="emoji-search" placeholder="Rechercher...">
-            <button id="emojiClose" style="background:none;border:none;font-size:1.2rem;color:var(--text-secondary);">✕</button>
+            <button id="emojiClose" style="background:none;border:none;font-size:1.2rem;color:var(--text-secondary);"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
         </div>
         <div id="emojiTabs" class="emoji-tabs"></div>
         <div id="emojiGrid" class="emoji-grid"></div>
@@ -1135,7 +1137,7 @@
                 { id: 'kb101', cat: 'vendeur', kw: ['modifier', 'produit', 'fiche'], q: 'Comment modifier une fiche produit ?', a: 'Depuis Section Produits, cliquez sur le produit concerné puis "Modifier". Notez qu\'un produit déjà réservé ou commandé ne peut pas être modifié tant que la transaction n\'est pas terminée.' },
                 { id: 'kb102', cat: 'vendeur', kw: ['supprimer', 'produit'], q: 'Comment supprimer un produit ?', a: 'Depuis la fiche produit dans votre espace, cliquez sur "Supprimer". Un produit réservé ou en commande active ne peut pas être supprimé.' },
                 { id: 'kb103', cat: 'vendeur', kw: ['photos', 'vidéos', 'combien'], q: 'Combien de photos/vidéos puis-je ajouter par produit ?', a: 'Vous pouvez ajouter plusieurs photos et une vidéo par produit pour donner un maximum de visibilité à vos articles.' },
-                { id: 'kb104', cat: 'vendeur', kw: ['catégorie', 'personnalisée', 'créer'], q: 'Puis-je créer ma propre catégorie ?', a: 'Oui, si aucune catégorie existante ne correspond, utilisez le bouton "➕" à côté du sélecteur de catégorie pour en créer une.' },
+                { id: 'kb104', cat: 'vendeur', kw: ['catégorie', 'personnalisée', 'créer'], q: 'Puis-je créer ma propre catégorie ?', a: 'Oui, si aucune catégorie existante ne correspond, utilisez le bouton "" à côté du sélecteur de catégorie pour en créer une.' },
                 { id: 'kb105', cat: 'vendeur', kw: ['stock', 'gérer', 'quantité'], q: 'Comment gérer mon stock ?', a: 'Indiquez la quantité disponible à la publication — elle se met à jour automatiquement à chaque vente. Vous pouvez l\'ajuster manuellement à tout moment.' },
                 { id: 'kb106', cat: 'vendeur', kw: ['taille', 'pointure', 'plusieurs'], q: 'Comment proposer plusieurs tailles/pointures ?', a: 'Lors de la publication, activez la sélection multiple pour cocher toutes les tailles ou pointures disponibles pour cet article.' },
                 { id: 'kb107', cat: 'vendeur', kw: ['prévisualiser', 'aperçu', 'avant', 'publier'], q: 'Puis-je prévisualiser mon annonce avant publication ?', a: 'Oui, le bouton "Prévisualiser" affiche exactement le rendu final tel que les acheteurs le verront.' },
@@ -1205,7 +1207,7 @@
                 { id: 'kb237', cat: 'livraison', kw: ['emballage', 'protection', 'fragile'], q: 'Comment sont protégés les articles fragiles ?', a: 'Chaque vendeur est responsable de l\'emballage — signalez tout défaut d\'emballage constaté au support ou dans votre avis.' },
                 { id: 'kb238', cat: 'reservation', kw: ['réservation', 'même', 'produit', 'plusieurs', 'clients'], q: 'Plusieurs clients peuvent-ils réserver le même produit ?', a: 'Non, une fois réservé, un article n\'est plus disponible pour d\'autres clients tant que la réservation est active (72h) ou jusqu\'à son annulation.' },
                 { id: 'kb239', cat: 'produit', kw: ['stock', 'épuisé', 'alerte'], q: 'Puis-je être alerté quand un produit épuisé revient en stock ?', a: 'Ajoutez-le en favoris — vous serez informé dès que le vendeur le remet en stock.' },
-                { id: 'kb240', cat: 'messagerie', kw: ['statut', 'en ligne', 'vendeur'], q: 'Comment savoir si un vendeur est en ligne ?', a: 'Un indicateur "🟢 En ligne" s\'affiche à côté de son nom dans la conversation lorsqu\'il est actuellement connecté.' },
+                { id: 'kb240', cat: 'messagerie', kw: ['statut', 'en ligne', 'vendeur'], q: 'Comment savoir si un vendeur est en ligne ?', a: 'Un indicateur "En ligne" s\'affiche à côté de son nom dans la conversation lorsqu\'il est actuellement connecté.' },
                 { id: 'kb241', cat: 'vendeur', kw: ['produit', 'signalé', 'refusé'], q: 'Pourquoi mon produit a-t-il été refusé ?', a: 'Un produit peut être refusé s\'il ne respecte pas nos règles (contenu interdit, description trompeuse). Vous recevez un motif détaillé et pouvez le corriger puis republier.' },
                 { id: 'kb242', cat: 'vendeur_ventes', kw: ['paiement', 'reçu', 'quand', 'solde'], q: 'Quand l\'argent d\'une vente arrive-t-il dans mon solde ?', a: 'Le montant est crédité à votre solde disponible une fois la commande marquée comme livrée et le paiement confirmé.' },
                 { id: 'kb243', cat: 'vendeur_conseil', kw: ['photos', 'qualité', 'améliorer'], q: 'Comment prendre de meilleures photos produit ?', a: 'Utilisez un bon éclairage naturel, un fond neutre, plusieurs angles, et montrez les détails importants (matière, finitions, défauts éventuels).' },
@@ -1407,11 +1409,11 @@
                 document.getElementById('memoryTopics').textContent = memory.memories.length + ' sujets appris';
                 if (memory.memories.length > 0) {
                     const topics = memory.memories.map(m => m.topic).join(', ');
-                    document.getElementById('memoryText').textContent = '🧠 Je me souviens de ' + memory.memories.length + ' sujets : ' + topics.slice(0, 60) + (topics.length > 60 ? '…' : '');
+                    document.getElementById('memoryText').textContent = 'Je me souviens de ' + memory.memories.length + ' sujets : ' + topics.slice(0, 60) + (topics.length > 60 ? '…' : '');
                 } else {
-                    document.getElementById('memoryText').textContent = '🧠 Assistant connecté — je mémorise vos préférences';
+                    document.getElementById('memoryText').textContent = 'Assistant connecté — je mémorise vos préférences';
                 }
-                document.getElementById('contextMemoryCount').textContent = '🧠 ' + memory.memories.length;
+                document.getElementById('contextMemoryCount').textContent = '' + memory.memories.length;
                 if (memory.firstSeen) {
                     const date = new Date(memory.firstSeen);
                     document.getElementById('memorySince').textContent = 'Première interaction le ' + date.toLocaleDateString('fr-FR');
@@ -1470,7 +1472,7 @@
                     document.getElementById('contextOrdersCount').textContent = contextData.orders?.length || 0;
                     document.getElementById('contextCartCount').textContent = contextData.cart?.totalItems || 0;
                     document.getElementById('contextMessagesCount').textContent = contextData.notifications?.length || 0;
-                    document.getElementById('contextTime').textContent = '⏱️ ' + new Date().toLocaleTimeString();
+                    document.getElementById('contextTime').textContent = '' + new Date().toLocaleTimeString();
 
                     if (data.suggestions) {
                         renderProactiveSuggestions(data.suggestions);
@@ -1595,7 +1597,7 @@
                     return;
                 }
 
-                document.getElementById('chatStatusText').textContent = '🧠 ' + (conv.messages.length || 0) + ' messages • Contexte enrichi • Je vous connais de mieux en mieux';
+                document.getElementById('chatStatusText').textContent = '' + (conv.messages.length || 0) + ' messages • Contexte enrichi • Je vous connais de mieux en mieux';
 
                 if (conv.messages.length === 0) {
                     renderWelcomeScreen(container);
@@ -1676,7 +1678,7 @@
                         </div>
                         <h2 style="color:var(--text-primary);">Comment puis-je vous aider ?</h2>
                         <p style="color:var(--text-secondary);font-size:0.9rem;">Je mémorise vos préférences pour des suggestions personnalisées.</p>
-                        <p style="color:var(--text-secondary);font-size:0.8rem;margin-top:4px;">🧠 Je sais déjà : ${knownTopics}</p>
+                        <p style="color:var(--text-secondary);font-size:0.8rem;margin-top:4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-brain"></use></svg> Je sais déjà : ${knownTopics}</p>
                     </div>
                     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-bottom:1.2rem;">
                         ${Object.entries(categories).map(([key, c]) => `
@@ -1714,7 +1716,7 @@
                     const taille = tailleMatch[2].trim();
                     memorizeUserInfo('tailles', taille);
                     learnedSomething = true;
-                    showToast('📝 J\'ai retenu votre taille/pointure : ' + taille, 'info');
+                    showToast('J\'ai retenu votre taille/pointure : ' + taille, 'info');
                 }
 
                 // Détection de marque préférée
@@ -1723,7 +1725,7 @@
                     const marque = marqueMatch[1].trim();
                     memorizeUserInfo('marques préférées', marque);
                     learnedSomething = true;
-                    showToast('📝 J\'ai retenu votre marque préférée : ' + marque, 'info');
+                    showToast('J\'ai retenu votre marque préférée : ' + marque, 'info');
                 }
 
                 // Détection de budget
@@ -1732,7 +1734,7 @@
                     const budget = budgetMatch[2].trim();
                     memorizeUserInfo('budget', budget + ' FCFA');
                     learnedSomething = true;
-                    showToast('📝 J\'ai retenu votre budget : ' + budget + ' FCFA', 'info');
+                    showToast('J\'ai retenu votre budget : ' + budget + ' FCFA', 'info');
                 }
 
                 // Détection de passion/hobby
@@ -1741,7 +1743,7 @@
                     const passion = passionMatch[2].trim();
                     memorizeUserInfo('passions', passion);
                     learnedSomething = true;
-                    showToast('📝 J\'ai retenu votre passion : ' + passion, 'info');
+                    showToast('J\'ai retenu votre passion : ' + passion, 'info');
                 }
 
                 // Détection de couleur préférée
@@ -1750,7 +1752,7 @@
                     const couleur = couleurMatch[2].trim();
                     memorizeUserInfo('couleurs préférées', couleur);
                     learnedSomething = true;
-                    showToast('📝 J\'ai retenu votre couleur préférée : ' + couleur, 'info');
+                    showToast('J\'ai retenu votre couleur préférée : ' + couleur, 'info');
                 }
 
                 const conv = conversations.find(c => c.id === currentConvId);
@@ -1885,7 +1887,7 @@
                     intent = match.entry.cat || 'Général';
                     // Ajout d'une note personnalisée si l'utilisateur a partagé des préférences
                     if (userInfo && (match.entry.cat === 'produit' || match.entry.cat === 'vendeur_conseil')) {
-                        response += '\n\n💡 Je me souviens de vos préférences :\n' + userInfo;
+                        response += '\n\nJe me souviens de vos préférences :\n' + userInfo;
                     }
                     const related = findRelatedEntries(cleanQuery, 3, match.entry.id);
                     suggestions = related.map(r => r.entry.q);
@@ -1901,7 +1903,7 @@
                         suggestions = related.map(r => r.entry.q);
                     } else {
                         response = "Je n'ai pas encore de réponse précise à cette question. N'hésitez pas à la reformuler, ou contactez notre support à support@sineshophome.com.\n\n" +
-                            (userInfo ? '📝 Je me souviens de vos préférences :\n' + userInfo : '');
+                            (userInfo ? 'Je me souviens de vos préférences :\n' + userInfo : '');
                         suggestions = ['Comment créer un compte ?', 'Passer une commande', 'Devenir vendeur', 'Contacter le support'];
                     }
                     intent = 'Non reconnu';
@@ -1916,15 +1918,15 @@
             function renderProactiveSuggestions(suggestions) {
                 const container = document.getElementById('proactiveSuggestions');
                 const memory = loadMemoryLocal();
-                const userInfo = memory.memories.length > 0 ? '📝 Je connais vos préférences' : '📝 Dites-moi vos préférences';
+                const userInfo = memory.memories.length > 0 ? 'Je connais vos préférences' : 'Dites-moi vos préférences';
                 
                 if (!suggestions || suggestions.length === 0) {
                     container.innerHTML = `
                         <span style="font-size:0.7rem;color:var(--text-secondary);">${userInfo}</span>
-                        <button class="suggestion-chip" onclick="window.sendMessage('Aide')">❓ Aide</button>
-                        <button class="suggestion-chip" onclick="window.sendMessage('Voir mes commandes')">📦 Commandes</button>
-                        <button class="suggestion-chip" onclick="window.sendMessage('Devenir vendeur')">🏪 Vendre</button>
-                        <button class="suggestion-chip" onclick="window.sendMessage('Je retiens mes préférences')">📝 Apprendre</button>
+                        <button class="suggestion-chip" onclick="window.sendMessage('Aide')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle-question"></use></svg> Aide</button>
+                        <button class="suggestion-chip" onclick="window.sendMessage('Voir mes commandes')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Commandes</button>
+                        <button class="suggestion-chip" onclick="window.sendMessage('Devenir vendeur')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> Vendre</button>
+                        <button class="suggestion-chip" onclick="window.sendMessage('Je retiens mes préférences')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-square-pen"></use></svg> Apprendre</button>
                     `;
                     return;
                 }
@@ -2089,7 +2091,7 @@
                 if (conv) {
                     conv.pinned = !conv.pinned;
                     renderConversationList();
-                    showToast(conv.pinned ? '📌 Épinglée' : '📌 Épingle retirée', 'info');
+                    showToast(conv.pinned ? 'Épinglée' : 'Épingle retirée', 'info');
                 }
             }
 
@@ -2183,7 +2185,7 @@
                                 } else {
                                     media = { type: 'file', url: dataUrl, name: file.name, mimeType: file.type || 'application/octet-stream' };
                                 }
-                                sendMessage(`📎 ${file.name}`, media);
+                                sendMessage(`<svg class="si" aria-hidden="true"><use href="/icons.svg#i-paperclip"></use></svg> ${file.name}`, media);
                             } catch (err) {
                                 console.error(err);
                                 showToast(`Impossible de préparer ${file.name}.`, 'error');
@@ -2211,7 +2213,7 @@
                                 recognition.onresult = e => sendMessage(e.results[0][0].transcript);
                                 recognition.onerror = () => showToast('Microphone indisponible.', 'error');
                                 recognition.start();
-                                showToast('🎤 Parlez maintenant...', 'info');
+                                showToast('Parlez maintenant...', 'info');
                             } else {
                                 showToast('Microphone non disponible.', 'error');
                             }
@@ -2252,15 +2254,15 @@
                                 });
                                 const transcript = liveTranscript.trim();
                                 if (transcript) {
-                                    sendMessage(`🎤 ${transcript}`, { type: 'audio', url: dataUrl, name: `vocal_${Date.now()}.webm`, mimeType: 'audio/webm' });
+                                    sendMessage(`<svg class="si" aria-hidden="true"><use href="/icons.svg#i-mic"></use></svg> ${transcript}`, { type: 'audio', url: dataUrl, name: `vocal_${Date.now()}.webm`, mimeType: 'audio/webm' });
                                 } else {
-                                    sendMessage('🎤 Message vocal', { type: 'audio', url: dataUrl, name: `vocal_${Date.now()}.webm`, mimeType: 'audio/webm' });
+                                    sendMessage('Message vocal', { type: 'audio', url: dataUrl, name: `vocal_${Date.now()}.webm`, mimeType: 'audio/webm' });
                                 }
                             };
                             mediaRecorder.start();
                             btn.classList.add('recording');
                             btn.innerHTML = '<i class="fa-solid fa-stop"></i>';
-                            showToast('🎙️ Enregistrement... cliquez pour arrêter.', 'info');
+                            showToast('Enregistrement... cliquez pour arrêter.', 'info');
                         }).catch(() => {
                             if (recognitionInstance) { try { recognitionInstance.stop(); } catch (e) {} }
                             showToast('Autorisation microphone refusée.', 'error');
@@ -2268,15 +2270,7 @@
                     });
 
                     // Emoji
-                    const emojiSets = {
-                        '😀': '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾',
-                        '❤️': '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 💌 💋 💯 💢 💥 💫 💦 💨 🕳️ 💣 💬 👁️‍🗨️ 🗨️ 🗯️',
-                        '👋': '👋 🤚 🖐️ ✋ 🖖 👌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✍️ 👋 🙏 💪 👏 🙌 👐 🤝 👍 👎 👊 ✊ 🤲 🫶 🫰 🫵',
-                        '🧑': '👶 🧒 👦 👧 🧑 👱 👨 🧔 👨‍🦰 👨‍🦱 👨‍🦳 👩 👩‍🦰 👩‍🦱 👩‍🦳 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷 👮 🕵️ 💂 👷 🤴 👸 👳 🧕 🤵 👰 🤰 🫃 🫄',
-                        '🐶': '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🐺 🐗 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🕷️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦀 🐠 🐟 🐡 🐬 🐳 🦈',
-                        '🍎': '🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🍆 🥔 🥕 🌽 🌶️ 🫑 🥒 🥬 🥦 🧄 🧅 🍞 🥐 🥖 🥨 🧀 🥚 🍳 🧇 🥞 🧈 🍗 🍔 🍟 🍕 🌭 🌮 🌯 🥗 🍿 🍩 🍪 🎂 🍰 🧁 🍫 🍭 🍬 ☕ 🧃 🥤',
-                        '🇨🇮': '🇨🇮 🇫🇷 🇬🇧 🇺🇸 🇨🇦 🇲🇦 🇸🇳 🇳🇬 🇬🇭 🇧🇯 🇹🇬 🇬🇳 🇧🇫 🇲🇱 🇨🇲 🇩🇪 🇪🇸 🇮🇹 🇵🇹 🇨🇳 🇯🇵 🇰🇷 🇦🇪 🇿🇦'
-                    };
+                    const emojiSets = {}; // sélecteur d'emojis retiré : icônes SVG uniquement
                     const emojiPanel = document.getElementById('emojiPanel');
                     const emojiGrid = document.getElementById('emojiGrid');
                     const emojiTabs = document.getElementById('emojiTabs');
@@ -2323,7 +2317,7 @@
 
                     document.getElementById('btnSuggestAction').addEventListener('click', function() {
                         loadContext();
-                        showToast('🔄 Contexte mis à jour', 'info');
+                        showToast('Contexte mis à jour', 'info');
                     });
 
                     // Context bar clicks
@@ -2373,7 +2367,7 @@
                         const aiCount = conv?.messages?.filter(m => m.from === 'ai').length || 0;
                         const memory = loadMemoryLocal();
                         closeOptions();
-                        showToast(`📊 ${count} messages • ${userCount} de vous • ${aiCount} de l'IA • 🧠 ${memory.memories.length} préférences mémorisées`, 'info');
+                        showToast(`${count} messages • ${userCount} de vous • ${aiCount} de l'IA • ${memory.memories.length} préférences mémorisées`, 'info');
                     });
 
                     // Profil Modal
@@ -2441,9 +2435,9 @@
                         loadContext();
                     }, 30000);
 
-                    console.log('✅ AI-SINE.SHOP v4.1 — Connecté au backend, apprentissage des préférences');
-                    console.log('🧠 Base de connaissances: ' + KNOWLEDGE_BASE.length + ' entrées');
-                    console.log('👤 Utilisateur:', currentUser?.email || 'non connecté');
+                    console.log('AI-SINE.SHOP v4.1 — Connecté au backend, apprentissage des préférences');
+                    console.log('Base de connaissances: ' + KNOWLEDGE_BASE.length + ' entrées');
+                    console.log('Utilisateur:', currentUser?.email || 'non connecté');
 
                 } catch (error) {
                     console.error('Erreur d\'initialisation:', error);

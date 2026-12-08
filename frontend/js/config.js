@@ -15,7 +15,7 @@ const SINE_CONFIG = {
             : 'https://api.sineshophome.com/api',
 
     // Firebase — configuration UNIQUE pour toutes les plateformes
-    // ⚠️ IMPORTANT : On utilise la clé WEB pour le code JavaScript (web + Capacitor)
+    // IMPORTANT : On utilise la clé WEB pour le code JavaScript (web + Capacitor)
     // Les clés iOS (GoogleService-Info.plist) et Android (google-services.json)
     // sont utilisées UNIQUEMENT par les SDK natifs, pas par le code JS.
     FIREBASE: {
@@ -132,7 +132,7 @@ const TRANSLATIONS = {
         'wallet.subtitle': "Votre portefeuille et vos points de fidélité, séparés et sécurisés.",
         'wallet.available': 'Solde disponible',
         'wallet.loyalty': 'Fidélité SINE.SHOP',
-        'wallet.loyaltyNote': "⚠️ Les points de fidélité ne sont ni retirables ni transférables — utilisables uniquement pour réduire une commande éligible.",
+        'wallet.loyaltyNote': "Les points de fidélité ne sont ni retirables ni transférables — utilisables uniquement pour réduire une commande éligible.",
         'wallet.recharge': 'Recharger mon portefeuille',
         'wallet.history': 'Historique',
         'nav.orders': 'Commandes',
@@ -144,7 +144,7 @@ const TRANSLATIONS = {
         'nav.publish': 'Publier',
         'nav.clients': 'Clients',
         'nav.verification': 'Vérification',
-        'auth.login_title': '🔐 Connexion',
+        'auth.login_title': 'Connexion',
         'auth.login_subtitle': 'Accédez à votre espace personnel SINE.SHOP.',
         'auth.label_identifier': 'Email ou numéro de téléphone',
         'auth.label_password': 'Mot de passe',
@@ -157,18 +157,18 @@ const TRANSLATIONS = {
         'auth.register_link': 'Vous n\'avez pas encore de compte ?',
         'auth.affiliate_link': 'Vous voulez devenir partenaire ?',
         'auth.affiliate_join': 'Rejoindre le programme d\'affiliation',
-        'auth.reset_title': '🔑 Réinitialisation',
+        'auth.reset_title': 'Réinitialisation',
         'auth.reset_desc': 'Entrez votre adresse email pour recevoir un lien de réinitialisation.',
-        'auth.reset_step1_btn': '📧 Envoyer le code',
+        'auth.reset_step1_btn': 'Envoyer le code',
         'auth.btn_cancel': 'Annuler',
         'auth.resend_code': 'Renvoyer le code',
-        'auth.reset_step2_title': '🔑 Nouveau mot de passe',
+        'auth.reset_step2_title': 'Nouveau mot de passe',
         'auth.reset_step2_desc': 'Entrez le code reçu et votre nouveau mot de passe.',
         'auth.label_code': 'Code reçu',
         'auth.label_new_password': 'Nouveau mot de passe',
         'auth.label_confirm_password': 'Confirmer le mot de passe',
-        'auth.reset_step2_btn': '✅ Réinitialiser mon mot de passe',
-        'auth.security_code_title': '🛡️ Code de confidentialité',
+        'auth.reset_step2_btn': 'Réinitialiser mon mot de passe',
+        'auth.security_code_title': 'Code de confidentialité',
         'auth.security_code_desc': 'Ce compte est protégé par un code de confidentialité. Saisissez-le pour continuer.',
         'auth.label_security_code': 'Code de confidentialité',
         'auth.btn_verify_code': 'Valider',
@@ -307,9 +307,9 @@ window.SINE = {
 // Détection automatique au chargement
 detectTimezone();
 
-console.log('✅ SINE.SHOP Config loaded');
-console.log('🌐 Language:', currentLanguage);
-console.log('💱 Currency:', currentCurrency);
-console.log('🕐 Timezone:', currentTimezone);
-console.log('📱 Capacitor:', isCapacitor);
-console.log('🏠 Localhost:', isLocalhost);
+console.log('SINE.SHOP Config loaded');
+console.log('Language:', currentLanguage);
+console.log('Currency:', currentCurrency);
+console.log('Timezone:', currentTimezone);
+console.log('Capacitor:', isCapacitor);
+console.log('Localhost:', isLocalhost);

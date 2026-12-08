@@ -441,6 +441,8 @@
             .main-header .navbar a { font-size: 0.7rem; padding: 4px 8px; }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 
 <body>
@@ -464,16 +466,16 @@
         </div>
         <nav class="navbar">
             <a href="/panier" class="cart-link">
-                🛒 <span class="badge" id="cartBadge">0</span>
+                <svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> <span class="badge" id="cartBadge">0</span>
             </a>
-            <a href="/favoris" title="Favoris">❤️ <span class="badge" id="favBadge">0</span></a>
-            <a href="/collections">📦</a>
+            <a href="/favoris" title="Favoris"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> <span class="badge" id="favBadge">0</span></a>
+            <a href="/collections"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></a>
             <div class="theme-toggle" id="themeToggle">
                 <button data-theme="light" class="active"><i class="fa-regular fa-sun"></i></button>
                 <button data-theme="dark"><i class="fa-regular fa-moon"></i></button>
             </div>
             <div class="user-profile" id="userProfile">
-                <span class="avatar" id="profileAvatar">👤</span>
+                <span class="avatar" id="profileAvatar"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg></span>
                 <span class="user-name" id="userName">Invité</span>
             </div>
         </nav>
@@ -481,20 +483,20 @@
 
     <!-- NOTIFICATION STOCK -->
     <div id="stockNotification" class="stock-notification">
-        <span class="notif-icon">⚠️</span>
+        <span class="notif-icon"><svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg></span>
         <div class="notif-text">
             <strong id="stockTitle">Information importante</strong>
             <p id="stockMessage">Certains produits peuvent être temporairement en rupture de stock. Veuillez réserver à l'avance avant de passer commande.</p>
         </div>
-        <button class="close-notif" onclick="fermerNotification()">✕</button>
+        <button class="close-notif" onclick="fermerNotification()"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
     </div>
 
-    <a href="/collections" class="back-link" id="backLink">← Retour à la collection</a>
+    <a href="/collections" class="back-link" id="backLink"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg> Retour à la collection</a>
 
     <!-- SECTION SINEGUY -->
     <section id="liste-sineguy">
         <div class="section-header">
-            <h2>💕 L'♡ Be you</h2>
+            <h2><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> L'♡ Be you</h2>
             <span class="btn-category">Collection 2026</span>
         </div>
 
@@ -506,7 +508,7 @@
     <!-- MODAL APERÇU -->
     <div id="previewModal" class="modal-overlay">
         <div class="modal-content">
-            <span class="modal-close" onclick="fermerPreview()">✕</span>
+            <span class="modal-close" onclick="fermerPreview()"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>
             <div id="previewContent"></div>
         </div>
     </div>
@@ -582,30 +584,30 @@
                     backLink: '← Retour à la collection',
                     categoryTitle: 'L\'♡ Be you',
                     categorySub: 'Collection 2026',
-                    inStock: '✅ En stock',
-                    outOfStock: '❌ Rupture de stock',
+                    inStock: 'En stock',
+                    outOfStock: 'Rupture de stock',
                     addToCart: 'Ajouter',
                     reserve: 'Réserver',
-                    preview: '👁 Aperçu',
-                    compare: '⚖ Comparer',
-                    review: '⭐ Donner un avis',
+                    preview: 'Aperçu',
+                    compare: 'Comparer',
+                    review: 'Donner un avis',
                     noProducts: 'Aucun produit disponible',
                     noProductsDesc: 'Revenez plus tard pour découvrir notre collection.',
-                    addedToCart: '🛒 Produit ajouté au panier',
-                    addedToFav: '❤️ Ajouté aux favoris',
-                    removedFromFav: '❤️ Retiré des favoris',
+                    addedToCart: 'Produit ajouté au panier',
+                    addedToFav: 'Ajouté aux favoris',
+                    removedFromFav: 'Retiré des favoris',
                     loginRequired: 'Vous devez être connecté pour réserver un produit.',
                     loginNow: 'Se connecter',
-                    productNotFound: '❌ Produit non trouvé',
-                    stockError: '❌ Produit en rupture de stock',
-                    reservationDone: '📅 Réservation effectuée ! Vous avez 7 jours pour finaliser.',
-                    compareMax: '⚠️ Maximum 4 produits à comparer',
-                    compareAdded: '⚖ Produit ajouté à la comparaison',
-                    compareRemoved: '⚖ Produit retiré de la comparaison',
-                    reviewPrompt: '⭐ Donnez une note sur 5 (1-5):',
-                    reviewComment: '📝 Votre commentaire (optionnel):',
-                    reviewDone: '⭐ Avis publié !',
-                    reviewInvalid: '⚠️ Note invalide (1-5)'
+                    productNotFound: 'Produit non trouvé',
+                    stockError: 'Produit en rupture de stock',
+                    reservationDone: 'Réservation effectuée ! Vous avez 7 jours pour finaliser.',
+                    compareMax: 'Maximum 4 produits à comparer',
+                    compareAdded: 'Produit ajouté à la comparaison',
+                    compareRemoved: 'Produit retiré de la comparaison',
+                    reviewPrompt: 'Donnez une note sur 5 (1-5):',
+                    reviewComment: 'Votre commentaire (optionnel):',
+                    reviewDone: 'Avis publié !',
+                    reviewInvalid: 'Note invalide (1-5)'
                 },
                 en: {
                     stockTitle: 'Important Information',
@@ -613,30 +615,30 @@
                     backLink: '← Back to collection',
                     categoryTitle: 'L\'♡ Be you',
                     categorySub: '2026 Collection',
-                    inStock: '✅ In stock',
-                    outOfStock: '❌ Out of stock',
+                    inStock: 'In stock',
+                    outOfStock: 'Out of stock',
                     addToCart: 'Add',
                     reserve: 'Reserve',
-                    preview: '👁 Preview',
-                    compare: '⚖ Compare',
-                    review: '⭐ Give a review',
+                    preview: 'Preview',
+                    compare: 'Compare',
+                    review: 'Give a review',
                     noProducts: 'No products available',
                     noProductsDesc: 'Come back later to discover our collection.',
-                    addedToCart: '🛒 Product added to cart',
-                    addedToFav: '❤️ Added to favorites',
-                    removedFromFav: '❤️ Removed from favorites',
+                    addedToCart: 'Product added to cart',
+                    addedToFav: 'Added to favorites',
+                    removedFromFav: 'Removed from favorites',
                     loginRequired: 'You must be logged in to reserve a product.',
                     loginNow: 'Login',
-                    productNotFound: '❌ Product not found',
-                    stockError: '❌ Product out of stock',
-                    reservationDone: '📅 Reservation done! You have 7 days to finalize.',
-                    compareMax: '⚠️ Maximum 4 products to compare',
-                    compareAdded: '⚖ Product added to comparison',
-                    compareRemoved: '⚖ Product removed from comparison',
-                    reviewPrompt: '⭐ Rate from 1 to 5:',
-                    reviewComment: '📝 Your comment (optional):',
-                    reviewDone: '⭐ Review published!',
-                    reviewInvalid: '⚠️ Invalid rating (1-5)'
+                    productNotFound: 'Product not found',
+                    stockError: 'Product out of stock',
+                    reservationDone: 'Reservation done! You have 7 days to finalize.',
+                    compareMax: 'Maximum 4 products to compare',
+                    compareAdded: 'Product added to comparison',
+                    compareRemoved: 'Product removed from comparison',
+                    reviewPrompt: 'Rate from 1 to 5:',
+                    reviewComment: 'Your comment (optional):',
+                    reviewDone: 'Review published!',
+                    reviewInvalid: 'Invalid rating (1-5)'
                 },
                 es: {
                     stockTitle: 'Información importante',
@@ -644,30 +646,30 @@
                     backLink: '← Volver a la colección',
                     categoryTitle: 'L\'♡ Be you',
                     categorySub: 'Colección 2026',
-                    inStock: '✅ En stock',
-                    outOfStock: '❌ Agotado',
+                    inStock: 'En stock',
+                    outOfStock: 'Agotado',
                     addToCart: 'Añadir',
                     reserve: 'Reservar',
-                    preview: '👁 Vista previa',
-                    compare: '⚖ Comparar',
-                    review: '⭐ Dar opinión',
+                    preview: 'Vista previa',
+                    compare: 'Comparar',
+                    review: 'Dar opinión',
                     noProducts: 'No hay productos disponibles',
                     noProductsDesc: 'Vuelva más tarde para descubrir nuestra colección.',
-                    addedToCart: '🛒 Producto añadido al carrito',
-                    addedToFav: '❤️ Añadido a favoritos',
-                    removedFromFav: '❤️ Eliminado de favoritos',
+                    addedToCart: 'Producto añadido al carrito',
+                    addedToFav: 'Añadido a favoritos',
+                    removedFromFav: 'Eliminado de favoritos',
                     loginRequired: 'Debe iniciar sesión para reservar un producto.',
                     loginNow: 'Iniciar sesión',
-                    productNotFound: '❌ Producto no encontrado',
-                    stockError: '❌ Producto agotado',
-                    reservationDone: '📅 ¡Reserva realizada! Tiene 7 días para finalizar.',
-                    compareMax: '⚠️ Máximo 4 productos para comparar',
-                    compareAdded: '⚖ Producto añadido a comparación',
-                    compareRemoved: '⚖ Producto eliminado de comparación',
-                    reviewPrompt: '⭐ Califique del 1 al 5:',
-                    reviewComment: '📝 Su comentario (opcional):',
-                    reviewDone: '⭐ ¡Opinión publicada!',
-                    reviewInvalid: '⚠️ Calificación inválida (1-5)'
+                    productNotFound: 'Producto no encontrado',
+                    stockError: 'Producto agotado',
+                    reservationDone: '¡Reserva realizada! Tiene 7 días para finalizar.',
+                    compareMax: 'Máximo 4 productos para comparar',
+                    compareAdded: 'Producto añadido a comparación',
+                    compareRemoved: 'Producto eliminado de comparación',
+                    reviewPrompt: 'Califique del 1 al 5:',
+                    reviewComment: 'Su comentario (opcional):',
+                    reviewDone: '¡Opinión publicada!',
+                    reviewInvalid: 'Calificación inválida (1-5)'
                 },
                 ar: {
                     stockTitle: 'معلومات مهمة',
@@ -675,30 +677,30 @@
                     backLink: '← العودة إلى المجموعة',
                     categoryTitle: 'L\'♡ Be you',
                     categorySub: 'مجموعة 2026',
-                    inStock: '✅ متوفر',
-                    outOfStock: '❌ غير متوفر',
+                    inStock: 'متوفر',
+                    outOfStock: 'غير متوفر',
                     addToCart: 'إضافة',
                     reserve: 'حجز',
-                    preview: '👁 معاينة',
-                    compare: '⚖ مقارنة',
-                    review: '⭐ تقييم',
+                    preview: 'معاينة',
+                    compare: 'مقارنة',
+                    review: 'تقييم',
                     noProducts: 'لا توجد منتجات متاحة',
                     noProductsDesc: 'عد لاحقًا لاكتشاف مجموعتنا.',
-                    addedToCart: '🛒 تمت إضافة المنتج إلى السلة',
-                    addedToFav: '❤️ تمت الإضافة إلى المفضلة',
-                    removedFromFav: '❤️ تمت الإزالة من المفضلة',
+                    addedToCart: 'تمت إضافة المنتج إلى السلة',
+                    addedToFav: 'تمت الإضافة إلى المفضلة',
+                    removedFromFav: 'تمت الإزالة من المفضلة',
                     loginRequired: 'يجب تسجيل الدخول لحجز منتج.',
                     loginNow: 'تسجيل الدخول',
-                    productNotFound: '❌ المنتج غير موجود',
-                    stockError: '❌ المنتج غير متوفر',
-                    reservationDone: '📅 تم الحجز! لديك 7 أيام للإكمال.',
-                    compareMax: '⚠️ الحد الأقصى 4 منتجات للمقارنة',
-                    compareAdded: '⚖ تمت إضافة المنتج للمقارنة',
-                    compareRemoved: '⚖ تمت إزالة المنتج من المقارنة',
-                    reviewPrompt: '⭐ قيم من 1 إلى 5:',
-                    reviewComment: '📝 تعليقك (اختياري):',
-                    reviewDone: '⭐ تم نشر التقييم!',
-                    reviewInvalid: '⚠️ تقييم غير صالح (1-5)'
+                    productNotFound: 'المنتج غير موجود',
+                    stockError: 'المنتج غير متوفر',
+                    reservationDone: 'تم الحجز! لديك 7 أيام للإكمال.',
+                    compareMax: 'الحد الأقصى 4 منتجات للمقارنة',
+                    compareAdded: 'تمت إضافة المنتج للمقارنة',
+                    compareRemoved: 'تمت إزالة المنتج من المقارنة',
+                    reviewPrompt: 'قيم من 1 إلى 5:',
+                    reviewComment: 'تعليقك (اختياري):',
+                    reviewDone: 'تم نشر التقييم!',
+                    reviewInvalid: 'تقييم غير صالح (1-5)'
                 }
             };
 
@@ -780,7 +782,7 @@
                 if (produits.length === 0) {
                     grid.innerHTML = `
                         <div class="empty-state">
-                            <span class="icon">💕</span>
+                            <span class="icon"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg></span>
                             <h3>${t.noProducts}</h3>
                             <p>${t.noProductsDesc}</p>
                         </div>
@@ -812,13 +814,13 @@
                         <div class="product" data-id="${id}">
                             <div class="image-wrapper" onclick="apercuProduit('${id}')">
                                 <div class="media-scroll">${mediaHtml}</div>
-                                ${tousMedias.length > 1 ? `<span class="media-count">📷 ${tousMedias.length}</span>` : ''}
+                                ${tousMedias.length > 1 ? `<span class="media-count"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-camera"></use></svg> ${tousMedias.length}</span>` : ''}
                                 <span class="favori ${estFavori ? 'active' : ''}" onclick="event.stopPropagation();toggleFavori('${id}')">
-                                    ${estFavori ? '❤️' : '♡'}
+                                    ${estFavori ? '<svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg>' : '♡'}
                                 </span>
                                 <span class="btn-share-icon" onclick="event.stopPropagation();window.shareProduct('${id}', this)" title="Partager"><i class="fa-solid fa-share-nodes"></i></span>
                                 <div class="product-badges">
-                                    ${enPromo ? '<span class="badge badge-promo">🔥 Promo</span>' : ''}
+                                    ${enPromo ? '<span class="badge badge-promo"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-flame"></use></svg> Promo</span>' : ''}
                                     ${!estDispo ? '<span class="badge badge-stock">Rupture</span>' : ''}
                                 </div>
                             </div>
@@ -826,7 +828,7 @@
                             <h3 onclick="apercuProduit('${id}')">${p.name || 'Produit'}</h3>
 
                             <div class="product-meta">
-                                ${p.category?.name ? `<span>📂 ${p.category.name}</span>` : ''}
+                                ${p.category?.name ? `<span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-folder-open"></use></svg> ${p.category.name}</span>` : ''}
                             </div>
 
                             <div class="price">
@@ -843,15 +845,15 @@
                             <div class="vendor-info" onclick="voirVendeur('${p.seller?._id || ''}')">
                                 <img src="${vendeurPhoto}" alt="${vendeur}" loading="lazy" onerror="this.src='/images/profil.png'">
                                 <span class="vendor-name">${vendeur}</span>
-                                ${vendeurNote > 0 ? `<span class="vendor-rating">⭐ ${vendeurNote.toFixed(1)}</span>` : ''}
+                                ${vendeurNote > 0 ? `<span class="vendor-rating"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> ${vendeurNote.toFixed(1)}</span>` : ''}
                             </div>
 
                             <div class="product-actions">
-                                <button class="btn-cart" onclick="ajouterAuPanier('${id}')">🛒 ${t.addToCart}</button>
-                                <button class="btn-reserve" onclick="reserverProduit('${id}')">📅 ${t.reserve}</button>
-                                <button class="btn-preview" onclick="apercuProduit('${id}')">👁 ${t.preview}</button>
-                                <button class="btn-compare ${enComparaison ? 'active' : ''}" onclick="ajouterComparaison('${id}')">⚖ ${t.compare}</button>
-                                <button class="btn-review" onclick="ouvrirAvis('${id}')">⭐ ${t.review}</button>
+                                <button class="btn-cart" onclick="ajouterAuPanier('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> ${t.addToCart}</button>
+                                <button class="btn-reserve" onclick="reserverProduit('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> ${t.reserve}</button>
+                                <button class="btn-preview" onclick="apercuProduit('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> ${t.preview}</button>
+                                <button class="btn-compare ${enComparaison ? 'active' : ''}" onclick="ajouterComparaison('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> ${t.compare}</button>
+                                <button class="btn-review" onclick="ouvrirAvis('${id}')"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> ${t.review}</button>
                             </div>
                         </div>
                     `;
@@ -971,16 +973,16 @@
                     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
                         <span style="font-weight:700;color:var(--accent);font-size:1.2rem;">${formatPrix(prixAffiche)}</span>
                         ${enPromo ? `<span style="text-decoration:line-through;color:var(--text-muted);">${formatPrix(produit.price)}</span>` : ''}
-                        ${produit.stock !== undefined ? `<span style="padding:2px 12px;border-radius:30px;background:${produit.stock > 0 ? '#dcfce7' : '#fee2e2'};color:${produit.stock > 0 ? '#16a34a' : '#991b1b'};font-size:0.8rem;font-weight:600;">${produit.stock > 0 ? '✅ En stock' : '❌ Rupture'}</span>` : ''}
+                        ${produit.stock !== undefined ? `<span style="padding:2px 12px;border-radius:30px;background:${produit.stock > 0 ? '#dcfce7' : '#fee2e2'};color:${produit.stock > 0 ? '#16a34a' : '#991b1b'};font-size:0.8rem;font-weight:600;">${produit.stock > 0 ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> En stock' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Rupture'}</span>` : ''}
                     </div>
                     <div style="display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto;padding:8px 0;">
                         ${mediasHtml}
                     </div>
                     <p style="margin:12px 0;color:var(--text-secondary);line-height:1.6;">${produit.description || 'Aucune description disponible.'}</p>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-                        <button style="padding:10px;border-radius:10px;background:var(--accent);color:white;font-weight:700;border:none;cursor:pointer;" onclick="ajouterAuPanier('${id}');fermerPreview();">🛒 Ajouter</button>
-                        <button style="padding:10px;border-radius:10px;background:rgba(245,158,11,0.15);color:#d97706;font-weight:700;border:none;cursor:pointer;" onclick="reserverProduit('${id}');fermerPreview();">📅 Réserver</button>
-                        <button style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.04);color:var(--text-primary);font-weight:700;border:none;cursor:pointer;grid-column:span 2;" onclick="toggleFavori('${id}');fermerPreview();">${estFavori ? '❤️ Retirer des favoris' : '🤍 Ajouter aux favoris'}</button>
+                        <button style="padding:10px;border-radius:10px;background:var(--accent);color:white;font-weight:700;border:none;cursor:pointer;" onclick="ajouterAuPanier('${id}');fermerPreview();"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter</button>
+                        <button style="padding:10px;border-radius:10px;background:rgba(245,158,11,0.15);color:#d97706;font-weight:700;border:none;cursor:pointer;" onclick="reserverProduit('${id}');fermerPreview();"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver</button>
+                        <button style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.04);color:var(--text-primary);font-weight:700;border:none;cursor:pointer;grid-column:span 2;" onclick="toggleFavori('${id}');fermerPreview();">${estFavori ? '<svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Retirer des favoris' : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Ajouter aux favoris'}</button>
                     </div>
                 `;
 
@@ -1065,11 +1067,11 @@
                     const nom = utilisateur.firstName || utilisateur.lastName || 'Client';
                     userName.textContent = nom;
                     const initiales = nom.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
-                    profileAvatar.textContent = initiales || '👤';
+                    if (initiales) profileAvatar.textContent = initiales; else profileAvatar.innerHTML = '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg>';
                     profileAvatar.style.background = 'rgba(255,255,255,0.3)';
                 } else {
                     userName.textContent = 'Invité';
-                    profileAvatar.textContent = '👤';
+                    profileAvatar.innerHTML = '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg>';
                     profileAvatar.style.background = 'rgba(255,255,255,0.3)';
                 }
             }
@@ -1097,7 +1099,7 @@
                 document.getElementById('stockTitle').textContent = t.stockTitle;
                 document.getElementById('stockMessage').textContent = t.stockMessage;
                 document.getElementById('backLink').textContent = t.backLink;
-                document.querySelector('.section-header h2').textContent = '💕 ' + t.categoryTitle;
+                document.querySelector('.section-header h2').textContent = '' + t.categoryTitle;
                 document.querySelector('.section-header .btn-category').textContent = t.categorySub;
             }
 
@@ -1149,7 +1151,7 @@
                 chargerProduits();
             }, 30000);
 
-            console.log('✅ Page Sineguy SINE.SHOP chargée');
+            console.log('Page Sineguy SINE.SHOP chargée');
         })();
     </script>
 

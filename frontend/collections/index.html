@@ -776,6 +776,8 @@
         .footer-content nav a { font-size: 0.85rem; transition: var(--transition); }
         .footer-content nav a:hover { color: white; }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -795,15 +797,15 @@
             <span class="sine-word-1">SINE.</span><span class="sine-word-2">SH</span><span class="sine-heart">♡</span><span class="sine-word-3">P</span>
         </div>
         <nav class="navbar">
-            <a href="/">🏠 Accueil</a>
-            <a href="/collections" class="active">🛍️ Collections</a>
-            <a href="/recherche">🔍 Recherche</a>
+            <a href="/"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-house"></use></svg> Accueil</a>
+            <a href="/collections" class="active"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg> Collections</a>
+            <a href="/recherche"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-search"></use></svg> Recherche</a>
             <div class="header-actions">
                 <button id="btnFavoris" title="Favoris">
-                    ❤️ <span class="badge" id="badgeFavoris">0</span>
+                    <svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> <span class="badge" id="badgeFavoris">0</span>
                 </button>
                 <button id="btnPanier" title="Panier">
-                    🛒 <span class="badge" id="badgePanier">0</span>
+                    <svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> <span class="badge" id="badgePanier">0</span>
                 </button>
                 <div class="theme-toggle" id="themeToggle">
                     <button data-theme="light" class="active"><i class="fa-regular fa-sun"></i></button>
@@ -812,7 +814,7 @@
                 </div>
             </div>
             <div class="user-profile" id="userProfile">
-                <span class="profile-placeholder" id="profilePlaceholder">👤</span>
+                <span class="profile-placeholder" id="profilePlaceholder"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg></span>
                 <img id="profileAvatar" src="" alt="Profil" style="display:none;">
                 <span class="user-name" id="userName">Client</span>
             </div>
@@ -823,7 +825,7 @@
     <section class="search-section">
         <div class="search-container">
             <div class="search-header">
-                <h2>🔍 Rechercher un produit</h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-search"></use></svg> Rechercher un produit</h2>
                 <p>Retrouvez tous les produits disponibles sur SINE.SHOP</p>
             </div>
             <form id="searchForm" class="search-form">
@@ -833,11 +835,11 @@
                 </div>
             </form>
             <div class="search-suggestions" id="searchSuggestions">
-                <span data-search="smartphone">📱 Smartphone</span>
-                <span data-search="casque">🎧 Casque</span>
-                <span data-search="montre">⌚ Montre</span>
-                <span data-search="laptop">💻 Laptop</span>
-                <span data-search="t-shirt">👕 T-shirt</span>
+                <span data-search="smartphone"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> Smartphone</span>
+                <span data-search="casque"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-headphones"></use></svg> Casque</span>
+                <span data-search="montre"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-watch"></use></svg> Montre</span>
+                <span data-search="laptop"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-laptop"></use></svg> Laptop</span>
+                <span data-search="t-shirt"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shirt"></use></svg> T-shirt</span>
             </div>
             <div id="searchResultResume" style="margin-top:8px;font-size:0.85rem;color:var(--text-secondary);text-align:center;">
                 Tous les produits disponibles
@@ -867,7 +869,7 @@
     <section class="catalogue">
         <div class="catalogue-header">
             <div>
-                <h2>🛍️ Toutes les collections</h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg> Toutes les collections</h2>
                 <p>Tous les produits publiés par les vendeurs SINE.SHOP</p>
             </div>
             <div style="font-size:0.85rem;color:var(--text-secondary);">
@@ -885,7 +887,7 @@
     <!-- MODAL PRODUIT -->
     <div id="productModal" class="modal">
         <div class="modal-content">
-            <span class="modal-close" id="modalClose">✕</span>
+            <span class="modal-close" id="modalClose"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>
             <div id="modalContent">
                 <!-- Contenu chargé dynamiquement -->
             </div>
@@ -904,7 +906,7 @@
                 <a href="/cgv">CGV</a>
                 <a href="/confidentialite">Confidentialité</a>
                 <a href="/cookies">Cookies</a>
-                <a href="/assistant">🤖 Assistant</a>
+                <a href="/assistant"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bot"></use></svg> Assistant</a>
             </nav>
         </div>
     </footer>
@@ -1068,7 +1070,7 @@
                 cats.forEach((nom, id) => {
                     const option = document.createElement('option');
                     option.value = id;
-                    option.textContent = '📦 ' + nom;
+                    option.textContent = '' + nom;
                     filtreCategorie.appendChild(option);
                 });
             }
@@ -1269,7 +1271,7 @@
                                 ${enPromo ? `<span class="discount">-${Math.round((1 - prixAffiche/ancienPrixAffiche) * 100)}%</span>` : ''}
                             </div>
                             <div class="product-stock ${estDispo ? 'in-stock' : 'out-of-stock'}">
-                                ${estDispo ? '✅ En stock' : '❌ Rupture de stock'}
+                                ${estDispo ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> En stock' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Rupture de stock'}
                             </div>
                             <div class="vendor-info" onclick="window.voirVendeur('${p.seller?._id || ''}')">
                                 <img src="${vendeurPhoto}" alt="${vendeur}" loading="lazy" onerror="this.src='/images/profil.png'">
@@ -1277,11 +1279,11 @@
                             </div>
                         </div>
                         <div class="product-actions">
-                            <button class="btn-cart" onclick="event.stopPropagation();window.ajouterAuPanier('${id}')">🛒 Ajouter</button>
-                            <button class="btn-reserve" onclick="event.stopPropagation();window.reserverProduit('${id}')">📅 Réserver</button>
-                            <button class="btn-view" onclick="event.stopPropagation();window.voirProduit('${id}')">👁 Aperçu</button>
-                            <button class="btn-compare ${enComparaison ? 'active' : ''}" onclick="event.stopPropagation();window.ajouterComparaison('${id}')">⚖ Comparer</button>
-                            <button class="btn-review" onclick="event.stopPropagation();window.ouvrirAvis('${id}')">⭐ Avis</button>
+                            <button class="btn-cart" onclick="event.stopPropagation();window.ajouterAuPanier('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter</button>
+                            <button class="btn-reserve" onclick="event.stopPropagation();window.reserverProduit('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver</button>
+                            <button class="btn-view" onclick="event.stopPropagation();window.voirProduit('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> Aperçu</button>
+                            <button class="btn-compare ${enComparaison ? 'active' : ''}" onclick="event.stopPropagation();window.ajouterComparaison('${id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> Comparer</button>
+                            <button class="btn-review" onclick="event.stopPropagation();window.ouvrirAvis('${id}')"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> Avis</button>
                         </div>
                     </div>
                 `;
@@ -1301,7 +1303,7 @@
                     sectionsWrapper.style.display = 'none';
                     container.innerHTML = `
                         <div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--text-secondary);">
-                            <div style="font-size:3rem;margin-bottom:12px;">📦</div>
+                            <div style="font-size:3rem;margin-bottom:12px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></div>
                             <p>Aucun produit trouvé</p>
                         </div>
                     `;
@@ -1333,7 +1335,7 @@
 
                 sectionsWrapper.innerHTML = Array.from(groupes.values()).map(groupe => {
                     const nom = groupe.category?.name || 'Autres produits';
-                    const icone = groupe.category?.icon || '📦';
+                    const icone = groupe.category?.icon || '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg>';
                     const lien = groupe.category ? lienCategorie(groupe.category) : null;
                     const apercu = groupe.produits.slice(0, 12);
                     const minWidth = densiteGrille(apercu.length);
@@ -1341,7 +1343,7 @@
                         <div class="category-section">
                             <div class="cs-header">
                                 <h3>${icone} ${nom} <span style="color:var(--text-muted);font-weight:400;font-size:0.8rem;">(${groupe.produits.length})</span></h3>
-                                ${lien ? `<a href="${lien}">Voir toute la collection →</a>` : ''}
+                                ${lien ? `<a href="${lien}">Voir toute la collection <svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-right"></use></svg></a>` : ''}
                             </div>
                             <div class="products-grid" style="grid-template-columns:repeat(auto-fill, minmax(${minWidth}px, 1fr));">${apercu.map(carteProduitHTML).join('')}</div>
                         </div>
@@ -1371,13 +1373,13 @@
                         profilePlaceholder.style.display = 'none';
                     } else {
                         const initiales = nom.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
-                        profilePlaceholder.textContent = initiales || '👤';
+                        if (initiales) profilePlaceholder.textContent = initiales; else profilePlaceholder.innerHTML = '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg>';
                         profilePlaceholder.style.display = 'flex';
                         profileAvatar.style.display = 'none';
                     }
                 } else {
                     userName.textContent = 'Invité';
-                    profilePlaceholder.textContent = '👤';
+                    profilePlaceholder.innerHTML = '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg>';
                     profilePlaceholder.style.display = 'flex';
                     profileAvatar.style.display = 'none';
                 }
@@ -1389,7 +1391,7 @@
             window.voirProduit = function(id) {
                 const produit = produits.find(p => p._id === id);
                 if (!produit) {
-                    showNotification('❌ Produit non trouvé', 'error');
+                    showNotification('Produit non trouvé', 'error');
                     return;
                 }
 
@@ -1434,19 +1436,19 @@
                             </div>
                             <div class="modal-actions">
                                 <button class="btn-primary" onclick="window.ajouterAuPanier('${id}');fermerModal();">
-                                    🛒 Ajouter au panier
+                                    <svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Ajouter au panier
                                 </button>
                                 <button class="btn-secondary" onclick="window.reserverProduit('${id}');fermerModal();">
-                                    📅 Réserver
+                                    <svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réserver
                                 </button>
                                 <button class="btn-secondary" onclick="window.ouvrirAvis('${id}');">
-                                    ⭐ Avis
+                                    <svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> Avis
                                 </button>
                                 <button class="btn-secondary" onclick="window.ajouterComparaison('${id}');">
-                                    ⚖ Comparer
+                                    <svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> Comparer
                                 </button>
                                 <button class="btn-secondary" onclick="window.toggleFavori('${id}');fermerModal();" style="grid-column:1/-1;">
-                                    ${estFavori ? '❤️ Retirer des favoris' : '🤍 Ajouter aux favoris'}
+                                    ${estFavori ? '<svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Retirer des favoris' : '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Ajouter aux favoris'}
                                 </button>
                             </div>
                         </div>
@@ -1505,17 +1507,17 @@
                     const estFavori = favoris.some(f => (f.product?._id || f.product) === id);
                     if (estFavori) {
                         await window.SineAPI.removeFavorite(id);
-                        showNotification('❤️ Retiré des favoris', 'warning');
+                        showNotification('Retiré des favoris', 'warning');
                     } else {
                         await window.SineAPI.toggleFavorite(id);
-                        showNotification('❤️ Ajouté aux favoris', 'success');
+                        showNotification('Ajouté aux favoris', 'success');
                     }
                     const data = await window.SineAPI.getFavorites();
                     favoris = Array.isArray(data) ? data : (data?.favorites || []);
                     mettreAJourCompteurs();
                     appliquerFiltres();
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur favoris.'), 'error');
+                    showNotification('' + (error.message || 'Erreur favoris.'), 'error');
                 }
             };
 
@@ -1532,9 +1534,9 @@
                     const data = await window.SineAPI.getCart();
                     panier = data.cart;
                     mettreAJourCompteurs();
-                    showNotification('🛒 Ajouté au panier', 'success');
+                    showNotification('Ajouté au panier', 'success');
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors de l\'ajout au panier.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors de l\'ajout au panier.'), 'error');
                 }
             };
 
@@ -1548,11 +1550,11 @@
                 }
                 const produit = produits.find(p => p._id === id);
                 if (!produit) {
-                    showNotification('❌ Produit non trouvé', 'error');
+                    showNotification('Produit non trouvé', 'error');
                     return;
                 }
                 if ((produit.stock || 0) <= 0) {
-                    showNotification('❌ Produit en rupture de stock', 'error');
+                    showNotification('Produit en rupture de stock', 'error');
                     return;
                 }
 
@@ -1560,7 +1562,7 @@
                     await window.SineAPI.addToCart(id, 1);
                     window.location.href = '/reservation';
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors de la réservation.'), 'error');
+                    showNotification('' + (error.message || 'Erreur lors de la réservation.'), 'error');
                 }
             };
 
@@ -1577,7 +1579,7 @@
                 try {
                     const result = await window.SineAPI.toggleComparison(id);
                     comparaisonIds = (result.comparisonList || []).map(cid => cid.toString ? cid.toString() : cid);
-                    showNotification(result.added ? '⚖ Produit ajouté à la comparaison' : '⚖ Produit retiré de la comparaison', result.added ? 'success' : 'info');
+                    showNotification(result.added ? 'Produit ajouté à la comparaison' : 'Produit retiré de la comparaison', result.added ? 'success' : 'info');
                     afficherProduits();
                     if (window.ComparisonWidget) window.ComparisonWidget.refresh();
                 } catch (e) {
@@ -1595,7 +1597,7 @@
                 }
                 const produit = produits.find(p => p._id === id);
                 if (!produit) {
-                    showNotification('❌ Produit non trouvé', 'error');
+                    showNotification('Produit non trouvé', 'error');
                     return;
                 }
                 const note = prompt('Votre note sur 5 :', '5');
@@ -1608,7 +1610,7 @@
                 const commentaire = prompt('Votre commentaire (optionnel) :', '');
                 try {
                     await window.SineAPI.addReview(id, numNote, commentaire || '');
-                    showNotification('✅ Avis envoyé, merci !', 'success');
+                    showNotification('Avis envoyé, merci !', 'success');
                 } catch (error) {
                     showNotification(error.message || 'Erreur lors de l\'envoi de l\'avis.', 'error');
                 }
@@ -1756,7 +1758,7 @@
                 } catch (e) {}
             }, 60000);
 
-            console.log('✅ Collections SINE.SHOP chargé');
+            console.log('Collections SINE.SHOP chargé');
         })();
     </script>
 

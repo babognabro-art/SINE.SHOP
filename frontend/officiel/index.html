@@ -790,6 +790,8 @@
         ::-webkit-scrollbar-thumb { background: rgba(250,204,21,0.5); border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(250,204,21,0.7); }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -806,10 +808,10 @@
             <span class="official-badge"><i class="fa-solid fa-crown"></i> <span id="officialBadge">Centre Officiel</span></span>
             <span class="user-count"><i class="fa-solid fa-users"></i> <span id="userCount">0</span>/6</span>
             <select class="lang-select" id="langSelect">
-                <option value="fr">🇫🇷 Français</option>
-                <option value="en">🇬🇧 English</option>
-                <option value="es">🇪🇸 Español</option>
-                <option value="ar">🇸🇦 العربية</option>
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="ar">العربية</option>
             </select>
             <button class="btn-logout" id="btnLogout" style="display:none;">
                 <i class="fa-solid fa-sign-out-alt"></i> <span id="logoutText">Déconnexion</span>
@@ -823,8 +825,8 @@
             <div class="logo">
                 SINE.<span>SH</span><span class="heart">♡</span><span>P</span>
             </div>
-            <p class="subtitle" id="loginSubtitle">🔐 Accès au Centre Officiel</p>
-            <p class="max-users" id="maxUsersText">👥 <strong id="maxUsersCount">0</strong> utilisateurs enregistrés sur <strong>6</strong> maximum</p>
+            <p class="subtitle" id="loginSubtitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-keyhole"></use></svg> Accès au Centre Officiel</p>
+            <p class="max-users" id="maxUsersText"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg> <strong id="maxUsersCount">0</strong> utilisateurs enregistrés sur <strong>6</strong> maximum</p>
             
             <div id="loginFormContainer">
                 <form id="officialLoginForm">
@@ -836,9 +838,9 @@
                         <label id="loginPassLabel">Mot de passe</label>
                         <input type="password" id="officialPassword" placeholder="••••••••" required>
                     </div>
-                    <button type="submit" class="btn-primary" id="loginBtn">🔓 Se connecter</button>
+                    <button type="submit" class="btn-primary" id="loginBtn"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-open"></use></svg> Se connecter</button>
                     <div class="error-msg" id="loginError">Identifiant ou mot de passe incorrect</div>
-                    <div class="success-msg" id="loginSuccess">✅ Connexion réussie !</div>
+                    <div class="success-msg" id="loginSuccess"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Connexion réussie !</div>
                     <div class="security-note">
                         <i class="fa-solid fa-shield-halved"></i> <span id="securityNote">Accès sécurisé - 6 utilisateurs maximum</span>
                     </div>
@@ -862,9 +864,9 @@
                         <label id="regConfirmLabel">Confirmer le mot de passe <span class="required">*</span></label>
                         <input type="password" id="regConfirmPassword" placeholder="••••••••" required>
                     </div>
-                    <button type="submit" class="btn-primary" id="registerBtn" style="background:linear-gradient(135deg,#22c55e,#16a34a);">📝 Créer mon compte</button>
+                    <button type="submit" class="btn-primary" id="registerBtn" style="background:linear-gradient(135deg,#22c55e,#16a34a);"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-square-pen"></use></svg> Créer mon compte</button>
                     <div class="error-msg" id="registerError"></div>
-                    <div class="success-msg" id="registerSuccess">✅ Compte créé avec succès !</div>
+                    <div class="success-msg" id="registerSuccess"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Compte créé avec succès !</div>
                     <div style="text-align:center;font-size:0.7rem;color:#94a3b8;margin-top:8px;">
                         <i class="fa-solid fa-info-circle"></i> <span id="regInfo">Seuls 6 utilisateurs peuvent accéder au Centre Officiel</span>
                     </div>
@@ -879,10 +881,10 @@
     <main class="official-layout" id="officialLayout" style="display:none;">
         <aside class="official-sidebar" id="officialSidebar">
             <div class="user-info">
-                <div class="avatar" id="userAvatar">⭐</div>
+                <div class="avatar" id="userAvatar"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></div>
                 <div>
                     <div class="name" id="userName">Centre Officiel</div>
-                    <div class="role" id="userRole">⭐ Administrateur</div>
+                    <div class="role" id="userRole"><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> Administrateur</div>
                 </div>
             </div>
             <nav id="sidebarNav">
@@ -903,7 +905,7 @@
             <!-- DASHBOARD -->
             <div class="content-section active" id="sectionDashboard">
                 <div class="page-title">
-                    <span id="dashboardTitle">📊 Tableau de bord officiel</span>
+                    <span id="dashboardTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg> Tableau de bord officiel</span>
                     <span class="live-badge"><i class="fa-solid fa-circle"></i> <span id="liveText">LIVE</span></span>
                 </div>
                 <p class="page-subtitle" id="dashboardSubtitle">Vue d'ensemble globale de toutes les activités SINE.SHOP.</p>
@@ -917,11 +919,11 @@
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;">
                     <div style="background:rgba(255,255,255,0.6);border-radius:14px;padding:16px;border:1px solid rgba(0,0,0,0.04);">
-                        <h4 style="font-family:'Cormorant Garamond',serif;color:#0a2a44;margin-bottom:8px;" id="recentActivityTitle">⚡ Activités récentes</h4>
+                        <h4 style="font-family:'Cormorant Garamond',serif;color:#0a2a44;margin-bottom:8px;" id="recentActivityTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-zap"></use></svg> Activités récentes</h4>
                         <div class="activity-feed" id="recentActivityFeed"><div style="text-align:center;color:#94a3b8;padding:20px;" id="noRecentActivity">Aucune activité récente</div></div>
                     </div>
                     <div style="background:rgba(255,255,255,0.6);border-radius:14px;padding:16px;border:1px solid rgba(0,0,0,0.04);">
-                        <h4 style="font-family:'Cormorant Garamond',serif;color:#0a2a44;margin-bottom:8px;" id="systemStatusTitle">🟢 État du système</h4>
+                        <h4 style="font-family:'Cormorant Garamond',serif;color:#0a2a44;margin-bottom:8px;" id="systemStatusTitle"><svg class="si si-dot-green" aria-hidden="true"><use href="/icons.svg#i-circle"></use></svg> État du système</h4>
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                             <div style="background:rgba(255,255,255,0.6);border-radius:10px;padding:12px;border:1px solid rgba(0,0,0,0.04);text-align:center;"><div style="font-size:0.7rem;color:#6a8aaa;">API</div><div style="color:#22c55e;font-weight:700;"><i class="fa-solid fa-circle"></i> En ligne</div></div>
                             <div style="background:rgba(255,255,255,0.6);border-radius:10px;padding:12px;border:1px solid rgba(0,0,0,0.04);text-align:center;"><div style="font-size:0.7rem;color:#6a8aaa;">BDD</div><div style="color:#22c55e;font-weight:700;"><i class="fa-solid fa-circle"></i> Connectée</div></div>
@@ -934,14 +936,14 @@
 
             <!-- ACTIVITÉS -->
             <div class="content-section" id="sectionActivity">
-                <div class="page-title"><span id="activityTitle">⚡ Flux d'activités</span></div>
+                <div class="page-title"><span id="activityTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-zap"></use></svg> Flux d'activités</span></div>
                 <p class="page-subtitle" id="activitySubtitle">Toutes les activités en temps réel de la plateforme.</p>
                 <div class="activity-feed" id="fullActivityFeed" style="max-height:600px;"><div style="text-align:center;color:#94a3b8;padding:30px;" id="noActivityData">Aucune activité à afficher</div></div>
             </div>
 
             <!-- UTILISATEURS -->
             <div class="content-section" id="sectionUsers">
-                <div class="page-title"><span id="usersTitle">👥 Gestion des utilisateurs</span></div>
+                <div class="page-title"><span id="usersTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg> Gestion des utilisateurs</span></div>
                 <p class="page-subtitle" id="usersSubtitle">Gérez tous les utilisateurs de la plateforme.</p>
                 <div class="table-wrapper">
                     <table>
@@ -953,51 +955,51 @@
 
             <!-- ADMINISTRATEURS -->
             <div class="content-section" id="sectionAdmins">
-                <div class="page-title"><span id="adminsTitle">🛡️ Administrateurs</span></div>
+                <div class="page-title"><span id="adminsTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg> Administrateurs</span></div>
                 <p class="page-subtitle" id="adminsSubtitle">Gestion des administrateurs.</p>
                 <div class="table-wrapper"><table><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Actions</th></tr></thead><tbody id="adminsTableBody"></tbody></table></div>
             </div>
 
             <!-- LIVREURS -->
             <div class="content-section" id="sectionLivreurs">
-                <div class="page-title"><span id="livreursTitle">🚚 Livreurs</span></div>
+                <div class="page-title"><span id="livreursTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-truck"></use></svg> Livreurs</span></div>
                 <p class="page-subtitle" id="livreursSubtitle">Gestion des livreurs.</p>
                 <div class="table-wrapper"><table><thead><tr><th>Nom</th><th>Zone</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="livreursTableBody"></tbody></table></div>
             </div>
 
             <!-- AFFILIÉS -->
             <div class="content-section" id="sectionAffiliates">
-                <div class="page-title"><span id="affiliatesTitle">🤝 Affiliés</span></div>
+                <div class="page-title"><span id="affiliatesTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-handshake"></use></svg> Affiliés</span></div>
                 <p class="page-subtitle" id="affiliatesSubtitle">Gestion des affiliés.</p>
                 <div class="table-wrapper"><table><thead><tr><th>Nom</th><th>Code</th><th>Gains</th><th>Actions</th></tr></thead><tbody id="affiliatesTableBody"></tbody></table></div>
             </div>
 
             <!-- PRODUITS -->
             <div class="content-section" id="sectionProducts">
-                <div class="page-title"><span id="productsTitle">📦 Produits</span></div>
+                <div class="page-title"><span id="productsTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Produits</span></div>
                 <p class="page-subtitle" id="productsSubtitle">Gestion des produits.</p>
                 <div class="table-wrapper"><table><thead><tr><th>Nom</th><th>Vendeur</th><th>Prix</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="productsTableBody"></tbody></table></div>
             </div>
 
             <!-- COMMANDES -->
             <div class="content-section" id="sectionOrders">
-                <div class="page-title"><span id="ordersTitle">📦 Commandes</span></div>
+                <div class="page-title"><span id="ordersTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Commandes</span></div>
                 <p class="page-subtitle" id="ordersSubtitle">Gestion des commandes.</p>
                 <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Client</th><th>Total</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="ordersTableBody"></tbody></table></div>
             </div>
 
             <!-- PAIEMENTS -->
             <div class="content-section" id="sectionPayments">
-                <div class="page-title"><span id="paymentsTitle">💳 Paiements</span></div>
+                <div class="page-title"><span id="paymentsTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-credit-card"></use></svg> Paiements</span></div>
                 <p class="page-subtitle" id="paymentsSubtitle">Gestion des paiements.</p>
                 <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Utilisateur</th><th>Montant</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="paymentsTableBody"></tbody></table></div>
             </div>
 
             <!-- PARAMÈTRES -->
             <div class="content-section" id="sectionSettings">
-                <div class="page-title"><span id="settingsTitle">⚙️ Paramètres</span></div>
+                <div class="page-title"><span id="settingsTitle"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-settings"></use></svg> Paramètres</span></div>
                 <p class="page-subtitle" id="settingsSubtitle">Configurez vos préférences.</p>
-                <div class="form-group"><label id="labelLangue">Langue</label><select id="settingsLang"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="ar">🇸🇦 العربية</option></select></div>
+                <div class="form-group"><label id="labelLangue">Langue</label><select id="settingsLang"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option></select></div>
                 <div class="form-group"><label id="labelDevise">Devise</label><select id="settingsCurrency"><option value="XOF">FCFA</option><option value="EUR">Euro</option><option value="USD">Dollar</option></select></div>
                 <button class="btn-primary" id="btnSaveSettings"><i class="fa-solid fa-save"></i> <span id="saveSettingsBtn">Enregistrer</span></button>
             </div>
@@ -1018,7 +1020,7 @@
     <script src="/js/api.js"></script>
     <script>
     /* =========================================================
-       ⚠️ CE BLOC EST LA VERSION D'ORIGINE REÇUE — ENTIÈREMENT
+       CE BLOC EST LA VERSION D'ORIGINE REÇUE — ENTIÈREMENT
        NON SÉCURISÉE ET DÉCONNECTÉE DU VRAI BACKEND (voir résumé
        envoyé à l'utilisateur). Conservée temporairement le temps
        de livrer la reconstruction complète dans un prochain tour :
@@ -1086,106 +1088,106 @@
             // =========================================================
             const TRANSLATIONS = {
                 fr: {
-                    officialBadge: 'Centre Officiel', logout: 'Déconnexion', loginSubtitle: '🔐 Accès au Centre Officiel',
-                    loginUserLabel: 'Identifiant', loginPassLabel: 'Mot de passe', loginBtn: '🔓 Se connecter',
+                    officialBadge: 'Centre Officiel', logout: 'Déconnexion', loginSubtitle: 'Accès au Centre Officiel',
+                    loginUserLabel: 'Identifiant', loginPassLabel: 'Mot de passe', loginBtn: 'Se connecter',
                     securityNote: 'Accès sécurisé - 6 utilisateurs maximum', loginError: 'Identifiant ou mot de passe incorrect',
-                    loginSuccess: '✅ Connexion réussie !', registerPrompt: 'Pas encore de compte ? Créez-en un (places disponibles)',
+                    loginSuccess: 'Connexion réussie !', registerPrompt: 'Pas encore de compte ? Créez-en un (places disponibles)',
                     regUserLabel: 'Identifiant', regPassLabel: 'Mot de passe', regConfirmLabel: 'Confirmer le mot de passe',
-                    registerBtn: '📝 Créer mon compte', regInfo: 'Seuls 6 utilisateurs peuvent accéder au Centre Officiel',
-                    registerError: 'Erreur lors de la création du compte', registerSuccess: '✅ Compte créé avec succès !',
+                    registerBtn: 'Créer mon compte', regInfo: 'Seuls 6 utilisateurs peuvent accéder au Centre Officiel',
+                    registerError: 'Erreur lors de la création du compte', registerSuccess: 'Compte créé avec succès !',
                     navDashboard: 'Tableau de bord', navActivity: 'Activités', navUsers: 'Utilisateurs', navAdmins: 'Administrateurs',
                     navLivreurs: 'Livreurs', navAffiliates: 'Affiliés', navProducts: 'Produits', navOrders: 'Commandes',
-                    navPayments: 'Paiements', navSettings: 'Paramètres', dashboardTitle: '📊 Tableau de bord officiel',
+                    navPayments: 'Paiements', navSettings: 'Paramètres', dashboardTitle: 'Tableau de bord officiel',
                     dashboardSubtitle: "Vue d'ensemble globale de toutes les activités SINE.SHOP.", statTotalProducts: 'Produits',
                     statTotalUsers: 'Utilisateurs', statTotalOrders: 'Commandes', statRevenue: 'Revenus',
-                    statAdminsCount: 'Administrateurs', statReportsCount: 'Signalements', recentActivityTitle: '⚡ Activités récentes',
-                    systemStatusTitle: '🟢 État du système', noRecentActivity: 'Aucune activité récente',
-                    activityTitle: "⚡ Flux d'activités", activitySubtitle: 'Toutes les activités en temps réel de la plateforme.',
-                    noActivityData: 'Aucune activité à afficher', usersTitle: '👥 Gestion des utilisateurs',
+                    statAdminsCount: 'Administrateurs', statReportsCount: 'Signalements', recentActivityTitle: 'Activités récentes',
+                    systemStatusTitle: 'État du système', noRecentActivity: 'Aucune activité récente',
+                    activityTitle: "Flux d'activités", activitySubtitle: 'Toutes les activités en temps réel de la plateforme.',
+                    noActivityData: 'Aucune activité à afficher', usersTitle: 'Gestion des utilisateurs',
                     usersSubtitle: 'Gérez tous les utilisateurs de la plateforme.', colUserName: 'Nom', colUserEmail: 'Email',
                     colUserRole: 'Rôle', colUserStatus: 'Statut', colUserActions: 'Actions', noUsersData: 'Aucun utilisateur',
-                    adminsTitle: '🛡️ Administrateurs', adminsSubtitle: 'Gestion des administrateurs.', livreursTitle: '🚚 Livreurs',
-                    livreursSubtitle: 'Gestion des livreurs.', affiliatesTitle: '🤝 Affiliés', affiliatesSubtitle: 'Gestion des affiliés.',
-                    productsTitle: '📦 Produits', productsSubtitle: 'Gestion des produits.', ordersTitle: '📦 Commandes',
-                    ordersSubtitle: 'Gestion des commandes.', paymentsTitle: '💳 Paiements', paymentsSubtitle: 'Attribution des paies aux vendeurs et affiliés.',
-                    settingsTitle: '⚙️ Paramètres', settingsSubtitle: 'Configurez vos préférences.', labelLangue: 'Langue',
+                    adminsTitle: 'Administrateurs', adminsSubtitle: 'Gestion des administrateurs.', livreursTitle: 'Livreurs',
+                    livreursSubtitle: 'Gestion des livreurs.', affiliatesTitle: 'Affiliés', affiliatesSubtitle: 'Gestion des affiliés.',
+                    productsTitle: 'Produits', productsSubtitle: 'Gestion des produits.', ordersTitle: 'Commandes',
+                    ordersSubtitle: 'Gestion des commandes.', paymentsTitle: 'Paiements', paymentsSubtitle: 'Attribution des paies aux vendeurs et affiliés.',
+                    settingsTitle: 'Paramètres', settingsSubtitle: 'Configurez vos préférences.', labelLangue: 'Langue',
                     labelDevise: 'Devise', saveSettingsBtn: 'Enregistrer', liveText: 'LIVE',
                 },
                 en: {
-                    officialBadge: 'Official Center', logout: 'Logout', loginSubtitle: '🔐 Access to Official Center',
-                    loginUserLabel: 'Username', loginPassLabel: 'Password', loginBtn: '🔓 Login',
+                    officialBadge: 'Official Center', logout: 'Logout', loginSubtitle: 'Access to Official Center',
+                    loginUserLabel: 'Username', loginPassLabel: 'Password', loginBtn: 'Login',
                     securityNote: 'Secure access - 6 users maximum', loginError: 'Incorrect username or password',
-                    loginSuccess: '✅ Login successful!', registerPrompt: 'No account yet? Create one (spots available)',
+                    loginSuccess: 'Login successful!', registerPrompt: 'No account yet? Create one (spots available)',
                     regUserLabel: 'Username', regPassLabel: 'Password', regConfirmLabel: 'Confirm password',
-                    registerBtn: '📝 Create account', regInfo: 'Only 6 users can access the Official Center',
-                    registerError: 'Error creating account', registerSuccess: '✅ Account created successfully!',
+                    registerBtn: 'Create account', regInfo: 'Only 6 users can access the Official Center',
+                    registerError: 'Error creating account', registerSuccess: 'Account created successfully!',
                     navDashboard: 'Dashboard', navActivity: 'Activities', navUsers: 'Users', navAdmins: 'Administrators',
                     navLivreurs: 'Deliverers', navAffiliates: 'Affiliates', navProducts: 'Products', navOrders: 'Orders',
-                    navPayments: 'Payments', navSettings: 'Settings', dashboardTitle: '📊 Official Dashboard',
+                    navPayments: 'Payments', navSettings: 'Settings', dashboardTitle: 'Official Dashboard',
                     dashboardSubtitle: 'Global overview of all SINE.SHOP activities.', statTotalProducts: 'Products',
                     statTotalUsers: 'Users', statTotalOrders: 'Orders', statRevenue: 'Revenue',
-                    statAdminsCount: 'Administrators', statReportsCount: 'Reports', recentActivityTitle: '⚡ Recent activities',
-                    systemStatusTitle: '🟢 System status', noRecentActivity: 'No recent activity', activityTitle: '⚡ Activity feed',
+                    statAdminsCount: 'Administrators', statReportsCount: 'Reports', recentActivityTitle: 'Recent activities',
+                    systemStatusTitle: 'System status', noRecentActivity: 'No recent activity', activityTitle: 'Activity feed',
                     activitySubtitle: 'All real-time platform activities.', noActivityData: 'No activity to display',
-                    usersTitle: '👥 User management', usersSubtitle: 'Manage all platform users.', colUserName: 'Name',
+                    usersTitle: 'User management', usersSubtitle: 'Manage all platform users.', colUserName: 'Name',
                     colUserEmail: 'Email', colUserRole: 'Role', colUserStatus: 'Status', colUserActions: 'Actions',
-                    noUsersData: 'No users', adminsTitle: '🛡️ Administrators', adminsSubtitle: 'Administrators management.',
-                    livreursTitle: '🚚 Deliverers', livreursSubtitle: 'Deliverers management.', affiliatesTitle: '🤝 Affiliates',
-                    affiliatesSubtitle: 'Affiliates management.', productsTitle: '📦 Products', productsSubtitle: 'Products management.',
-                    ordersTitle: '📦 Orders', ordersSubtitle: 'Orders management.', paymentsTitle: '💳 Payments',
-                    paymentsSubtitle: 'Payout attribution for sellers and affiliates.', settingsTitle: '⚙️ Settings',
+                    noUsersData: 'No users', adminsTitle: 'Administrators', adminsSubtitle: 'Administrators management.',
+                    livreursTitle: 'Deliverers', livreursSubtitle: 'Deliverers management.', affiliatesTitle: 'Affiliates',
+                    affiliatesSubtitle: 'Affiliates management.', productsTitle: 'Products', productsSubtitle: 'Products management.',
+                    ordersTitle: 'Orders', ordersSubtitle: 'Orders management.', paymentsTitle: 'Payments',
+                    paymentsSubtitle: 'Payout attribution for sellers and affiliates.', settingsTitle: 'Settings',
                     settingsSubtitle: 'Configure your preferences.', labelLangue: 'Language', labelDevise: 'Currency',
                     saveSettingsBtn: 'Save', liveText: 'LIVE',
                 },
                 es: {
-                    officialBadge: 'Centro Oficial', logout: 'Cerrar sesión', loginSubtitle: '🔐 Acceso al Centro Oficial',
-                    loginUserLabel: 'Usuario', loginPassLabel: 'Contraseña', loginBtn: '🔓 Iniciar sesión',
+                    officialBadge: 'Centro Oficial', logout: 'Cerrar sesión', loginSubtitle: 'Acceso al Centro Oficial',
+                    loginUserLabel: 'Usuario', loginPassLabel: 'Contraseña', loginBtn: 'Iniciar sesión',
                     securityNote: 'Acceso seguro - 6 usuarios máximo', loginError: 'Usuario o contraseña incorrectos',
-                    loginSuccess: '✅ ¡Inicio de sesión exitoso!', registerPrompt: '¿No tienes cuenta? Crea una (plazas disponibles)',
+                    loginSuccess: '¡Inicio de sesión exitoso!', registerPrompt: '¿No tienes cuenta? Crea una (plazas disponibles)',
                     regUserLabel: 'Usuario', regPassLabel: 'Contraseña', regConfirmLabel: 'Confirmar contraseña',
-                    registerBtn: '📝 Crear cuenta', regInfo: 'Solo 6 usuarios pueden acceder al Centro Oficial',
-                    registerError: 'Error al crear la cuenta', registerSuccess: '✅ ¡Cuenta creada exitosamente!',
+                    registerBtn: 'Crear cuenta', regInfo: 'Solo 6 usuarios pueden acceder al Centro Oficial',
+                    registerError: 'Error al crear la cuenta', registerSuccess: '¡Cuenta creada exitosamente!',
                     navDashboard: 'Panel de control', navActivity: 'Actividades', navUsers: 'Usuarios', navAdmins: 'Administradores',
                     navLivreurs: 'Repartidores', navAffiliates: 'Afiliados', navProducts: 'Productos', navOrders: 'Pedidos',
-                    navPayments: 'Pagos', navSettings: 'Configuración', dashboardTitle: '📊 Panel oficial',
+                    navPayments: 'Pagos', navSettings: 'Configuración', dashboardTitle: 'Panel oficial',
                     dashboardSubtitle: 'Visión global de todas las actividades de SINE.SHOP.', statTotalProducts: 'Productos',
                     statTotalUsers: 'Usuarios', statTotalOrders: 'Pedidos', statRevenue: 'Ingresos',
-                    statAdminsCount: 'Administradores', statReportsCount: 'Informes', recentActivityTitle: '⚡ Actividades recientes',
-                    systemStatusTitle: '🟢 Estado del sistema', noRecentActivity: 'Sin actividad reciente',
-                    activityTitle: '⚡ Flujo de actividades', activitySubtitle: 'Todas las actividades en tiempo real.',
-                    noActivityData: 'Sin actividades para mostrar', usersTitle: '👥 Gestión de usuarios',
+                    statAdminsCount: 'Administradores', statReportsCount: 'Informes', recentActivityTitle: 'Actividades recientes',
+                    systemStatusTitle: 'Estado del sistema', noRecentActivity: 'Sin actividad reciente',
+                    activityTitle: 'Flujo de actividades', activitySubtitle: 'Todas las actividades en tiempo real.',
+                    noActivityData: 'Sin actividades para mostrar', usersTitle: 'Gestión de usuarios',
                     usersSubtitle: 'Gestiona todos los usuarios de la plataforma.', colUserName: 'Nombre', colUserEmail: 'Correo',
                     colUserRole: 'Rol', colUserStatus: 'Estado', colUserActions: 'Acciones', noUsersData: 'Sin usuarios',
-                    adminsTitle: '🛡️ Administradores', adminsSubtitle: 'Gestión de administradores.', livreursTitle: '🚚 Repartidores',
-                    livreursSubtitle: 'Gestión de repartidores.', affiliatesTitle: '🤝 Afiliados', affiliatesSubtitle: 'Gestión de afiliados.',
-                    productsTitle: '📦 Productos', productsSubtitle: 'Gestión de productos.', ordersTitle: '📦 Pedidos',
-                    ordersSubtitle: 'Gestión de pedidos.', paymentsTitle: '💳 Pagos', paymentsSubtitle: 'Atribución de pagos a vendedores y afiliados.',
-                    settingsTitle: '⚙️ Configuración', settingsSubtitle: 'Configura tus preferencias.', labelLangue: 'Idioma',
+                    adminsTitle: 'Administradores', adminsSubtitle: 'Gestión de administradores.', livreursTitle: 'Repartidores',
+                    livreursSubtitle: 'Gestión de repartidores.', affiliatesTitle: 'Afiliados', affiliatesSubtitle: 'Gestión de afiliados.',
+                    productsTitle: 'Productos', productsSubtitle: 'Gestión de productos.', ordersTitle: 'Pedidos',
+                    ordersSubtitle: 'Gestión de pedidos.', paymentsTitle: 'Pagos', paymentsSubtitle: 'Atribución de pagos a vendedores y afiliados.',
+                    settingsTitle: 'Configuración', settingsSubtitle: 'Configura tus preferencias.', labelLangue: 'Idioma',
                     labelDevise: 'Moneda', saveSettingsBtn: 'Guardar', liveText: 'EN VIVO',
                 },
                 ar: {
-                    officialBadge: 'المركز الرسمي', logout: 'تسجيل الخروج', loginSubtitle: '🔐 الوصول إلى المركز الرسمي',
-                    loginUserLabel: 'اسم المستخدم', loginPassLabel: 'كلمة المرور', loginBtn: '🔓 تسجيل الدخول',
+                    officialBadge: 'المركز الرسمي', logout: 'تسجيل الخروج', loginSubtitle: 'الوصول إلى المركز الرسمي',
+                    loginUserLabel: 'اسم المستخدم', loginPassLabel: 'كلمة المرور', loginBtn: 'تسجيل الدخول',
                     securityNote: 'وصول آمن - 6 مستخدمين كحد أقصى', loginError: 'اسم المستخدم أو كلمة المرور غير صحيحة',
-                    loginSuccess: '✅ تم تسجيل الدخول بنجاح!', registerPrompt: 'ليس لديك حساب؟ أنشئ واحداً (مكان متاح)',
+                    loginSuccess: 'تم تسجيل الدخول بنجاح!', registerPrompt: 'ليس لديك حساب؟ أنشئ واحداً (مكان متاح)',
                     regUserLabel: 'اسم المستخدم', regPassLabel: 'كلمة المرور', regConfirmLabel: 'تأكيد كلمة المرور',
-                    registerBtn: '📝 إنشاء حساب', regInfo: 'يمكن لـ 6 مستخدمين فقط الوصول إلى المركز الرسمي',
-                    registerError: 'خطأ في إنشاء الحساب', registerSuccess: '✅ تم إنشاء الحساب بنجاح!',
+                    registerBtn: 'إنشاء حساب', regInfo: 'يمكن لـ 6 مستخدمين فقط الوصول إلى المركز الرسمي',
+                    registerError: 'خطأ في إنشاء الحساب', registerSuccess: 'تم إنشاء الحساب بنجاح!',
                     navDashboard: 'لوحة التحكم', navActivity: 'الأنشطة', navUsers: 'المستخدمين', navAdmins: 'المديرين',
                     navLivreurs: 'المندوبين', navAffiliates: 'الشركاء', navProducts: 'المنتجات', navOrders: 'الطلبات',
-                    navPayments: 'المدفوعات', navSettings: 'الإعدادات', dashboardTitle: '📊 لوحة التحكم الرسمية',
+                    navPayments: 'المدفوعات', navSettings: 'الإعدادات', dashboardTitle: 'لوحة التحكم الرسمية',
                     dashboardSubtitle: 'نظرة عامة شاملة على جميع أنشطة SINE.SHOP.', statTotalProducts: 'المنتجات',
                     statTotalUsers: 'المستخدمين', statTotalOrders: 'الطلبات', statRevenue: 'الإيرادات',
-                    statAdminsCount: 'المديرين', statReportsCount: 'التقارير', recentActivityTitle: '⚡ الأنشطة الأخيرة',
-                    systemStatusTitle: '🟢 حالة النظام', noRecentActivity: 'لا توجد أنشطة حديثة', activityTitle: '⚡ تدفق الأنشطة',
+                    statAdminsCount: 'المديرين', statReportsCount: 'التقارير', recentActivityTitle: 'الأنشطة الأخيرة',
+                    systemStatusTitle: 'حالة النظام', noRecentActivity: 'لا توجد أنشطة حديثة', activityTitle: 'تدفق الأنشطة',
                     activitySubtitle: 'جميع أنشطة المنصة في الوقت الفعلي.', noActivityData: 'لا توجد أنشطة لعرضها',
-                    usersTitle: '👥 إدارة المستخدمين', usersSubtitle: 'إدارة جميع مستخدمي المنصة.', colUserName: 'الاسم',
+                    usersTitle: 'إدارة المستخدمين', usersSubtitle: 'إدارة جميع مستخدمي المنصة.', colUserName: 'الاسم',
                     colUserEmail: 'البريد الإلكتروني', colUserRole: 'الدور', colUserStatus: 'الحالة', colUserActions: 'إجراءات',
-                    noUsersData: 'لا يوجد مستخدمين', adminsTitle: '🛡️ المديرين', adminsSubtitle: 'إدارة المديرين.',
-                    livreursTitle: '🚚 المندوبين', livreursSubtitle: 'إدارة المندوبين.', affiliatesTitle: '🤝 الشركاء',
-                    affiliatesSubtitle: 'إدارة الشركاء.', productsTitle: '📦 المنتجات', productsSubtitle: 'إدارة المنتجات.',
-                    ordersTitle: '📦 الطلبات', ordersSubtitle: 'إدارة الطلبات.', paymentsTitle: '💳 المدفوعات',
-                    paymentsSubtitle: 'تخصيص المدفوعات للبائعين والشركاء.', settingsTitle: '⚙️ الإعدادات',
+                    noUsersData: 'لا يوجد مستخدمين', adminsTitle: 'المديرين', adminsSubtitle: 'إدارة المديرين.',
+                    livreursTitle: 'المندوبين', livreursSubtitle: 'إدارة المندوبين.', affiliatesTitle: 'الشركاء',
+                    affiliatesSubtitle: 'إدارة الشركاء.', productsTitle: 'المنتجات', productsSubtitle: 'إدارة المنتجات.',
+                    ordersTitle: 'الطلبات', ordersSubtitle: 'إدارة الطلبات.', paymentsTitle: 'المدفوعات',
+                    paymentsSubtitle: 'تخصيص المدفوعات للبائعين والشركاء.', settingsTitle: 'الإعدادات',
                     settingsSubtitle: 'تهيئة تفضيلاتك.', labelLangue: 'اللغة', labelDevise: 'العملة', saveSettingsBtn: 'حفظ', liveText: 'مباشر',
                 }
             };
@@ -1300,10 +1302,10 @@
                     setOfficialToken(result.token);
                     document.getElementById('loginError').classList.remove('show');
                     document.getElementById('loginSuccess').classList.add('show');
-                    document.getElementById('userRole').textContent = result.user.role === 'owner' ? '⭐ Boss' : '🛡️ Admin';
+                    document.getElementById('userRole').textContent = result.user.role === 'owner' ? 'Boss' : 'Admin';
                     showDashboardScreen(result.user.username);
                     loadAllData();
-                    showNotification('✅ Connexion réussie !', 'success');
+                    showNotification('Connexion réussie !', 'success');
                     setTimeout(() => document.getElementById('loginSuccess').classList.remove('show'), 3000);
                 } catch (error) {
                     document.getElementById('loginError').textContent = error.message || getTranslation('loginError');
@@ -1337,11 +1339,11 @@
                         body: JSON.stringify({ username, password, confirmPassword }),
                     });
                     setOfficialToken(result.token);
-                    document.getElementById('registerSuccess').textContent = '✅ Compte créé avec succès !';
+                    document.getElementById('registerSuccess').textContent = 'Compte créé avec succès !';
                     document.getElementById('registerSuccess').classList.add('show');
-                    showNotification('✅ Compte créé avec succès !', 'success');
+                    showNotification('Compte créé avec succès !', 'success');
                     setTimeout(() => {
-                        document.getElementById('userRole').textContent = result.user.role === 'owner' ? '⭐ Boss' : '🛡️ Admin';
+                        document.getElementById('userRole').textContent = result.user.role === 'owner' ? 'Boss' : 'Admin';
                         showDashboardScreen(result.user.username);
                         loadAllData();
                     }, 1200);
@@ -1357,7 +1359,7 @@
                 if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
                     clearOfficialToken();
                     showLoginScreen();
-                    showNotification('🔒 Déconnecté', 'info');
+                    showNotification('Déconnecté', 'info');
                 }
             });
 
@@ -1436,7 +1438,7 @@
                     generateActivities(allUsersCache);
                 } catch (e) {
                     console.error('Erreur chargement utilisateurs:', e);
-                    showNotification('❌ Erreur lors du chargement des utilisateurs.', 'error');
+                    showNotification('Erreur lors du chargement des utilisateurs.', 'error');
                 }
             }
 
@@ -1663,39 +1665,39 @@
                 if (!confirm('Bloquer ce compte ? Il ne pourra plus se connecter tant qu\'il n\'est pas débloqué.')) return;
                 try {
                     await officialApiCall(`/users/${id}/status`, { method: 'PUT', body: JSON.stringify({ status: 'suspended' }) });
-                    showNotification('🚫 Compte bloqué.', 'success');
+                    showNotification('Compte bloqué.', 'success');
                     loadUsersData();
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur.'), 'error');
+                    showNotification('' + (e.message || 'Erreur.'), 'error');
                 }
             };
             window.unblockOfficialUser = async function(id) {
                 try {
                     await officialApiCall(`/users/${id}/status`, { method: 'PUT', body: JSON.stringify({ status: 'active' }) });
-                    showNotification('✅ Compte débloqué.', 'success');
+                    showNotification('Compte débloqué.', 'success');
                     loadUsersData();
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur.'), 'error');
+                    showNotification('' + (e.message || 'Erreur.'), 'error');
                 }
             };
             window.deleteOfficialUser = async function(id) {
                 if (!confirm('Supprimer définitivement ce compte ? Cette action est irréversible.')) return;
                 try {
                     await officialApiCall(`/users/${id}`, { method: 'DELETE' });
-                    showNotification('🗑️ Compte supprimé.', 'success');
+                    showNotification('Compte supprimé.', 'success');
                     loadUsersData();
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur.'), 'error');
+                    showNotification('' + (e.message || 'Erreur.'), 'error');
                 }
             };
             window.payOfficialWithdrawal = async function(id) {
                 if (!confirm('Confirmer que ce retrait a bien été payé (virement/Mobile Money effectué manuellement) ?')) return;
                 try {
                     await officialApiCall(`/payments/${id}/pay`, { method: 'PUT' });
-                    showNotification('💳 Retrait marqué comme payé.', 'success');
+                    showNotification('Retrait marqué comme payé.', 'success');
                     loadPaymentsData();
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur.'), 'error');
+                    showNotification('' + (e.message || 'Erreur.'), 'error');
                 }
             };
             window.rejectOfficialWithdrawal = async function(id) {
@@ -1703,10 +1705,10 @@
                 if (!reason) return;
                 try {
                     await officialApiCall(`/payments/${id}/reject`, { method: 'PUT', body: JSON.stringify({ reason }) });
-                    showNotification('↩️ Demande rejetée.', 'success');
+                    showNotification('Demande rejetée.', 'success');
                     loadPaymentsData();
                 } catch (e) {
-                    showNotification('❌ ' + (e.message || 'Erreur.'), 'error');
+                    showNotification('' + (e.message || 'Erreur.'), 'error');
                 }
             };
 
@@ -1718,7 +1720,7 @@
                 const currency = document.getElementById('settingsCurrency').value;
                 localStorage.setItem('officialSettings', JSON.stringify({ lang, currency }));
                 applyLanguage(lang);
-                showNotification('✅ Paramètres enregistrés !', 'success');
+                showNotification('Paramètres enregistrés !', 'success');
             });
 
             // =========================================================
@@ -1754,7 +1756,7 @@
 
             checkOfficialSession();
 
-            console.log('✅ Centre Officiel SINE.SHOP - Chargé (connecté au vrai backend)');
+            console.log('Centre Officiel SINE.SHOP - Chargé (connecté au vrai backend)');
 
         })();
     </script>

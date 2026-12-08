@@ -18,7 +18,7 @@
 
     function connect() {
         if (typeof io === 'undefined') {
-            console.warn('⚠️ socket.io-client non chargé — ajoutez le script CDN avant socket-client.js');
+            console.warn('socket.io-client non chargé — ajoutez le script CDN avant socket-client.js');
             return null;
         }
         const token = localStorage.getItem('sineToken');

@@ -582,6 +582,8 @@
 }
 </style>
 
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body class="sine-auth-page">
 
@@ -609,7 +611,7 @@
 
     <main class="register-container">
         <div class="register-card">
-            <h1 data-translate="admin.register_title">🛡️ Créer un compte administrateur</h1>
+            <h1 data-translate="admin.register_title"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shield"></use></svg> Créer un compte administrateur</h1>
             <p class="subtitle" data-translate="admin.register_subtitle">Inscrivez-vous pour gérer la plateforme SINE.SHOP.</p>
 
             <form id="registerForm" autocomplete="on">
@@ -663,10 +665,10 @@
                     <label data-translate="admin.label_adminrole">Rôle</label>
                     <select id="adminRole" required>
                         <option value="" data-translate="admin.select_role">Sélectionnez un rôle</option>
-                        <option value="superadmin">👑 Super Administrateur</option>
-                        <option value="admin">🛡️ Administrateur</option>
-                        <option value="moderator">⚖️ Modérateur</option>
-                        <option value="support">💬 Support</option>
+                        <option value="superadmin">Super Administrateur</option>
+                        <option value="admin">Administrateur</option>
+                        <option value="moderator">Modérateur</option>
+                        <option value="support">Support</option>
                     </select>
                     <div style="font-size:0.75rem;color:#6a8aaa;margin-top:4px;">
                         <i class="fa-solid fa-info-circle"></i>
@@ -688,7 +690,7 @@
                             <div class="bar" id="strengthBar2"></div>
                             <div class="bar" id="strengthBar3"></div>
                             <div class="bar" id="strengthBar4"></div>
-                            <span class="text" id="strengthText">⚠️ Faible</span>
+                            <span class="text" id="strengthText"><svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg> Faible</span>
                         </div>
                         <div class="password-requirements" id="passwordRequirements">
                             <span class="req invalid" id="reqLength"><i class="fa-regular fa-circle"></i> 8-16 caractères</span>
@@ -732,7 +734,7 @@
                 <!-- VÉRIFICATION PAR EMAIL -->
                 <!-- ========================================================= -->
                 <div class="verification-section" id="verificationSection">
-                    <h3 style="font-size:1rem;margin-bottom:8px;">📧 Vérification par email</h3>
+                    <h3 style="font-size:1rem;margin-bottom:8px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Vérification par email</h3>
                     <p style="font-size:0.9rem;color:#4a6a8a;margin-bottom:12px;">
                         Un code de vérification a été envoyé à <strong id="verifyEmailDisplay"></strong>.
                     </p>
@@ -741,10 +743,10 @@
                     </p>
                     <div class="code-row">
                         <input type="text" id="verificationCode" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
-                        <button type="button" class="btn-verify" id="btnVerifyCode">✅ Vérifier</button>
+                        <button type="button" class="btn-verify" id="btnVerifyCode"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Vérifier</button>
                     </div>
                     <div class="status-message" id="verifyStatus"></div>
-                    <span class="resend-link" id="resendLink">📤 Renvoyer le code</span>
+                    <span class="resend-link" id="resendLink"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Renvoyer le code</span>
                     <span style="color:#6a8aaa;font-size:0.8rem;margin-left:12px;" id="countdownTimer"></span>
                 </div>
 
@@ -861,24 +863,24 @@
             // =========================================================
             const ROLE_DESCRIPTIONS = {
                 'superadmin': {
-                    fr: '👑 Accès total à toutes les fonctionnalités.',
-                    en: '👑 Full access to all features.',
-                    es: '👑 Acceso total a todas las funciones.'
+                    fr: 'Accès total à toutes les fonctionnalités.',
+                    en: 'Full access to all features.',
+                    es: 'Acceso total a todas las funciones.'
                 },
                 'admin': {
-                    fr: '🛡️ Gestion complète sans accès aux paramètres critiques.',
-                    en: '🛡️ Full management without access to critical settings.',
-                    es: '🛡️ Gestión completa sin acceso a configuraciones críticas.'
+                    fr: 'Gestion complète sans accès aux paramètres critiques.',
+                    en: 'Full management without access to critical settings.',
+                    es: 'Gestión completa sin acceso a configuraciones críticas.'
                 },
                 'moderator': {
-                    fr: '⚖️ Modération des contenus et gestion des signalements.',
-                    en: '⚖️ Content moderation and reports management.',
-                    es: '⚖️ Moderación de contenido y gestión de informes.'
+                    fr: 'Modération des contenus et gestion des signalements.',
+                    en: 'Content moderation and reports management.',
+                    es: 'Moderación de contenido y gestión de informes.'
                 },
                 'support': {
-                    fr: '💬 Gestion des demandes d\'aide et tickets support.',
-                    en: '💬 Help requests and support tickets management.',
-                    es: '💬 Gestión de solicitudes de ayuda y tickets de soporte.'
+                    fr: 'Gestion des demandes d\'aide et tickets support.',
+                    en: 'Help requests and support tickets management.',
+                    es: 'Gestión de solicitudes de ayuda y tickets de soporte.'
                 }
             };
 
@@ -979,13 +981,13 @@
                 });
 
                 if (password.length === 0) {
-                    text.textContent = '⚠️ Faible';
+                    text.textContent = 'Faible';
                 } else if (ratio < 0.5) {
-                    text.textContent = '⚠️ Faible';
+                    text.textContent = 'Faible';
                 } else if (ratio < 0.8) {
-                    text.textContent = '🔶 Moyen';
+                    text.textContent = 'Moyen';
                 } else {
-                    text.textContent = '✅ Fort';
+                    text.textContent = 'Fort';
                 }
 
                 return result.allValid;
@@ -1174,16 +1176,16 @@
 
                     btnRegister.classList.remove('loading');
                     btnRegister.disabled = true;
-                    btnRegister.querySelector('.text').textContent = '✅ Compte créé';
+                    btnRegister.querySelector('.text').textContent = 'Compte créé';
 
                     showAlert('Code envoyé ! Vérifiez votre boîte mail.', 'success');
-                    showNotification('📧 Code de vérification envoyé à votre email.', 'success');
+                    showNotification('Code de vérification envoyé à votre email.', 'success');
 
                     startCountdown(60);
 
                 } catch (error) {
                     console.error('Erreur:', error);
-                    showAlert('❌ ' + (error.message || 'Erreur lors de l\'inscription.'), 'error');
+                    showAlert('' + (error.message || 'Erreur lors de l\'inscription.'), 'error');
                     btnRegister.classList.remove('loading');
                     btnRegister.disabled = false;
                 }
@@ -1199,22 +1201,22 @@
                 const statusDiv = document.getElementById('verifyStatus');
 
                 if (!code || code.length < 4) {
-                    statusDiv.textContent = '⚠️ Veuillez entrer le code de vérification.';
+                    statusDiv.textContent = 'Veuillez entrer le code de vérification.';
                     statusDiv.className = 'status-message error';
                     return;
                 }
 
                 btn.disabled = true;
-                btn.textContent = '⏳ Vérification...';
+                btn.textContent = 'Vérification...';
 
                 try {
                     const verifiedUser = await window.SineAPI.verifyEmail(userEmail, code);
 
-                    statusDiv.textContent = '✅ Email vérifié avec succès ! Redirection...';
+                    statusDiv.textContent = 'Email vérifié avec succès ! Redirection...';
                     statusDiv.className = 'status-message success';
 
-                    showAlert('✅ Compte administrateur créé et vérifié avec succès !', 'success');
-                    showNotification('🎉 Bienvenue dans l\'équipe SINE.SHOP !', 'success');
+                    showAlert('Compte administrateur créé et vérifié avec succès !', 'success');
+                    showNotification('Bienvenue dans l\'équipe SINE.SHOP !', 'success');
 
                     const pages = {
                         'superadmin': '/superadmin',
@@ -1234,7 +1236,7 @@
                     statusDiv.textContent = error.message || 'Code invalide. Veuillez réessayer.';
                     statusDiv.className = 'status-message error';
                     btn.disabled = false;
-                    btn.textContent = '✅ Vérifier';
+                    btn.textContent = 'Vérifier';
                     showAlert(error.message || 'Code invalide.', 'error');
                 }
             });
@@ -1244,12 +1246,12 @@
             // =========================================================
             document.getElementById('resendLink').addEventListener('click', async function() {
                 if (resendCooldown > 0) {
-                    showNotification('⏳ Veuillez patienter ' + resendCooldown + 's avant de renvoyer.', 'warning');
+                    showNotification('Veuillez patienter ' + resendCooldown + 's avant de renvoyer.', 'warning');
                     return;
                 }
                 try {
                     await window.SineAPI.resendVerification(userEmail);
-                    showNotification('📧 Nouveau code envoyé à ' + userEmail, 'success');
+                    showNotification('Nouveau code envoyé à ' + userEmail, 'success');
                     startCountdown(60);
                 } catch (error) {
                     showNotification(error.message || 'Erreur lors du renvoi du code.', 'error');
@@ -1270,7 +1272,7 @@
                         timerEl.textContent = '';
                         return;
                     }
-                    timerEl.textContent = '⏳ ' + resendCooldown + 's';
+                    timerEl.textContent = '' + resendCooldown + 's';
                 }, 1000);
             }
 
@@ -1330,7 +1332,7 @@
             const savedLang = window.SINE ? window.SINE.detectLanguage() : 'fr';
             applyLanguage(savedLang);
 
-            console.log('✅ Inscription administrateur SINE.SHOP - Version finale');
+            console.log('Inscription administrateur SINE.SHOP - Version finale');
 
         })();
     </script>
@@ -1344,13 +1346,13 @@
     <div id="cguGateModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:0;max-width:520px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;">
             <div style="padding:1.4rem 1.4rem 0.6rem;">
-                <h3 style="margin:0 0 4px;">📄 Conditions Générales d'Utilisation</h3>
+                <h3 style="margin:0 0 4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> Conditions Générales d'Utilisation</h3>
                 <p style="font-size:0.8rem;color:#94a3b8;margin:0;">Vous devez lire et accepter nos conditions pour créer votre compte SINE.SHOP.</p>
             </div>
             <iframe src="/cgu" style="flex:1;width:100%;border:none;min-height:340px;"></iframe>
             <div style="padding:1rem 1.4rem;border-top:1px solid #eef2f6;display:flex;gap:0.6rem;">
-                <button type="button" id="btnCguRefuse" style="flex:1;padding:0.75rem;border-radius:14px;background:#f1f5f9;color:#475569;font-weight:600;">❌ Refuser</button>
-                <button type="button" id="btnCguAccept" style="flex:1;padding:0.75rem;border-radius:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;font-weight:700;">✅ J'accepte</button>
+                <button type="button" id="btnCguRefuse" style="flex:1;padding:0.75rem;border-radius:14px;background:#f1f5f9;color:#475569;font-weight:600;"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Refuser</button>
+                <button type="button" id="btnCguAccept" style="flex:1;padding:0.75rem;border-radius:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;font-weight:700;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> J'accepte</button>
             </div>
         </div>
     </div>

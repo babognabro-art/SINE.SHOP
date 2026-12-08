@@ -497,6 +497,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -517,10 +519,10 @@
         <div class="header-gauche">
             <span style="color:black;">SINE.</span><span style="color:blue;">SH</span><span class="sine-heart"
             style="color:red;">♡</span><span style="color:black;">P</span>
-            <a href="/panier" class="btn-retour">← Retour au panier</a>
+            <a href="/panier" class="btn-retour"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg> Retour au panier</a>
         </div>
         <div class="header-centre">
-            <h1>📅 Réservation de produits</h1>
+            <h1><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Réservation de produits</h1>
             <p>Réservez vos produits en quelques clics</p>
         </div>
         <div class="header-droite">
@@ -562,7 +564,7 @@
 
             <!-- FORMULAIRE RESERVATION -->
             <section class="form-reservation" style="margin-top:20px;">
-                <h2>👤 Informations de réservation</h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> Informations de réservation</h2>
                 <div class="form-groupe">
                     <label for="nomComplet">Nom complet</label>
                     <input type="text" id="nomComplet" placeholder="Votre nom et prénom">
@@ -578,7 +580,7 @@
                     </div>
                 </div>
 
-                <h2 style="margin-top:24px;">📋 Détails de la réservation</h2>
+                <h2 style="margin-top:24px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> Détails de la réservation</h2>
                 <div class="form-row-3">
                     <div class="form-groupe">
                         <label for="dateDebut">Date de début</label>
@@ -600,7 +602,7 @@
 
                 <div style="background:#fef3c7;padding:14px;border-radius:12px;border-left:4px solid #f59e0b;margin-top:12px;">
                     <p style="font-size:0.85rem;color:#92400e;font-weight:500;">
-                        ⚠️ <strong>Note importante :</strong> La réservation est valable <strong>72 heures</strong>. Passé ce délai, elle sera automatiquement annulée. Vous recevrez une confirmation par email.
+                        <svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg> <strong>Note importante :</strong> La réservation est valable <strong>72 heures</strong>. Passé ce délai, elle sera automatiquement annulée. Vous recevrez une confirmation par email.
                     </p>
                 </div>
             </section>
@@ -622,9 +624,9 @@
                 <span>À payer maintenant</span>
                 <strong id="grandTotal">0 FCFA</strong>
             </div>
-            <button class="btn-confirmer" id="btnConfirmer">✅ Confirmer la réservation</button>
-            <button class="btn-commander" id="btnCommander">📦 Commander maintenant</button>
-            <button class="btn-retour-panier" id="btnRetourPanier">← Retour au panier</button>
+            <button class="btn-confirmer" id="btnConfirmer"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Confirmer la réservation</button>
+            <button class="btn-commander" id="btnCommander"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Commander maintenant</button>
+            <button class="btn-retour-panier" id="btnRetourPanier"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-arrow-left"></use></svg> Retour au panier</button>
         </aside>
 
     </main>
@@ -779,7 +781,7 @@
                 if (items.length === 0) {
                     listeReservation.innerHTML = `
                         <div style="background:rgba(255,255,255,0.85);border-radius:20px;padding:40px;text-align:center;border:1px solid rgba(255,255,255,0.3);">
-                            <p style="font-size:1.2rem;color:#64748b;">🛒 Votre panier est vide</p>
+                            <p style="font-size:1.2rem;color:#64748b;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Votre panier est vide</p>
                             <a href="/collections" style="display:inline-block;margin-top:16px;padding:12px 30px;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:white;border-radius:30px;font-weight:600;">Découvrir les produits</a>
                         </div>
                     `;
@@ -812,7 +814,7 @@
                                     <span class="prix">${formatPrix(prix)}</span>
                                     ${ancienPrix ? `<span class="prix ancien">${formatPrix(ancienPrix)}</span>` : ''}
                                 </div>
-                                <div class="vendeur">🏪 ${vendeur}</div>
+                                <div class="vendeur"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> ${vendeur}</div>
                                 <div class="attributs">${attributsHTML}</div>
                                 <div class="quantite">Quantité: ${quantite}</div>
                             </div>
@@ -857,7 +859,7 @@
             document.getElementById('btnConfirmer').addEventListener('click', async function() {
                 const items = panier?.items || [];
                 if (items.length === 0) {
-                    showNotification('🛒 Votre panier est vide');
+                    showNotification('Votre panier est vide');
                     return;
                 }
 
@@ -871,12 +873,12 @@
                 const tel = document.getElementById('telephone').value.trim();
 
                 if (!nom) {
-                    showNotification('⚠️ Veuillez entrer votre nom complet');
+                    showNotification('Veuillez entrer votre nom complet');
                     document.getElementById('nomComplet').focus();
                     return;
                 }
                 if (!tel) {
-                    showNotification('⚠️ Veuillez entrer votre numéro de téléphone');
+                    showNotification('Veuillez entrer votre numéro de téléphone');
                     document.getElementById('telephone').focus();
                     return;
                 }
@@ -886,7 +888,7 @@
                 const startDate = document.getElementById('dateDebut').value;
                 const endDate = document.getElementById('dateFin').value;
                 if (!startDate || !endDate) {
-                    showNotification('⚠️ Veuillez indiquer les dates de réservation');
+                    showNotification('Veuillez indiquer les dates de réservation');
                     return;
                 }
 
@@ -913,7 +915,7 @@
                     const echouees = resultats.filter(r => r.status === 'rejected');
 
                     if (reussies.length === 0) {
-                        showNotification('❌ Aucune réservation n\'a pu être créée.');
+                        showNotification('Aucune réservation n\'a pu être créée.');
                         btn.disabled = false;
                         return;
                     }
@@ -921,9 +923,9 @@
                     await window.SineAPI.clearCart();
 
                     if (echouees.length > 0) {
-                        showNotification(`✅ ${reussies.length} réservation(s) confirmée(s), ${echouees.length} échec(s).`);
+                        showNotification(`${reussies.length} réservation(s) confirmée(s), ${echouees.length} échec(s).`);
                     } else {
-                        showNotification('✅ Réservation confirmée !');
+                        showNotification('Réservation confirmée !');
                     }
 
                     // Même logique que pour une commande : passer par l'écran de
@@ -938,7 +940,7 @@
                         }
                     }, 1500);
                 } catch (error) {
-                    showNotification('❌ ' + (error.message || 'Erreur lors de la réservation.'));
+                    showNotification('' + (error.message || 'Erreur lors de la réservation.'));
                     btn.disabled = false;
                 }
             });
@@ -948,7 +950,7 @@
             // =====================================================
             document.getElementById('btnCommander').addEventListener('click', function() {
                 if (!panier?.items?.length) {
-                    showNotification('🛒 Votre panier est vide');
+                    showNotification('Votre panier est vide');
                     return;
                 }
 
@@ -1004,7 +1006,7 @@
             // =====================================================
             chargerDonnees();
 
-            console.log('✅ Réservation SINE.SHOP initialisée avec succès');
+            console.log('Réservation SINE.SHOP initialisée avec succès');
         })();
     </script>
 

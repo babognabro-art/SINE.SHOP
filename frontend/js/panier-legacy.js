@@ -44,7 +44,7 @@ function afficherPanier(){
 
             <h2>
 
-                🛒 Votre panier est vide
+                <svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Votre panier est vide
 
             </h2>
 
@@ -166,7 +166,7 @@ function afficherPanier(){
 
                     onclick="supprimerDuPanier(${index})">
 
-                    🗑️
+                    <svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg>
 
                 </button>
 

@@ -15,7 +15,7 @@ const SINE_TRANSLATIONS = {
     "common.back": { fr: "Retour", en: "Back", es: "Volver", ar: "رجوع" },
 
     // ---- AUTH (/connexion) ----
-    "auth.login_title": { fr: "🔐 Connexion", en: "🔐 Login", es: "🔐 Iniciar sesión", ar: "🔐 تسجيل الدخول" },
+    "auth.login_title": { fr: "Connexion", en: "Login", es: "Iniciar sesión", ar: "تسجيل الدخول" },
     "auth.login_subtitle": { fr: "Accédez à votre espace personnel SINE.SHOP.", en: "Access your personal SINE.SHOP space.", es: "Accede a tu espacio personal de SINE.SHOP.", ar: "الوصول إلى مساحتك الشخصية في SINE.SHOP." },
     "auth.label_type": { fr: "Type de compte", en: "Account type", es: "Tipo de cuenta", ar: "نوع الحساب" },
     "auth.select_type": { fr: "Choisir...", en: "Choose...", es: "Elegir...", ar: "اختر..." },
@@ -31,13 +31,13 @@ const SINE_TRANSLATIONS = {
     "auth.affiliate_link": { fr: "Vous voulez devenir partenaire ?", en: "Want to become a partner?", es: "¿Quieres convertirte en socio?", ar: "هل تريد أن تصبح شريكاً؟" },
     "auth.affiliate_join": { fr: "Rejoindre le programme d'affiliation", en: "Join the affiliate program", es: "Unirse al programa de afiliados", ar: "الانضمام إلى برنامج الشراكة" },
     "auth.btn_guest": { fr: "Continuer sans se connecter", en: "Continue without logging in", es: "Continuar sin iniciar sesión", ar: "المتابعة دون تسجيل الدخول" },
-    "auth.reset_title": { fr: "🔑 Réinitialisation", en: "🔑 Password reset", es: "🔑 Restablecimiento", ar: "🔑 إعادة التعيين" },
+    "auth.reset_title": { fr: "Réinitialisation", en: "Password reset", es: "Restablecimiento", ar: "إعادة التعيين" },
     "auth.reset_desc": { fr: "Entrez votre adresse email pour recevoir un lien de réinitialisation.", en: "Enter your email address to receive a reset link.", es: "Ingresa tu correo electrónico para recibir un enlace de restablecimiento.", ar: "أدخل بريدك الإلكتروني لتلقي رابط إعادة التعيين." },
     "auth.btn_cancel": { fr: "Annuler", en: "Cancel", es: "Cancelar", ar: "إلغاء" },
-    "auth.btn_reset": { fr: "📧 Envoyer le lien", en: "📧 Send the link", es: "📧 Enviar el enlace", ar: "📧 إرسال الرابط" },
+    "auth.btn_reset": { fr: "Envoyer le lien", en: "Send the link", es: "Enviar el enlace", ar: "إرسال الرابط" },
 
     // ---- CLIENT (/inscription-client) ----
-    "client.register_title": { fr: "📝 Créer un compte client", en: "📝 Create a customer account", es: "📝 Crear una cuenta de cliente", ar: "📝 إنشاء حساب عميل" },
+    "client.register_title": { fr: "Créer un compte client", en: "Create a customer account", es: "Crear una cuenta de cliente", ar: "إنشاء حساب عميل" },
     "client.register_subtitle": { fr: "Inscrivez-vous pour acheter, réserver et suivre vos commandes.", en: "Sign up to buy, reserve and track your orders.", es: "Regístrate para comprar, reservar y seguir tus pedidos.", ar: "سجّل للشراء والحجز وتتبع طلباتك." },
     "client.label_firstname": { fr: "Prénom", en: "First name", es: "Nombre", ar: "الاسم الأول" },
     "client.label_lastname": { fr: "Nom", en: "Last name", es: "Apellido", ar: "اسم العائلة" },
@@ -54,7 +54,7 @@ const SINE_TRANSLATIONS = {
     "client.login_link": { fr: "Vous avez déjà un compte ?", en: "Already have an account?", es: "¿Ya tienes una cuenta?", ar: "لديك حساب بالفعل؟" },
 
     // ---- DELIVERER (/inscription-livreur) ----
-    "deliverer.register_title": { fr: "🚚 Créer un compte livreur", en: "🚚 Create a courier account", es: "🚚 Crear una cuenta de repartidor", ar: "🚚 إنشاء حساب موصّل" },
+    "deliverer.register_title": { fr: "Créer un compte livreur", en: "Create a courier account", es: "Crear una cuenta de repartidor", ar: "إنشاء حساب موصّل" },
     "deliverer.register_subtitle": { fr: "Inscrivez-vous pour effectuer des livraisons et gagner de l'argent.", en: "Sign up to make deliveries and earn money.", es: "Regístrate para hacer entregas y ganar dinero.", ar: "سجّل لتوصيل الطلبات وكسب المال." },
     "deliverer.label_firstname": { fr: "Prénom", en: "First name", es: "Nombre", ar: "الاسم الأول" },
     "deliverer.label_lastname": { fr: "Nom", en: "Last name", es: "Apellido", ar: "اسم العائلة" },
@@ -79,7 +79,7 @@ const SINE_TRANSLATIONS = {
     "deliverer.facebook": { fr: "Continuer avec Facebook", en: "Continue with Facebook", es: "Continuar con Facebook", ar: "المتابعة باستخدام Facebook" },
 
     // ---- SELLER (/inscription-vendeur) ----
-    "seller.register_title": { fr: "📦 Créer un compte vendeur", en: "📦 Create a seller account", es: "📦 Crear una cuenta de vendedor", ar: "📦 إنشاء حساب بائع" },
+    "seller.register_title": { fr: "Créer un compte vendeur", en: "Create a seller account", es: "Crear una cuenta de vendedor", ar: "إنشاء حساب بائع" },
     "seller.register_subtitle": { fr: "Inscrivez-vous pour vendre vos produits sur SINE.SHOP.", en: "Sign up to sell your products on SINE.SHOP.", es: "Regístrate para vender tus productos en SINE.SHOP.", ar: "سجّل لبيع منتجاتك على SINE.SHOP." },
     "seller.label_firstname": { fr: "Prénom", en: "First name", es: "Nombre", ar: "الاسم الأول" },
     "seller.label_lastname": { fr: "Nom", en: "Last name", es: "Apellido", ar: "اسم العائلة" },
@@ -104,12 +104,12 @@ const SINE_TRANSLATIONS = {
     "seller.upload_banner": { fr: "Déposez votre bannière ou", en: "Drop your banner or", es: "Sube tu banner o", ar: "أسقط بانرك أو" },
     "seller.terms": { fr: "J'accepte les", en: "I accept the", es: "Acepto los", ar: "أوافق على" },
     "seller.login_link": { fr: "Vous avez déjà un compte ?", en: "Already have an account?", es: "¿Ya tienes una cuenta?", ar: "لديك حساب بالفعل؟" },
-    "seller.verify_title": { fr: "📧 Vérification par email", en: "📧 Email verification", es: "📧 Verificación por correo", ar: "📧 التحقق عبر البريد الإلكتروني" },
+    "seller.verify_title": { fr: "Vérification par email", en: "Email verification", es: "Verificación por correo", ar: "التحقق عبر البريد الإلكتروني" },
     "seller.verify_desc": { fr: "Un code de vérification a été envoyé à", en: "A verification code has been sent to", es: "Se ha enviado un código de verificación a", ar: "تم إرسال رمز التحقق إلى" },
     "seller.code_instruction": { fr: "Entrez le code ci-dessous pour valider votre inscription :", en: "Enter the code below to validate your registration:", es: "Ingresa el código a continuación para validar tu registro:", ar: "أدخل الرمز أدناه لتأكيد تسجيلك:" },
     "seller.btn_verify": { fr: "Vérifier mon email", en: "Verify my email", es: "Verificar mi correo", ar: "تحقق من بريدي الإلكتروني" },
-    "seller.btn_verify_code": { fr: "✅ Vérifier", en: "✅ Verify", es: "✅ Verificar", ar: "✅ تحقق" },
-    "seller.resend": { fr: "📤 Renvoyer le code", en: "📤 Resend the code", es: "📤 Reenviar el código", ar: "📤 إعادة إرسال الرمز" },
+    "seller.btn_verify_code": { fr: "Vérifier", en: "Verify", es: "Verificar", ar: "تحقق" },
+    "seller.resend": { fr: "Renvoyer le code", en: "Resend the code", es: "Reenviar el código", ar: "إعادة إرسال الرمز" },
 
     // ---- AFFILIATE (/inscription-affiliation) ----
     "affiliate.title": { fr: "Devenir Partenaire SINE.SHOP", en: "Become a SINE.SHOP Partner", es: "Conviértete en socio de SINE.SHOP", ar: "كن شريكاً في SINE.SHOP" },
@@ -159,7 +159,7 @@ const SINE_TRANSLATIONS = {
     "affiliate.login_link": { fr: "Vous avez déjà un compte ?", en: "Already have an account?", es: "¿Ya tienes una cuenta?", ar: "لديك حساب بالفعل؟" },
 
     // ---- ADMIN (/inscription-admin) ----
-    "admin.register_title": { fr: "🛡️ Créer un compte administrateur", en: "🛡️ Create an administrator account", es: "🛡️ Crear una cuenta de administrador", ar: "🛡️ إنشاء حساب مسؤول" },
+    "admin.register_title": { fr: "Créer un compte administrateur", en: "Create an administrator account", es: "Crear una cuenta de administrador", ar: "إنشاء حساب مسؤول" },
     "admin.register_subtitle": { fr: "Inscrivez-vous pour gérer la plateforme SINE.SHOP.", en: "Sign up to manage the SINE.SHOP platform.", es: "Regístrate para administrar la plataforma SINE.SHOP.", ar: "سجّل لإدارة منصة SINE.SHOP." },
     "admin.label_firstname": { fr: "Prénom", en: "First name", es: "Nombre", ar: "الاسم الأول" },
     "admin.label_lastname": { fr: "Nom", en: "Last name", es: "Apellido", ar: "اسم العائلة" },

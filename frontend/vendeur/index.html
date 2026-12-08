@@ -1801,12 +1801,14 @@
             .chat-emoji-picker .emoji-grid { grid-template-columns: repeat(6, 1fr); }
         }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
     <!-- VIDEO DE BIENVENUE -->
     <div id="welcomeVideoOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999999;align-items:center;justify-content:center;padding:20px;">
         <div style="position:relative;max-width:640px;width:100%;">
-            <button id="btnCloseWelcomeVideo" style="position:absolute;top:-40px;right:0;background:rgba(255,255,255,0.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;">✕</button>
+            <button id="btnCloseWelcomeVideo" style="position:absolute;top:-40px;right:0;background:rgba(255,255,255,0.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></button>
             <video id="welcomeVideoPlayer" src="" controls autoplay style="width:100%;border-radius:16px;background:#000;"></video>
         </div>
     </div>
@@ -1814,16 +1816,16 @@
     <!-- VALIDATION DU NUMERO PAR SMS -->
     <div id="phoneVerifyModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:20px;padding:1.5rem;max-width:380px;width:100%;">
-            <h3 style="margin-bottom:0.6rem;">📲 Valider mon numéro</h3>
+            <h3 style="margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> Valider mon numéro</h3>
             <p id="phoneVerifyIntro" style="font-size:0.85rem;color:#64748b;margin-bottom:1rem;">Un code vous a été envoyé par SMS.</p>
             <div class="form-group">
                 <label>Code reçu</label>
                 <input type="text" id="phoneVerifyCode" inputmode="numeric" maxlength="6" placeholder="••••••">
             </div>
             <div class="actions-group" style="margin-top:1rem;">
-                <button id="btnConfirmPhoneVerify" class="btn-primary">✅ Valider</button>
+                <button id="btnConfirmPhoneVerify" class="btn-primary"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Valider</button>
             </div>
-            <p style="text-align:center;margin-top:10px;"><a href="#" id="linkResendPhoneCode" style="font-size:0.85rem;color:#2d73ff;">📤 Renvoyer le code</a></p>
+            <p style="text-align:center;margin-top:10px;"><a href="#" id="linkResendPhoneCode" style="font-size:0.85rem;color:#2d73ff;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Renvoyer le code</a></p>
             <button onclick="document.getElementById('phoneVerifyModal').style.display='none';" style="margin-top:0.5rem;width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;">Annuler</button>
         </div>
     </div>
@@ -1832,24 +1834,24 @@
     <div id="emailChangeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:20px;padding:1.5rem;max-width:380px;width:100%;">
             <div id="emailChangeStep1">
-                <h3 style="margin-bottom:0.6rem;">✏️ Changer d'adresse email</h3>
+                <h3 style="margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> Changer d'adresse email</h3>
                 <div class="form-group">
                     <label>Nouvelle adresse email</label>
                     <input type="email" id="emailChangeNewValue" placeholder="nouvelle@adresse.com">
                 </div>
                 <div class="actions-group" style="margin-top:1rem;">
-                    <button id="btnRequestEmailChange" class="btn-primary">📤 Envoyer le code</button>
+                    <button id="btnRequestEmailChange" class="btn-primary"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Envoyer le code</button>
                 </div>
             </div>
             <div id="emailChangeStep2" style="display:none;">
-                <h3 style="margin-bottom:0.6rem;">✏️ Confirmer le code</h3>
+                <h3 style="margin-bottom:0.6rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> Confirmer le code</h3>
                 <p style="font-size:0.85rem;color:#64748b;margin-bottom:1rem;">Un code a été envoyé à votre nouvelle adresse.</p>
                 <div class="form-group">
                     <label>Code reçu</label>
                     <input type="text" id="emailChangeCode" inputmode="numeric" maxlength="6" placeholder="••••••">
                 </div>
                 <div class="actions-group" style="margin-top:1rem;">
-                    <button id="btnConfirmEmailChange" class="btn-primary">✅ Confirmer</button>
+                    <button id="btnConfirmEmailChange" class="btn-primary"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Confirmer</button>
                 </div>
             </div>
             <button onclick="document.getElementById('emailChangeModal').style.display='none';" style="margin-top:0.5rem;width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;">Annuler</button>
@@ -1862,7 +1864,7 @@
     <!-- DETAIL COMMANDE -->
     <div class="modal-order-overlay" id="modalOrderOverlay">
         <div style="background:white;border-radius:24px;padding:1.5rem;max-width:420px;width:100%;max-height:80vh;overflow-y:auto;">
-            <h3 style="margin-bottom:0.5rem;">📋 Commande <span id="orderModalNumber">—</span></h3>
+            <h3 style="margin-bottom:0.5rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> Commande <span id="orderModalNumber">—</span></h3>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:1rem;">
                 <div><strong>Client :</strong> <span id="orderModalClient">—</span></div>
                 <div><strong>Statut :</strong> <span id="orderModalStatus" class="status">—</span></div>
@@ -1903,7 +1905,7 @@
                 <img id="sidebarAvatar" src="" alt="Avatar">
                 <div class="name" id="sidebarName"></div>
                 <div class="email" id="sidebarEmail"></div>
-                <div style="font-size:0.75rem;color:#16a34a;margin-top:4px;" id="shopBadge">🏪 Ma boutique</div>
+                <div style="font-size:0.75rem;color:#16a34a;margin-top:4px;" id="shopBadge"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> Ma boutique</div>
             </div>
             <div class="sidebar-stats">
                 <div class="sidebar-stat"><strong id="sidebarProducts">0</strong><span>Produits</span></div>
@@ -1926,7 +1928,7 @@
                 <li><a href="#profil" class="menu-link" data-section="profil"><i class="fa-solid fa-user"></i> <span data-translate="nav.profile">Profil</span></a></li>
                 <li><a href="#parametres" class="menu-link" data-section="parametres"><i class="fa-solid fa-gear"></i> <span data-translate="nav.settings">Paramètres</span></a></li>
             </ul>
-            <button class="btn-assistant" onclick="window.open('/assistant','_blank')">🤖 Assistant IA</button>
+            <button class="btn-assistant" onclick="window.open('/assistant','_blank')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bot"></use></svg> Assistant IA</button>
         </aside>
 
         <!-- MAIN -->
@@ -1934,34 +1936,34 @@
 
             <!-- ACCUEIL -->
             <section id="accueil" class="card">
-                <h2>📊 <span data-translate="section.dashboard">Tableau de bord</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg> <span data-translate="section.dashboard">Tableau de bord</span></h2>
                 <p data-translate="seller.dashboardWelcome">Bienvenue dans votre espace vendeur SINE.SHOP.</p>
                 <div class="stats-grid">
-                    <div class="stat-box"><h3 id="statProducts">0</h3><p>📦 <span data-translate="nav.products">Produits</span></p></div>
-                    <div class="stat-box"><h3 id="statOrders">0</h3><p>📋 <span data-translate="nav.orders">Commandes</span></p></div>
-                    <div class="stat-box"><h3 id="statReservations">0</h3><p>📅 <span data-translate="nav.reservations">Réservations</span></p></div>
-                    <div class="stat-box"><h3 id="statRevenue">0 FCFA</h3><p>💰 <span data-translate="seller.revenue">Revenus</span></p></div>
-                    <div class="stat-box"><h3 id="statRating">0.0 ⭐</h3><p>📊 <span data-translate="seller.rating">Note</span></p></div>
-                    <div class="stat-box"><h3 id="statVisitors">0</h3><p>👁️ <span data-translate="seller.visitors">Visiteurs</span></p></div>
+                    <div class="stat-box"><h3 id="statProducts">0</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> <span data-translate="nav.products">Produits</span></p></div>
+                    <div class="stat-box"><h3 id="statOrders">0</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="nav.orders">Commandes</span></p></div>
+                    <div class="stat-box"><h3 id="statReservations">0</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> <span data-translate="nav.reservations">Réservations</span></p></div>
+                    <div class="stat-box"><h3 id="statRevenue">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="seller.revenue">Revenus</span></p></div>
+                    <div class="stat-box"><h3 id="statRating">0.0 <svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg></h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg> <span data-translate="seller.rating">Note</span></p></div>
+                    <div class="stat-box"><h3 id="statVisitors">0</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> <span data-translate="seller.visitors">Visiteurs</span></p></div>
                 </div>
                 <hr>
-                <h3>🔥 <span data-translate="dashboard.quickActions">Actions rapides</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-flame"></use></svg> <span data-translate="dashboard.quickActions">Actions rapides</span></h3>
                 <div class="actions-group">
-                    <button class="btn-primary" onclick="navigateTo('publier')">📦 <span data-translate="section.publishProduct">Publier un produit</span></button>
-                    <button onclick="navigateTo('commandes')">📋 <span data-translate="seller.viewOrders">Voir les commandes</span></button>
-                    <button onclick="window.location.href='/boutique?id=' + (currentUser?.id || currentUser?._id || '')">🛍 <span data-translate="seller.viewShop">Voir ma boutique</span></button>
+                    <button class="btn-primary" onclick="navigateTo('publier')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> <span data-translate="section.publishProduct">Publier un produit</span></button>
+                    <button onclick="navigateTo('commandes')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="seller.viewOrders">Voir les commandes</span></button>
+                    <button onclick="window.location.href='/boutique?id=' + (currentUser?.id || currentUser?._id || '')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg> <span data-translate="seller.viewShop">Voir ma boutique</span></button>
                 </div>
                 <hr>
-                <h3>📦 <span data-translate="dashboard.latestOrders">Dernières commandes</span></h3>
-                <div id="dernieresCommandes"><div class="empty-state"><span class="icon">📦</span><span data-translate="dashboard.noOrders">Aucune commande</span></div></div>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> <span data-translate="dashboard.latestOrders">Dernières commandes</span></h3>
+                <div id="dernieresCommandes"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span><span data-translate="dashboard.noOrders">Aucune commande</span></div></div>
                 <hr>
-                <h3>❤️ Produits mis en favoris par les clients</h3>
-                <div id="favorisRecusVendeur"><div class="empty-state"><span class="icon">❤️</span>Aucun favori pour l'instant</div></div>
+                <h3><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> Produits mis en favoris par les clients</h3>
+                <div id="favorisRecusVendeur"><div class="empty-state"><span class="icon"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg></span>Aucun favori pour l'instant</div></div>
             </section>
 
             <!-- PUBLIER -->
             <section id="publier" class="card" style="display:none;">
-                <h2>📦 <span data-translate="section.publishProduct">Publier un produit</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> <span data-translate="section.publishProduct">Publier un produit</span></h2>
                 <p data-translate="seller.publishSubtitle">Ajoutez un nouveau produit à votre boutique. Les champs s'adaptent automatiquement à la catégorie sélectionnée.</p>
                 <form id="publishForm" enctype="multipart/form-data">
                     <div class="form-grid">
@@ -1975,43 +1977,43 @@
                             <div style="display:flex;gap:0.5rem;">
                                 <select id="productCategory" style="flex:1;" required>
                                     <option value="">Choisir</option>
-                                    <optgroup label="📦 Catégories SINE.SHOP">
-                                        <option value="slug:vetements">👕 Vêtements</option>
-                                        <option value="slug:chaussures">👟 Chaussures</option>
-                                        <option value="slug:electronique">📱 Électronique</option>
-                                        <option value="slug:montres">⌚ Montres</option>
-                                        <option value="slug:maison">🏠 Maison</option>
-                                        <option value="slug:sport">⚽ Sport</option>
-                                        <option value="slug:beaute">💄 Beauté</option>
-                                        <option value="slug:alimentation">🍎 Alimentation</option>
-                                        <option value="slug:automobile">🚗 Automobile</option>
-                                        <option value="slug:livres">📚 Livres</option>
-                                        <option value="slug:jeux">🎮 Jeux</option>
-                                        <option value="slug:service">🛠️ Service</option>
-                                        <option value="slug:autre">📦 Autre</option>
+                                    <optgroup label="Catégories SINE.SHOP">
+                                        <option value="slug:vetements">Vêtements</option>
+                                        <option value="slug:chaussures">Chaussures</option>
+                                        <option value="slug:electronique">Électronique</option>
+                                        <option value="slug:montres">Montres</option>
+                                        <option value="slug:maison">Maison</option>
+                                        <option value="slug:sport">Sport</option>
+                                        <option value="slug:beaute">Beauté</option>
+                                        <option value="slug:alimentation">Alimentation</option>
+                                        <option value="slug:automobile">Automobile</option>
+                                        <option value="slug:livres">Livres</option>
+                                        <option value="slug:jeux">Jeux</option>
+                                        <option value="slug:service">Service</option>
+                                        <option value="slug:autre">Autre</option>
                                     </optgroup>
-                                    <optgroup label="🍽️ Alimentation & Boissons">
-                                        <option value="slug:panini">🥪 Panini</option>
-                                        <option value="slug:burger">🍔 Burger</option>
-                                        <option value="slug:pizza">🍕 Pizza</option>
-                                        <option value="slug:glace">🍦 Glace</option>
-                                        <option value="slug:sushi">🍣 Sushi</option>
-                                        <option value="slug:fastfood">🍟 Fast Food</option>
-                                        <option value="slug:boulangerie">🥖 Boulangerie</option>
-                                        <option value="slug:patisserie">🎂 Pâtisserie</option>
-                                        <option value="slug:boisson">🥤 Boisson</option>
+                                    <optgroup label="Alimentation & Boissons">
+                                        <option value="slug:panini">Panini</option>
+                                        <option value="slug:burger">Burger</option>
+                                        <option value="slug:pizza">Pizza</option>
+                                        <option value="slug:glace">Glace</option>
+                                        <option value="slug:sushi">Sushi</option>
+                                        <option value="slug:fastfood">Fast Food</option>
+                                        <option value="slug:boulangerie">Boulangerie</option>
+                                        <option value="slug:patisserie">Pâtisserie</option>
+                                        <option value="slug:boisson">Boisson</option>
                                     </optgroup>
-                                    <optgroup label="📱 Électronique & Accessoires">
-                                        <option value="slug:smartphone">📱 Smartphone</option>
-                                        <option value="slug:tablette">📱 Tablette</option>
-                                        <option value="slug:ordinateur">💻 Ordinateur</option>
-                                        <option value="slug:accessoire">🔌 Accessoire</option>
-                                        <option value="slug:audio">🎧 Audio</option>
+                                    <optgroup label="Électronique & Accessoires">
+                                        <option value="slug:smartphone">Smartphone</option>
+                                        <option value="slug:tablette">Tablette</option>
+                                        <option value="slug:ordinateur">Ordinateur</option>
+                                        <option value="slug:accessoire">Accessoire</option>
+                                        <option value="slug:audio">Audio</option>
                                     </optgroup>
                                 </select>
-                                <button type="button" id="btnNewCategory" title="Créer ma propre catégorie" style="padding:0 0.9rem;border-radius:12px;background:#f1f5f9;font-weight:700;white-space:nowrap;">➕</button>
+                                <button type="button" id="btnNewCategory" title="Créer ma propre catégorie" style="padding:0 0.9rem;border-radius:12px;background:#f1f5f9;font-weight:700;white-space:nowrap;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-plus"></use></svg></button>
                             </div>
-                            <p class="form-hint" data-translate="product.categoryHint">Pas la bonne catégorie ? Créez la vôtre avec ➕.</p>
+                            <p class="form-hint" data-translate="product.categoryHint">Pas la bonne catégorie ? Créez la vôtre avec <svg class="si" aria-hidden="true"><use href="/icons.svg#i-plus"></use></svg>.</p>
                         </div>
 
                         <div class="form-group">
@@ -2024,21 +2026,21 @@
                         <div class="form-group">
                             <label data-translate="product.brand">Marque <span style="font-weight:400;color:#94a3b8;">(optionnel)</span></label>
                             <input type="text" id="productBrand" placeholder="Ex: Nike, Apple, Samsung...">
-                            <p class="form-hint" data-translate="product.brandHint">💡 Exemples : Nike, Apple, Samsung, Adidas, Chanel...</p>
+                            <p class="form-hint" data-translate="product.brandHint"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lightbulb"></use></svg> Exemples : Nike, Apple, Samsung, Adidas, Chanel...</p>
                         </div>
 
                         <div class="form-group">
                             <label data-translate="product.model">Modèle <span style="font-weight:400;color:#94a3b8;">(optionnel)</span></label>
                             <input type="text" id="productModel" placeholder="Ex: Air Max, iPhone 15...">
-                            <p class="form-hint" data-translate="product.modelHint">💡 Exemples : Air Max, iPhone 15, Galaxy S24...</p>
+                            <p class="form-hint" data-translate="product.modelHint"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lightbulb"></use></svg> Exemples : Air Max, iPhone 15, Galaxy S24...</p>
                         </div>
 
                         <div class="form-group">
                             <label data-translate="product.condition">État *</label>
                             <select id="productCondition">
-                                <option value="new" data-translate="product.conditionNew">🆕 Neuf</option>
-                                <option value="used" data-translate="product.conditionUsed">🔄 Occasion</option>
-                                <option value="refurbished" data-translate="product.conditionRefurbished">🔄 Reconditionné</option>
+                                <option value="new" data-translate="product.conditionNew">Neuf</option>
+                                <option value="used" data-translate="product.conditionUsed">Occasion</option>
+                                <option value="refurbished" data-translate="product.conditionRefurbished">Reconditionné</option>
                             </select>
                         </div>
 
@@ -2066,7 +2068,7 @@
                         <div class="form-group">
                             <label data-translate="product.weight">Poids (kg) <span style="font-weight:400;color:#94a3b8;">(estimation auto)</span></label>
                             <input type="number" step="0.01" id="productWeight" placeholder="0.00">
-                            <p class="form-hint" id="weightHint" data-translate="product.weightHint">📏 Le poids sera estimé automatiquement d'après le nom et la catégorie. Vous pouvez le modifier.</p>
+                            <p class="form-hint" id="weightHint" data-translate="product.weightHint"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-ruler"></use></svg> Le poids sera estimé automatiquement d'après le nom et la catégorie. Vous pouvez le modifier.</p>
                         </div>
 
                         <div class="form-group full" id="dynamicAttributesContainer" style="display:none;">
@@ -2107,8 +2109,8 @@
             <div id="previewProductModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;padding:20px;">
                 <div style="background:var(--bg-card,#fff);border-radius:20px;padding:24px;max-width:360px;width:100%;max-height:90vh;overflow-y:auto;">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                        <h3 style="font-size:1rem;">👁 Aperçu — tel qu'affiché aux acheteurs</h3>
-                        <span style="cursor:pointer;font-size:1.2rem;" onclick="document.getElementById('previewProductModal').style.display='none';">✕</span>
+                        <h3 style="font-size:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> Aperçu — tel qu'affiché aux acheteurs</h3>
+                        <span style="cursor:pointer;font-size:1.2rem;" onclick="document.getElementById('previewProductModal').style.display='none';"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg></span>
                     </div>
                     <div id="previewProductContent"></div>
                 </div>
@@ -2117,7 +2119,7 @@
             <!-- MODAL NOUVELLE CATEGORIE -->
             <div id="newCategoryModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
                 <div style="background:white;border-radius:20px;padding:1.5rem;max-width:400px;width:100%;">
-                    <h3 style="margin-bottom:0.5rem;">➕ Créer ma catégorie</h3>
+                    <h3 style="margin-bottom:0.5rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-plus"></use></svg> Créer ma catégorie</h3>
                     <p style="font-size:0.82rem;color:#94a3b8;margin-bottom:1rem;" data-translate="category.createHint">Utile si aucune catégorie existante ne correspond à votre produit. Elle sera immédiatement disponible pour vos prochaines publications.</p>
                     <div class="form-group" style="margin-bottom:0.8rem;">
                         <label style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:0.3rem;" data-translate="category.name">Nom de la catégorie</label>
@@ -2136,10 +2138,10 @@
 
             <!-- PRODUITS -->
             <section id="produits" class="card" style="display:none;">
-                <h2>🛍️ <span data-translate="section.myProducts">Mes produits</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg> <span data-translate="section.myProducts">Mes produits</span></h2>
                 <p data-translate="seller.myProductsSubtitle">Tous les produits que vous avez publiés.</p>
                 <div class="actions-group">
-                    <input type="text" id="searchProduct" placeholder="🔍 Rechercher..." style="padding:0.6rem 1rem;border-radius:40px;border:1px solid #e2e8f0;flex:1;min-width:150px;">
+                    <input type="text" id="searchProduct" placeholder="Rechercher..." style="padding:0.6rem 1rem;border-radius:40px;border:1px solid #e2e8f0;flex:1;min-width:150px;">
                     <select id="filterProduct" style="padding:0.6rem 1rem;border-radius:40px;border:1px solid #e2e8f0;">
                         <option value="" data-translate="seller.filterAll">Tous</option>
                         <option value="published" data-translate="seller.filterPublished">Publié</option>
@@ -2148,41 +2150,41 @@
                     </select>
                     <button onclick="loadData()"><i class="fa-solid fa-rotate"></i></button>
                 </div>
-                <div id="listeProduits"><div class="empty-state"><span class="icon">🛍️</span><span data-translate="seller.noProducts">Aucun produit</span></div></div>
+                <div id="listeProduits"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg></span><span data-translate="seller.noProducts">Aucun produit</span></div></div>
             </section>
 
             <!-- COMMANDES -->
             <section id="commandes" class="card" style="display:none;">
-                <h2>📋 <span data-translate="nav.orders">Commandes</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="nav.orders">Commandes</span></h2>
                 <p data-translate="seller.ordersSubtitle">Suivez toutes vos commandes.</p>
-                <div id="listeCommandes"><div class="empty-state"><span class="icon">📋</span><span data-translate="dashboard.noOrders">Aucune commande</span></div></div>
+                <div id="listeCommandes"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></span><span data-translate="dashboard.noOrders">Aucune commande</span></div></div>
             </section>
 
             <!-- PAIEMENTS -->
             <section id="paiements" class="card" style="display:none;">
-                <h2>💰 <span data-translate="nav.payments">Paiements</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="nav.payments">Paiements</span></h2>
                 <p data-translate="seller.paymentsSubtitle">Consultez votre solde disponible et retirez vos gains.</p>
 
                 <div class="stats-grid">
-                    <div class="stat-box"><h3 id="balanceGross">0 FCFA</h3><p>📊 <span data-translate="seller.grossEarnings">Ventes brutes</span></p></div>
-                    <div class="stat-box"><h3 id="balanceCommission">0 FCFA</h3><p>➖ <span data-translate="seller.commissionDeducted">Commission SINE.SHOP</span></p></div>
-                    <div class="stat-box"><h3 id="balanceAvailable">0 FCFA</h3><p>💰 <span data-translate="affiliate.availableBalance">Solde disponible</span></p></div>
+                    <div class="stat-box"><h3 id="balanceGross">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-chart-column"></use></svg> <span data-translate="seller.grossEarnings">Ventes brutes</span></p></div>
+                    <div class="stat-box"><h3 id="balanceCommission">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-minus"></use></svg> <span data-translate="seller.commissionDeducted">Commission SINE.SHOP</span></p></div>
+                    <div class="stat-box"><h3 id="balanceAvailable">0 FCFA</h3><p><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> <span data-translate="affiliate.availableBalance">Solde disponible</span></p></div>
                 </div>
                 <p style="font-size:0.78rem;color:#94a3b8;" data-translate="seller.commissionNote">La commission SINE.SHOP est calculée uniquement sur les commandes livrées et payées (voir CGV).</p>
 
                 <hr>
-                <h3>🏦 <span data-translate="affiliate.withdrawMethod">Moyen de retrait</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-landmark"></use></svg> <span data-translate="affiliate.withdrawMethod">Moyen de retrait</span></h3>
                 <div class="form-grid">
                     <div class="form-group">
                         <label data-translate="affiliate.method">Méthode</label>
                         <select id="sellerWithdrawMethod">
-                            <option value="wave" selected>🌊 Wave</option>
-                            <option value="mtn" disabled>📱 MTN MoMo 🔒 Indisponible</option>
-                            <option value="orange" disabled>🍊 Orange Money 🔒 Indisponible</option>
-                            <option value="paypal" disabled>💳 PayPal 🔒 Indisponible</option>
-                            <option value="bank" disabled>🏦 Virement bancaire 🔒 Indisponible</option>
+                            <option value="wave" selected>Wave</option>
+                            <option value="mtn" disabled>MTN MoMo Indisponible</option>
+                            <option value="orange" disabled>Orange Money Indisponible</option>
+                            <option value="paypal" disabled>PayPal Indisponible</option>
+                            <option value="bank" disabled>Virement bancaire Indisponible</option>
                         </select>
-                        <p class="form-hint">💳 Seul Wave est actuellement disponible pour les retraits.</p>
+                        <p class="form-hint"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-credit-card"></use></svg> Seul Wave est actuellement disponible pour les retraits.</p>
                     </div>
                     <div class="form-group">
                         <label data-translate="affiliate.numberEmail">Numéro Wave</label>
@@ -2193,50 +2195,50 @@
                         <input type="number" id="sellerWithdrawAmount" placeholder="0" min="0">
                     </div>
                     <div class="form-group" style="display:flex;align-items:flex-end;">
-                        <button class="btn-primary" id="btnSellerWithdraw" style="width:100%;">📤 <span data-translate="affiliate.withdrawBtn">Retirer</span></button>
+                        <button class="btn-primary" id="btnSellerWithdraw" style="width:100%;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> <span data-translate="affiliate.withdrawBtn">Retirer</span></button>
                     </div>
                 </div>
                 <p id="sellerWithdrawMinNote" style="font-size:0.78rem;color:#94a3b8;margin-top:0.4rem;"></p>
 
                 <hr>
-                <h3>📋 <span data-translate="seller.withdrawHistory">Historique des retraits</span></h3>
-                <div id="listeSellerWithdrawals"><div class="empty-state"><span class="icon">📋</span><span data-translate="seller.noWithdrawals">Aucun retrait effectué</span></div></div>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg> <span data-translate="seller.withdrawHistory">Historique des retraits</span></h3>
+                <div id="listeSellerWithdrawals"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></span><span data-translate="seller.noWithdrawals">Aucun retrait effectué</span></div></div>
             </section>
 
             <!-- LITIGES -->
             <section id="litiges" class="card" style="display:none;">
-                <h2>⚖️ <span data-translate="moderator.disputes">Litiges</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg> <span data-translate="moderator.disputes">Litiges</span></h2>
                 <p data-translate="seller.disputesSubtitle">Litiges ouverts par des clients au sujet de vos commandes.</p>
-                <div id="listeLitigesVendeur"><div class="empty-state"><span class="icon">⚖️</span><span data-translate="seller.noDisputes">Aucun litige</span></div></div>
+                <div id="listeLitigesVendeur"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg></span><span data-translate="seller.noDisputes">Aucun litige</span></div></div>
             </section>
 
             <!-- RÉSERVATIONS -->
             <section id="reservations" class="card" style="display:none;">
-                <h2>📅 <span data-translate="nav.reservations">Réservations</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> <span data-translate="nav.reservations">Réservations</span></h2>
                 <p data-translate="seller.reservationsSubtitle">Gérez les réservations de vos produits.</p>
-                <div id="listeReservations"><div class="empty-state"><span class="icon">📅</span><span data-translate="dashboard.noReservations">Aucune réservation</span></div></div>
+                <div id="listeReservations"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg></span><span data-translate="dashboard.noReservations">Aucune réservation</span></div></div>
             </section>
 
             <!-- CLIENTS -->
             <section id="clients" class="card" style="display:none;">
-                <h2>👥 <span data-translate="nav.clients">Clients</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg> <span data-translate="nav.clients">Clients</span></h2>
                 <p data-translate="seller.clientsSubtitle">Retrouvez tous vos clients.</p>
-                <div id="listeClients"><div class="empty-state"><span class="icon">👥</span><span data-translate="seller.noClients">Aucun client</span></div></div>
+                <div id="listeClients"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg></span><span data-translate="seller.noClients">Aucun client</span></div></div>
             </section>
 
             <!-- MESSAGES -->
             <section id="messages" class="card" style="display:none;">
-                <h2>💬 <span data-translate="nav.messages">Messages</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> <span data-translate="nav.messages">Messages</span></h2>
                 <p data-translate="seller.messagesSubtitle">Discutez avec vos clients — texte, photos, vidéos, fichiers, localisation, appels.</p>
 
                 <div class="chat-layout">
                     <div class="chat-conv-list">
                         <div class="chat-conv-list-header">
-                            <span style="font-weight:600;">💬 Discussions</span>
-                            <button id="btnToggleArchives" style="font-size:0.78rem;background:#f1f5f9;padding:0.2rem 0.8rem;border-radius:20px;font-weight:500;">📦 Archives</button>
+                            <span style="font-weight:600;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> Discussions</span>
+                            <button id="btnToggleArchives" style="font-size:0.78rem;background:#f1f5f9;padding:0.2rem 0.8rem;border-radius:20px;font-weight:500;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Archives</button>
                         </div>
                         <div id="chatConvListItems">
-                            <div class="empty-state"><span class="icon">💬</span><span data-translate="messages.noConversations">Aucune conversation</span></div>
+                            <div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg></span><span data-translate="messages.noConversations">Aucune conversation</span></div>
                         </div>
                     </div>
 
@@ -2291,7 +2293,7 @@
                             <input type="file" id="chatFilePhoto" accept="image/*" style="display:none;">
                             <input type="file" id="chatFileVideo" accept="video/*" style="display:none;">
                             <input type="file" id="chatFileDoc" style="display:none;">
-                            <button id="btnEmoji" title="Emoji">😊</button>
+                            <button id="btnEmoji" title="Emoji" hidden></button>
                             <div class="chat-emoji-picker" id="chatEmojiPicker">
                                 <div class="emoji-grid" id="emojiGrid"></div>
                             </div>
@@ -2303,7 +2305,7 @@
 
                     <div id="forwardModal" class="chat-modal-overlay">
                         <div class="chat-modal">
-                            <h3 style="margin-bottom:1rem;">↪️ Transférer à...</h3>
+                            <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-redo-2"></use></svg> Transférer à...</h3>
                             <div id="forwardConvPicker"></div>
                             <button class="chat-modal-close" onclick="document.getElementById('forwardModal').classList.remove('open');">Annuler</button>
                         </div>
@@ -2357,7 +2359,7 @@
             <!-- MODAL PARTAGE -->
             <div id="shareModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
                 <div style="background:white;border-radius:20px;padding:1.5rem;max-width:400px;width:100%;max-height:80vh;overflow-y:auto;">
-                    <h3 style="margin-bottom:1rem;">📤 Partager dans une conversation</h3>
+                    <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-upload"></use></svg> Partager dans une conversation</h3>
                     <div id="shareConvPicker"></div>
                     <button onclick="document.getElementById('shareModal').style.display='none';" style="margin-top:1rem;width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;">Annuler</button>
                 </div>
@@ -2366,7 +2368,7 @@
             <!-- PROPOSER DES PRODUITS -->
             <div id="proposeProductsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
                 <div style="background:white;border-radius:20px;padding:1.5rem;max-width:420px;width:100%;max-height:80vh;overflow-y:auto;">
-                    <h3 style="margin-bottom:1rem;">🛒 <span data-translate="messages.proposeProducts">Proposer des produits</span></h3>
+                    <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> <span data-translate="messages.proposeProducts">Proposer des produits</span></h3>
                     <p style="font-size:0.8rem;color:#64748b;margin-bottom:1rem;">Le client recevra un lien : en cliquant dessus, les produits cochés seront ajoutés directement à son panier.</p>
                     <div id="proposeProductsList"></div>
                     <button id="btnSendProductsProposal" style="margin-top:1rem;width:100%;padding:0.7rem;border-radius:12px;background:#2d73ff;color:white;font-weight:600;"><span data-translate="messages.sendProposal">Envoyer la proposition</span></button>
@@ -2377,7 +2379,7 @@
             <!-- SUGGERER UN LIVREUR -->
             <div id="suggestLivreurModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999999;align-items:center;justify-content:center;padding:20px;">
                 <div style="background:white;border-radius:20px;padding:1.5rem;max-width:400px;width:100%;max-height:80vh;overflow-y:auto;">
-                    <h3 style="margin-bottom:1rem;">🚴 <span data-translate="messages.suggestLivreur">Suggérer un livreur</span></h3>
+                    <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bike"></use></svg> <span data-translate="messages.suggestLivreur">Suggérer un livreur</span></h3>
                     <input type="text" id="suggestLivreurSearch" placeholder="Rechercher par nom..." style="width:100%;padding:0.6rem;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:1rem;">
                     <div id="suggestLivreurList"><p style="color:#94a3b8;font-size:0.85rem;">Chargement...</p></div>
                     <button onclick="document.getElementById('suggestLivreurModal').style.display='none';" style="margin-top:1rem;width:100%;padding:0.6rem;border-radius:12px;background:#f1f5f9;font-weight:600;">Annuler</button>
@@ -2399,7 +2401,7 @@
             <!-- CHANGER LE FOND DE LA DISCUSSION -->
             <div id="bgConvModal" class="chat-modal-overlay">
                 <div class="chat-modal">
-                    <h3 style="margin-bottom:0.5rem;">🖼️ Fond de la discussion</h3>
+                    <h3 style="margin-bottom:0.5rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-image"></use></svg> Fond de la discussion</h3>
                     <p style="font-size:0.78rem;color:#94a3b8;margin-bottom:1rem;">Choisissez un fond ou importez votre propre image. Le fond reste fixe lors du défilement.</p>
                     <div class="bg-presets-grid">
                         <button class="bg-preset-swatch" data-bg="default" style="background:#eef4fb;"><span>Défaut</span></button>
@@ -2414,7 +2416,7 @@
 
                     <!-- Contrôle de luminosité -->
                     <div class="bg-brightness-control">
-                        <label>☀️ Luminosité</label>
+                        <label><svg class="si" aria-hidden="true"><use href="/icons.svg#i-sun"></use></svg> Luminosité</label>
                         <input type="range" id="bgBrightnessSlider" min="5" max="30" value="8">
                         <span class="brightness-value" id="bgBrightnessValue">8%</span>
                     </div>
@@ -2427,29 +2429,29 @@
 
             <!-- NOTIFICATIONS -->
             <section id="notifications" class="card" style="display:none;">
-                <h2>🔔 <span data-translate="nav.notifications">Notifications</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bell"></use></svg> <span data-translate="nav.notifications">Notifications</span></h2>
                 <p data-translate="seller.notificationsSubtitle">Retrouvez toutes vos notifications.</p>
-                <div id="listeNotifications"><div class="empty-state"><span class="icon">🔔</span><span data-translate="notifications.empty">Aucune notification</span></div></div>
+                <div id="listeNotifications"><div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bell"></use></svg></span><span data-translate="notifications.empty">Aucune notification</span></div></div>
             </section>
 
             <!-- VERIFICATION D'IDENTITE (KYC) -->
             <section id="verification" class="card" style="display:none;">
-                <h2>🪪 <span data-translate="section.identityVerification">Vérification d'identité</span></h2>
-                <p data-translate="kyc.subtitle">Confirmez votre identité pour obtenir le badge "✔️ Vérifié", gagner la confiance des acheteurs et débloquer certaines fonctionnalités.</p>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-id-card"></use></svg> <span data-translate="section.identityVerification">Vérification d'identité</span></h2>
+                <p data-translate="kyc.subtitle">Confirmez votre identité pour obtenir le badge "<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> Vérifié", gagner la confiance des acheteurs et débloquer certaines fonctionnalités.</p>
 
                 <div id="kycStatusApproved" style="display:none;background:#dcfce7;border-radius:14px;padding:1.2rem;text-align:center;">
-                    <div style="font-size:2rem;">✅</div>
+                    <div style="font-size:2rem;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></div>
                     <p style="font-weight:700;color:#16a34a;margin-top:0.5rem;" data-translate="kyc.approved">Votre identité est vérifiée</p>
                 </div>
 
                 <div id="kycStatusPending" style="display:none;background:#fef9c3;border-radius:14px;padding:1.2rem;text-align:center;">
-                    <div style="font-size:2rem;">⏳</div>
+                    <div style="font-size:2rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-hourglass"></use></svg></div>
                     <p style="font-weight:700;color:#a16207;margin-top:0.5rem;" data-translate="kyc.pending">Votre vérification est en cours d'examen</p>
                     <p style="font-size:0.85rem;color:#854d0e;" data-translate="kyc.pendingNote">Vous recevrez une réponse sous peu.</p>
                 </div>
 
                 <div id="kycStatusRejected" style="display:none;background:#fee2e2;border-radius:14px;padding:1.2rem;margin-bottom:1rem;">
-                    <div style="font-size:2rem;text-align:center;">❌</div>
+                    <div style="font-size:2rem;text-align:center;"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></div>
                     <p style="font-weight:700;color:#dc2626;margin-top:0.5rem;text-align:center;" data-translate="kyc.rejected">Votre demande a été rejetée</p>
                     <p id="kycRejectReason" style="font-size:0.85rem;color:#991b1b;text-align:center;"></p>
                     <p style="font-size:0.85rem;color:#991b1b;text-align:center;" data-translate="kyc.rejectedNote">Vous pouvez soumettre une nouvelle demande ci-dessous.</p>
@@ -2462,9 +2464,9 @@
                             <label data-translate="kyc.docType">Type de pièce d'identité *</label>
                             <select id="kycDocType">
                                 <option value="" data-translate="kyc.choose">Choisir</option>
-                                <option value="national_id" data-translate="kyc.nationalId">🪪 Carte nationale d'identité</option>
-                                <option value="passport" data-translate="kyc.passport">📘 Passeport</option>
-                                <option value="driver_license" data-translate="kyc.driverLicense">🚗 Permis de conduire</option>
+                                <option value="national_id" data-translate="kyc.nationalId">Carte nationale d'identité</option>
+                                <option value="passport" data-translate="kyc.passport">Passeport</option>
+                                <option value="driver_license" data-translate="kyc.driverLicense">Permis de conduire</option>
                             </select>
                         </div>
                         <div class="form-group full">
@@ -2499,7 +2501,7 @@
                                 </button>
                             </div>
                             <p style="font-size:0.78rem;color:#94a3b8;margin-top:0.4rem;">
-                                📸 Sur mobile, la caméra frontale s'ouvrira automatiquement.
+                                <svg class="si" aria-hidden="true"><use href="/icons.svg#i-camera"></use></svg> Sur mobile, la caméra frontale s'ouvrira automatiquement.
                                 Sur ordinateur, vous pouvez aussi téléverser une photo existante.
                             </p>
                         </div>
@@ -2513,7 +2515,7 @@
 
             <!-- PROFIL -->
             <section id="profil" class="card" style="display:none;">
-                <h2>👤 <span data-translate="section.sellerProfile">Mon profil vendeur</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-user"></use></svg> <span data-translate="section.sellerProfile">Mon profil vendeur</span></h2>
                 <p data-translate="seller.profileSubtitle">Gérez votre identité de vendeur. Le nom et le téléphone deviennent définitifs une fois enregistrés. Le pays et la ville restent modifiables à tout moment.</p>
 
                 <div class="store-branding">
@@ -2534,15 +2536,15 @@
                     <img id="photoProfil" src="" alt="Photo" style="width:90px;height:90px;border-radius:50%;object-fit:cover;background:#e2e8f0;border:3px solid #f1f5f9;">
                     <div>
                         <h2 id="nomProfil">Vendeur</h2>
-                        <p><span id="sellerFlag"></span> 🏪 <span id="shopNameProfil">Ma boutique</span> <span id="verifiedBadge" style="display:none;color:#22c55e;font-size:0.8rem;font-weight:700;">✔️ <span data-translate="seller.verified">Vérifié</span></span></p>
-                        <button id="btnChangerPhoto" style="padding:0.4rem 1.2rem;border-radius:40px;background:#f1f5f9;font-weight:600;font-size:0.85rem;margin-top:0.4rem;">📷 <span data-translate="seller.modify">Modifier</span></button>
+                        <p><span id="sellerFlag"></span> <svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> <span id="shopNameProfil">Ma boutique</span> <span id="verifiedBadge" style="display:none;color:#22c55e;font-size:0.8rem;font-weight:700;"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> <span data-translate="seller.verified">Vérifié</span></span></p>
+                        <button id="btnChangerPhoto" style="padding:0.4rem 1.2rem;border-radius:40px;background:#f1f5f9;font-weight:600;font-size:0.85rem;margin-top:0.4rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-camera"></use></svg> <span data-translate="seller.modify">Modifier</span></button>
                         <input type="file" id="inputPhotoProfil" accept="image/*" style="display:none;">
                     </div>
                 </div>
 
                 <div style="background:#f8fafc;border-radius:14px;padding:1rem;margin-bottom:1rem;">
                     <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:600;margin-bottom:0.4rem;">
-                        <span data-translate="seller.profileCompletion">📈 Progression du profil</span>
+                        <span data-translate="seller.profileCompletion"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trending-up"></use></svg> Progression du profil</span>
                         <span id="progressionPercent">0%</span>
                     </div>
                     <div style="background:#e2e8f0;border-radius:20px;height:8px;overflow:hidden;">
@@ -2559,13 +2561,13 @@
                     <div class="form-group"><label data-translate="settings.email">Email</label>
                         <div style="display:flex;gap:0.4rem;align-items:center;">
                             <input type="email" id="sellerEmail" disabled style="flex:1;">
-                            <button type="button" id="btnChangerEmail" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.78rem;white-space:nowrap;">✏️ Modifier</button>
+                            <button type="button" id="btnChangerEmail" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.78rem;white-space:nowrap;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg> Modifier</button>
                         </div>
                     </div>
                     <div class="form-group"><label data-translate="seller.phone">Téléphone</label>
                         <div style="display:flex;gap:0.4rem;align-items:center;">
                             <input type="tel" id="sellerPhone" style="flex:1;">
-                            <button type="button" id="btnValiderTelephone" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.78rem;white-space:nowrap;">📲 Valider</button>
+                            <button type="button" id="btnValiderTelephone" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.78rem;white-space:nowrap;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-smartphone"></use></svg> Valider</button>
                         </div>
                         <p id="statutTelephoneVendeur" style="font-size:0.75rem;margin-top:0.2rem;"></p>
                     </div>
@@ -2573,43 +2575,43 @@
                         <label data-translate="seller.country">Pays</label>
                         <select id="sellerCountry">
                             <option value="" data-translate="kyc.choose">Choisir</option>
-                            <option value="CI">🇨🇮 Côte d'Ivoire</option>
-                            <option value="SN">🇸🇳 Sénégal</option>
-                            <option value="MA">🇲🇦 Maroc</option>
-                            <option value="FR">🇫🇷 France</option>
-                            <option value="US">🇺🇸 États-Unis</option>
-                            <option value="GB">🇬🇧 Royaume-Uni</option>
-                            <option value="DE">🇩🇪 Allemagne</option>
-                            <option value="IT">🇮🇹 Italie</option>
-                            <option value="ES">🇪🇸 Espagne</option>
-                            <option value="PT">🇵🇹 Portugal</option>
-                            <option value="BE">🇧🇪 Belgique</option>
-                            <option value="CH">🇨🇭 Suisse</option>
-                            <option value="CA">🇨🇦 Canada</option>
-                            <option value="NG">🇳🇬 Nigeria</option>
-                            <option value="GH">🇬🇭 Ghana</option>
-                            <option value="CM">🇨🇲 Cameroun</option>
-                            <option value="BJ">🇧🇯 Bénin</option>
-                            <option value="TG">🇹🇬 Togo</option>
-                            <option value="BF">🇧🇫 Burkina Faso</option>
-                            <option value="ML">🇲🇱 Mali</option>
-                            <option value="NE">🇳🇪 Niger</option>
-                            <option value="GN">🇬🇳 Guinée</option>
-                            <option value="ZA">🇿🇦 Afrique du Sud</option>
-                            <option value="EG">🇪🇬 Égypte</option>
-                            <option value="AE">🇦🇪 Émirats Arabes Unis</option>
-                            <option value="SA">🇸🇦 Arabie Saoudite</option>
-                            <option value="IN">🇮🇳 Inde</option>
-                            <option value="CN">🇨🇳 Chine</option>
-                            <option value="JP">🇯🇵 Japon</option>
-                            <option value="BR">🇧🇷 Brésil</option>
+                            <option value="CI">Côte d'Ivoire</option>
+                            <option value="SN">Sénégal</option>
+                            <option value="MA">Maroc</option>
+                            <option value="FR">France</option>
+                            <option value="US">États-Unis</option>
+                            <option value="GB">Royaume-Uni</option>
+                            <option value="DE">Allemagne</option>
+                            <option value="IT">Italie</option>
+                            <option value="ES">Espagne</option>
+                            <option value="PT">Portugal</option>
+                            <option value="BE">Belgique</option>
+                            <option value="CH">Suisse</option>
+                            <option value="CA">Canada</option>
+                            <option value="NG">Nigeria</option>
+                            <option value="GH">Ghana</option>
+                            <option value="CM">Cameroun</option>
+                            <option value="BJ">Bénin</option>
+                            <option value="TG">Togo</option>
+                            <option value="BF">Burkina Faso</option>
+                            <option value="ML">Mali</option>
+                            <option value="NE">Niger</option>
+                            <option value="GN">Guinée</option>
+                            <option value="ZA">Afrique du Sud</option>
+                            <option value="EG">Égypte</option>
+                            <option value="AE">Émirats Arabes Unis</option>
+                            <option value="SA">Arabie Saoudite</option>
+                            <option value="IN">Inde</option>
+                            <option value="CN">Chine</option>
+                            <option value="JP">Japon</option>
+                            <option value="BR">Brésil</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label data-translate="seller.city">Ville</label>
                         <div style="display:flex;gap:0.5rem;">
                             <input type="text" id="sellerCity" style="flex:1;min-width:0;">
-                            <button type="button" id="btnDetecterLocalisationVendeur" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.8rem;white-space:nowrap;">📍</button>
+                            <button type="button" id="btnDetecterLocalisationVendeur" style="padding:0.5rem 0.8rem;border-radius:12px;background:#f1f5f9;font-weight:600;font-size:0.8rem;white-space:nowrap;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg></button>
                         </div>
                     </div>
                     <div class="form-group full"><label><span data-translate="seller.address">Adresse</span> <span style="font-weight:400;font-size:0.78rem;color:#94a3b8;" data-translate="seller.addressNote">(visible publiquement sur votre boutique)</span></label><input type="text" id="sellerAddress"></div>
@@ -2619,7 +2621,7 @@
                 </div>
 
                 <hr>
-                <h3 style="font-size:0.9rem;color:#64748b;">🔗 <span data-translate="seller.socialLinks">Réseaux sociaux</span> <span style="font-weight:400;" data-translate="seller.socialLinksNote">(affichés sur votre boutique publique)</span></h3>
+                <h3 style="font-size:0.9rem;color:#64748b;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg> <span data-translate="seller.socialLinks">Réseaux sociaux</span> <span style="font-weight:400;" data-translate="seller.socialLinksNote">(affichés sur votre boutique publique)</span></h3>
                 <div class="form-grid">
                     <div class="form-group"><label><i class="fa-brands fa-instagram"></i> Instagram</label><input type="text" id="instaVendeur" placeholder="https://instagram.com/..."></div>
                     <div class="form-group"><label><i class="fa-brands fa-facebook"></i> Facebook</label><input type="text" id="fbVendeur" placeholder="https://facebook.com/..."></div>
@@ -2629,16 +2631,16 @@
                 </div>
 
                 <hr>
-                <h3 style="font-size:0.9rem;color:#64748b;">👁️ Informations visibles par les acheteurs</h3>
+                <h3 style="font-size:0.9rem;color:#64748b;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> Informations visibles par les acheteurs</h3>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;font-size:0.85rem;">
-                    <div style="background:#f8fafc;border-radius:12px;padding:0.7rem 1rem;"><strong>📅 Membre depuis</strong><br><span id="memberSinceDisplay">—</span></div>
-                    <div style="background:#f8fafc;border-radius:12px;padding:0.7rem 1rem;"><strong>⭐ Note</strong><br><span id="ratingDisplay">—</span></div>
-                    <div style="background:#f8fafc;border-radius:12px;padding:0.7rem 1rem;"><strong>📞 Téléphone</strong><br><span id="phoneDisplay">—</span></div>
-                    <div style="background:#f8fafc;border-radius:12px;padding:0.7rem 1rem;"><strong>📍 Localisation</strong><br><span id="locationDisplay">—</span></div>
+                    <div style="background:#f8fafc;border-radius:12px;padding:0.7rem 1rem;"><strong><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Membre depuis</strong><br><span id="memberSinceDisplay">—</span></div>
+                    <div style="background:#f8fafc;border-radius:12px;padding:0.7rem 1rem;"><strong><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> Note</strong><br><span id="ratingDisplay">—</span></div>
+                    <div style="background:#f8fafc;border-radius:12px;padding:0.7rem 1rem;"><strong><svg class="si" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg> Téléphone</strong><br><span id="phoneDisplay">—</span></div>
+                    <div style="background:#f8fafc;border-radius:12px;padding:0.7rem 1rem;"><strong><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg> Localisation</strong><br><span id="locationDisplay">—</span></div>
                 </div>
 
                 <hr>
-                <h3 style="font-size:0.9rem;color:#64748b;">🔒 Visibilité de mon profil</h3>
+                <h3 style="font-size:0.9rem;color:#64748b;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> Visibilité de mon profil</h3>
                 <p style="font-size:0.78rem;color:#94a3b8;margin-bottom:0.6rem;">Le nom de la boutique, la localisation, l'adresse et l'email restent toujours visibles publiquement (nécessaire pour vendre). Ces réglages ne concernent que les champs optionnels ci-dessous.</p>
                 <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem;">
                     <label style="display:flex;align-items:center;gap:0.6rem;font-size:0.88rem;"><input type="checkbox" id="visShowPhone" style="width:18px;height:18px;"> Afficher mon numéro de téléphone</label>
@@ -2648,54 +2650,54 @@
 
                 <hr>
                 <div class="actions-group">
-                    <button id="btnEnregistrerProfil" class="btn-primary">💾 Enregistrer</button>
+                    <button id="btnEnregistrerProfil" class="btn-primary"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-save"></use></svg> Enregistrer</button>
                 </div>
             </section>
 
             <!-- PARAMETRES -->
             <section id="parametres" class="card" style="display:none;">
-                <h2>⚙️ <span data-translate="nav.settings">Paramètres</span></h2>
+                <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-settings"></use></svg> <span data-translate="nav.settings">Paramètres</span></h2>
                 <p data-translate="seller.settingsSubtitle">Personnalisez votre compte vendeur.</p>
 
                 <hr>
-                <h3>🔞 <span data-translate="seller.ageVerification">Vérification de l'âge</span></h3>
-                <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.8rem;" data-translate="seller.ageWarning">⚠️ Vous devez avoir au moins 18 ans pour vendre sur SINE.SHOP.</p>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-ban"></use></svg> <span data-translate="seller.ageVerification">Vérification de l'âge</span></h3>
+                <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.8rem;" data-translate="seller.ageWarning"><svg class="si si-warn" aria-hidden="true"><use href="/icons.svg#i-triangle-alert"></use></svg> Vous devez avoir au moins 18 ans pour vendre sur SINE.SHOP.</p>
                 <div class="form-grid">
                     <div class="form-group">
                         <label data-translate="seller.dateOfBirth">Date de naissance</label>
                         <input type="date" id="sellerDateOfBirth" min="1900-01-01" max="2007-12-31">
-                        <p class="form-hint" data-translate="seller.ageHint">💡 La vente sur SINE.SHOP est réservée aux personnes majeures (+18 ans).</p>
+                        <p class="form-hint" data-translate="seller.ageHint"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lightbulb"></use></svg> La vente sur SINE.SHOP est réservée aux personnes majeures (+18 ans).</p>
                     </div>
                 </div>
 
                 <hr>
-                <h3>🎨 <span data-translate="settings.appearance">Apparence</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-palette"></use></svg> <span data-translate="settings.appearance">Apparence</span></h3>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-                    <div><label style="font-weight:600;display:block;font-size:0.85rem;" data-translate="settings.theme">Thème</label><select id="themeSeller"><option value="light">☀️ Clair</option><option value="dark">🌙 Sombre</option><option value="system">💻 Système</option></select></div>
+                    <div><label style="font-weight:600;display:block;font-size:0.85rem;" data-translate="settings.theme">Thème</label><select id="themeSeller"><option value="light">Clair</option><option value="dark">Sombre</option><option value="system">Système</option></select></div>
                     <div><label style="font-weight:600;display:block;font-size:0.85rem;" data-translate="settings.language">Langue</label><select id="langueSeller"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option></select></div>
                 </div>
 
                 <hr>
-                <h3>🔐 <span data-translate="settings.security">Sécurité</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock-keyhole"></use></svg> <span data-translate="settings.security">Sécurité</span></h3>
                 <div class="actions-group">
-                    <button id="btnModifierMotPasse">🔑 <span data-translate="settings.changePassword">Modifier le mot de passe</span></button>
-                    <button id="btnModifierEmail">✉️ <span data-translate="settings.changeEmail">Modifier mon email</span></button>
-                    <button id="btnDeconnecterTous" class="btn-danger">🚪 <span data-translate="seller.logoutAllShort">Déconnecter tous</span></button>
-                    <button id="btnLogoutSettings" class="btn-danger">🚪 <span data-translate="settings.logout">Déconnexion</span></button>
+                    <button id="btnModifierMotPasse"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-key-round"></use></svg> <span data-translate="settings.changePassword">Modifier le mot de passe</span></button>
+                    <button id="btnModifierEmail"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> <span data-translate="settings.changeEmail">Modifier mon email</span></button>
+                    <button id="btnDeconnecterTous" class="btn-danger"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-door-open"></use></svg> <span data-translate="seller.logoutAllShort">Déconnecter tous</span></button>
+                    <button id="btnLogoutSettings" class="btn-danger"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-door-open"></use></svg> <span data-translate="settings.logout">Déconnexion</span></button>
                 </div>
 
                 <hr>
-                <h3>🧭 <span data-translate="seller.myRoles">Mes rôles</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-compass"></use></svg> <span data-translate="seller.myRoles">Mes rôles</span></h3>
                 <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.75rem;" data-translate="seller.myRolesNote">Un même compte peut aussi opérer comme livreur et/ou partenaire d'affiliation, sans créer de second compte. Jamais de bascule possible vers un espace administrateur.</p>
                 <div id="rolesActifs" class="actions-group" style="margin-bottom:0.5rem;"></div>
                 <div id="rolesAjoutables" class="actions-group"></div>
 
                 <hr>
-                <h3>💬 <span data-translate="settings.helpCenter">Centre d'aide</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> <span data-translate="settings.helpCenter">Centre d'aide</span></h3>
                 <div id="faqAccordion" style="display:flex;flex-direction:column;gap:0.5rem;">
                     <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
                         <button class="faq-question" style="width:100%;text-align:left;padding:0.8rem 1rem;font-weight:600;font-size:0.9rem;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;">
-                            <span>📦 Comment publier un nouveau produit ?</span> <i class="fa-solid fa-chevron-down"></i>
+                            <span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> Comment publier un nouveau produit ?</span> <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer" style="max-height:0;overflow:hidden;transition:0.3s;padding:0 1rem;font-size:0.85rem;color:#475569;">
                             <p style="padding:0.8rem 0;">Depuis la section "Publier", renseignez le nom, la catégorie, le prix et les photos/vidéos de votre article, puis validez. Vous pouvez également sauvegarder un brouillon pour le publier plus tard.</p>
@@ -2703,7 +2705,7 @@
                     </div>
                     <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
                         <button class="faq-question" style="width:100%;text-align:left;padding:0.8rem 1rem;font-weight:600;font-size:0.9rem;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;">
-                            <span>💰 Quelle commission SINE.SHOP prélève-t-elle ?</span> <i class="fa-solid fa-chevron-down"></i>
+                            <span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-banknote"></use></svg> Quelle commission SINE.SHOP prélève-t-elle ?</span> <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer" style="max-height:0;overflow:hidden;transition:0.3s;padding:0 1rem;font-size:0.85rem;color:#475569;">
                             <p style="padding:0.8rem 0;">Une commission de 5% est prélevée sur chaque vente, déjà déduite automatiquement de votre solde disponible. Vous retrouvez le détail dans la section "Paiements".</p>
@@ -2711,7 +2713,7 @@
                     </div>
                     <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
                         <button class="faq-question" style="width:100%;text-align:left;padding:0.8rem 1rem;font-weight:600;font-size:0.9rem;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;">
-                            <span>🏦 Comment retirer mon argent ?</span> <i class="fa-solid fa-chevron-down"></i>
+                            <span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-landmark"></use></svg> Comment retirer mon argent ?</span> <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer" style="max-height:0;overflow:hidden;transition:0.3s;padding:0 1rem;font-size:0.85rem;color:#475569;">
                             <p style="padding:0.8rem 0;">Depuis la section "Paiements", indiquez le montant souhaité et votre numéro Wave. L'équipe SINE.SHOP traite votre demande sous 24 à 72 heures ouvrées.</p>
@@ -2719,7 +2721,7 @@
                     </div>
                     <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
                         <button class="faq-question" style="width:100%;text-align:left;padding:0.8rem 1rem;font-weight:600;font-size:0.9rem;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;">
-                            <span>🆘 Comment contacter le service vendeur ?</span> <i class="fa-solid fa-chevron-down"></i>
+                            <span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-circle-help"></use></svg> Comment contacter le service vendeur ?</span> <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer" style="max-height:0;overflow:hidden;transition:0.3s;padding:0 1rem;font-size:0.85rem;color:#475569;">
                             <p style="padding:0.8rem 0;">Par email à <a href="mailto:servicevendeur@sineshophome.com">servicevendeur@sineshophome.com</a>, ou via le formulaire de contact ci-dessous. Vous pouvez aussi nous joindre par WhatsApp au +225 05 46 24 83 19.</p>
@@ -2727,7 +2729,7 @@
                     </div>
                     <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
                         <button class="faq-question" style="width:100%;text-align:left;padding:0.8rem 1rem;font-weight:600;font-size:0.9rem;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;">
-                            <span>✅ Comment obtenir le badge "Vérifié" ?</span> <i class="fa-solid fa-chevron-down"></i>
+                            <span><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> Comment obtenir le badge "Vérifié" ?</span> <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer" style="max-height:0;overflow:hidden;transition:0.3s;padding:0 1rem;font-size:0.85rem;color:#475569;">
                             <p style="padding:0.8rem 0;">Rendez-vous dans la section "Vérification" et soumettez les documents demandés (pièce d'identité, selfie). Notre équipe examine votre dossier sous 48h.</p>
@@ -2735,7 +2737,7 @@
                     </div>
                     <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
                         <button class="faq-question" style="width:100%;text-align:left;padding:0.8rem 1rem;font-weight:600;font-size:0.9rem;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;">
-                            <span>🛒 Comment gérer une commande ?</span> <i class="fa-solid fa-chevron-down"></i>
+                            <span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Comment gérer une commande ?</span> <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer" style="max-height:0;overflow:hidden;transition:0.3s;padding:0 1rem;font-size:0.85rem;color:#475569;">
                             <p style="padding:0.8rem 0;">Dans la section "Commandes", vous pouvez visualiser chaque commande, modifier son statut (confirmée, expédiée, livrée) et contacter le client via la messagerie.</p>
@@ -2743,31 +2745,31 @@
                     </div>
                 </div>
                 <div class="actions-group" style="margin-top:0.75rem;">
-                    <button id="btnOuvrirContact">✉️ Contacter le service vendeur</button>
-                    <button onclick="window.open('https://wa.me/2250546248319','_blank')">💬 WhatsApp</button>
+                    <button id="btnOuvrirContact"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Contacter le service vendeur</button>
+                    <button onclick="window.open('https://wa.me/2250546248319','_blank')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> WhatsApp</button>
                 </div>
 
                 <hr>
-                <h3>📜 <span data-translate="legal.sectionTitle">Informations légales</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scroll-text"></use></svg> <span data-translate="legal.sectionTitle">Informations légales</span></h3>
                 <div class="actions-group">
-                    <button onclick="window.location.href='/conditions-vendeur'">🏪 <span data-translate="legalSeller.title">Conditions applicables aux vendeurs</span></button>
-                    <button onclick="window.location.href='/cgu'">📄 CGU</button>
-                    <button onclick="window.location.href='/cgv'">📄 CGV</button>
-                    <button onclick="window.location.href='/confidentialite'">🔒 <span data-translate="legal.privacy">Confidentialité</span></button>
+                    <button onclick="window.location.href='/conditions-vendeur'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg> <span data-translate="legalSeller.title">Conditions applicables aux vendeurs</span></button>
+                    <button onclick="window.location.href='/cgu'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> CGU</button>
+                    <button onclick="window.location.href='/cgv'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-file-text"></use></svg> CGV</button>
+                    <button onclick="window.location.href='/confidentialite'"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-lock"></use></svg> <span data-translate="legal.privacy">Confidentialité</span></button>
                 </div>
 
                 <hr>
-                <h3>🗑️ <span data-translate="account.management">Gestion du compte</span></h3>
+                <h3><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.management">Gestion du compte</span></h3>
                 <div class="actions-group">
-                    <button id="btnMasquerCompte">👁️‍🗨️ <span data-translate="account.hideTemporarily">Masquer temporairement</span></button>
-                    <button id="btnFermerCompte" style="color:#d97706;">⏸️ <span data-translate="account.close">Fermer le compte</span></button>
-                    <button id="btnSupprimerCompte" class="btn-danger">🗑️ <span data-translate="account.deletePermanently">Supprimer définitivement</span></button>
+                    <button id="btnMasquerCompte"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-eye"></use></svg> <span data-translate="account.hideTemporarily">Masquer temporairement</span></button>
+                    <button id="btnFermerCompte" style="color:#d97706;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pause"></use></svg> <span data-translate="account.close">Fermer le compte</span></button>
+                    <button id="btnSupprimerCompte" class="btn-danger"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg> <span data-translate="account.deletePermanently">Supprimer définitivement</span></button>
                 </div>
                 <p style="font-size:0.8rem;color:#94a3b8;margin-top:0.5rem;"><i class="fa-solid fa-info-circle"></i> <span data-translate="account.managementNote">Une demande sera envoyée à notre équipe pour validation — rien n'est appliqué immédiatement, sauf la suppression définitive qui met fin à votre session sur-le-champ (le compte reste néanmoins actif tant que la demande n'est pas traitée).</span></p>
 
                 <hr>
                 <div class="actions-group">
-                    <button id="btnSauvegarderParametres" class="btn-primary">💾 <span data-translate="settings.save">Sauvegarder</span></button>
+                    <button id="btnSauvegarderParametres" class="btn-primary"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-save"></use></svg> <span data-translate="settings.save">Sauvegarder</span></button>
                 </div>
             </section>
 
@@ -2777,7 +2779,7 @@
     <!-- FORMULAIRE DE CONTACT -->
     <div id="contactModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:1.5rem;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;">
-            <h3 style="margin-bottom:4px;">✉️ Contacter le service vendeur</h3>
+            <h3 style="margin-bottom:4px;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Contacter le service vendeur</h3>
             <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:1rem;">Nous répondons généralement sous 24 à 48h.</p>
             <div class="form-group">
                 <label>Objet</label>
@@ -2818,7 +2820,7 @@
     <div id="passwordModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:1.5rem;max-width:420px;width:100%;max-height:85vh;overflow-y:auto;">
             <div id="pwStepCurrent">
-                <h3 style="margin-bottom:1rem;">🔑 Modifier le mot de passe</h3>
+                <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-key-round"></use></svg> Modifier le mot de passe</h3>
                 <div class="form-group">
                     <label>Mot de passe actuel</label>
                     <input type="password" id="pwCurrent" autocomplete="current-password">
@@ -2840,7 +2842,7 @@
                 </div>
             </div>
             <div id="pwStepForgot" style="display:none;">
-                <h3 style="margin-bottom:1rem;">📧 Mot de passe oublié</h3>
+                <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Mot de passe oublié</h3>
                 <p style="font-size:0.85rem;color:#64748b;margin-bottom:1rem;">Un code vous sera envoyé par email pour définir un nouveau mot de passe.</p>
                 <div class="actions-group" style="margin-bottom:1rem;">
                     <button id="btnEnvoyerCodeOubli" class="btn-primary" type="button">Envoyer le code</button>
@@ -2870,7 +2872,7 @@
     <div id="emailModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:20px;">
         <div style="background:white;border-radius:24px;padding:1.5rem;max-width:420px;width:100%;max-height:85vh;overflow-y:auto;">
             <div id="emailStep1">
-                <h3 style="margin-bottom:1rem;">✉️ Modifier mon email</h3>
+                <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Modifier mon email</h3>
                 <div class="form-group">
                     <label>Email actuel</label>
                     <input type="email" id="emailCurrent" disabled>
@@ -2885,7 +2887,7 @@
                 </div>
             </div>
             <div id="emailStep2" style="display:none;">
-                <h3 style="margin-bottom:1rem;">📧 Confirmez votre nouvel email</h3>
+                <h3 style="margin-bottom:1rem;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg> Confirmez votre nouvel email</h3>
                 <p style="font-size:0.85rem;color:#64748b;margin-bottom:1rem;">Un code a été envoyé à votre nouvelle adresse. Saisissez-le ci-dessous.</p>
                 <div class="form-group">
                     <label>Code reçu</label>
@@ -2906,36 +2908,7 @@
         // =========================================================
         // TOUS LES EMOJIS (inclus ♡)
         // =========================================================
-        const ALL_EMOJIS = [
-            '😀', '😁', '😂', '🤣', '😃', '😄', '😅', '😆', '😉', '😊', '😋', '😎',
-            '😍', '🥰', '😘', '😗', '😙', '😚', '😳', '😁', '😬', '😓', '😔', '😞',
-            '😟', '😤', '😢', '😭', '😦', '😧', '😨', '😩', '😰', '😥', '😪', '😫',
-            '😱', '😲', '😵', '😡', '😠', '🤬', '😷', '🤒', '🤕', '🤢', '🤮', '🤧',
-            '🥶', '🥵', '🤠', '🤡', '🤥', '🤫', '🤭', '🧐', '🤓', '😈', '👿', '👹',
-            '💀', '☠️', '👻', '👽', '🤖', '🎃', '😺', '😸', '😻', '🙀', '😽', '😼',
-            '🙈', '🙉', '🙊', '🐵', '🐒', '🐶', '🐕', '🐩', '🐺', '🦊', '🐱', '🐈',
-            '🦁', '🐯', '🐅', '🐆', '🐴', '🐎', '🦄', '🦓', '🦌', '🐮', '🐂', '🐃',
-            '🐄', '🐷', '🐖', '🐗', '🐽', '🐏', '🐑', '🐐', '🐪', '🐫', '🦙', '🦒',
-            '🐘', '🦏', '🦛', '🐭', '🐁', '🐀', '🐹', '🐰', '🐇', '🐿️', '🦔', '🦇',
-            '🐻', '🐨', '🐼', '🦘', '🦡', '🐾', '🦃', '🐔', '🐓', '🐣', '🐤', '🐥',
-            '🐦', '🐧', '🕊️', '🦅', '🦆', '🦢', '🦉', '🦩', '🦚', '🦜', '🐸', '🐊',
-            '🐢', '🦎', '🐍', '🐲', '🐉', '🦕', '🦖', '🐳', '🐋', '🐬', '🐟', '🐠',
-            '🐡', '🦈', '🐙', '🐚', '🐌', '🦋', '🐛', '🐜', '🐝', '🐞', '🦗', '🦟',
-            '🪲', '🪳', '🪴', '🌵', '🎄', '🌲', '🌳', '🌴', '🌱', '🌿', '☘️', '🍀',
-            '🎍', '🎋', '🍃', '🍂', '🍁', '🍄', '🌾', '💐', '🌸', '🌷', '🌹', '🥀',
-            '🌺', '🌻', '🌼', '🌽', '🌶️', '🥑', '🍆', '🍅', '🥝', '🍌', '🍍', '🥭',
-            '🍎', '🍏', '🍐', '🍊', '🍋', '🍒', '🍇', '🍉', '🍓', '🍈', '🍑', '🍒',
-            '🍑', '🍒', '🫐', '🥥', '🥦', '🧅', '🧄', '🍄', '🥜', '🌰', '🍞', '🥐',
-            '🥖', '🥨', '🥯', '🥞', '🧇', '🧀', '🍖', '🍗', '🥩', '🥓', '🍔', '🍟',
-            '🍕', '🌭', '🥪', '🌮', '🌯', '🫔', '🥙', '🧆', '🥚', '🍳', '🥘', '🍲',
-            '🫕', '🥣', '🥗', '🍿', '🧈', '🧂', '🥫', '🍱', '🍘', '🍙', '🍚', '🍛',
-            '🍜', '🍝', '🍠', '🍢', '🍣', '🍤', '🍥', '🥮', '🍡', '🥟', '🥠', '🥡',
-            '🦐', '🦞', '🦀', '🦑', '🐚', '🍦', '🍧', '🍨', '🍩', '🍪', '🎂', '🧁',
-            '🍰', '🍫', '🍬', '🍭', '🍮', '🍯', '🍼', '🥛', '☕', '🫖', '🍵', '🍶',
-            '🍾', '🍷', '🍸', '🍹', '🍺', '🍻', '🥂', '🥃', '🥤', '🧃', '🧉', '🧊',
-            '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '❤️‍🔥', '❤️‍🩹',
-            '♡' // Le cœur SINE.SHOP
-        ];
+        const ALL_EMOJIS = []; // sélecteur d'emojis retiré : icônes SVG uniquement
 
         // =========================================================
         // TRADUCTIONS POUR LA SECTION PARAMÈTRES
@@ -2944,9 +2917,9 @@
             fr: {
                 'seller.settingsSubtitle': 'Personnalisez votre compte vendeur.',
                 'seller.ageVerification': 'Vérification de l\'âge',
-                'seller.ageWarning': '⚠️ Vous devez avoir au moins 18 ans pour vendre sur SINE.SHOP.',
+                'seller.ageWarning': 'Vous devez avoir au moins 18 ans pour vendre sur SINE.SHOP.',
                 'seller.dateOfBirth': 'Date de naissance',
-                'seller.ageHint': '💡 La vente sur SINE.SHOP est réservée aux personnes majeures (+18 ans).',
+                'seller.ageHint': 'La vente sur SINE.SHOP est réservée aux personnes majeures (+18 ans).',
                 'settings.appearance': 'Apparence',
                 'settings.theme': 'Thème',
                 'settings.language': 'Langue',
@@ -2971,9 +2944,9 @@
             en: {
                 'seller.settingsSubtitle': 'Customize your seller account.',
                 'seller.ageVerification': 'Age verification',
-                'seller.ageWarning': '⚠️ You must be at least 18 years old to sell on SINE.SHOP.',
+                'seller.ageWarning': 'You must be at least 18 years old to sell on SINE.SHOP.',
                 'seller.dateOfBirth': 'Date of birth',
-                'seller.ageHint': '💡 Selling on SINE.SHOP is for adults (+18 years).',
+                'seller.ageHint': 'Selling on SINE.SHOP is for adults (+18 years).',
                 'settings.appearance': 'Appearance',
                 'settings.theme': 'Theme',
                 'settings.language': 'Language',
@@ -3029,18 +3002,18 @@
         // =========================================================
         const CATEGORY_CONFIG = {
             'slug:vetements': {
-                label: '👕 Vêtements',
+                label: 'Vêtements',
                 subcategories: {
-                    'homme': '👔 Homme',
-                    'femme': '👗 Femme',
-                    'enfant': '🧒 Enfant',
-                    'bebe': '👶 Bébé',
-                    'sport': '🏃 Sport',
-                    'soiree': '🌙 Soirée',
-                    'travail': '💼 Travail',
-                    'streetwear': '🛹 Streetwear',
-                    'chic': '✨ Chic',
-                    'occasion': '🎉 Occasion'
+                    'homme': 'Homme',
+                    'femme': 'Femme',
+                    'enfant': 'Enfant',
+                    'bebe': 'Bébé',
+                    'sport': 'Sport',
+                    'soiree': 'Soirée',
+                    'travail': 'Travail',
+                    'streetwear': 'Streetwear',
+                    'chic': 'Chic',
+                    'occasion': 'Occasion'
                 },
                 fields: [
                     { id: 'taille', label: 'Taille', type: 'select', options: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL'] },
@@ -3050,17 +3023,17 @@
                 ]
             },
             'slug:chaussures': {
-                label: '👟 Chaussures',
+                label: 'Chaussures',
                 subcategories: {
-                    'sneakers': '👟 Sneakers',
-                    'baskets': '🏀 Baskets',
-                    'sandales': '🩴 Sandales',
-                    'bottes': '👢 Bottes',
-                    'escarpins': '👠 Escarpins',
-                    'mocassins': '👞 Mocassins',
-                    'chaussons': '🧦 Chaussons',
-                    'sport': '🏃 Sport',
-                    'marche': '🚶 Marche'
+                    'sneakers': 'Sneakers',
+                    'baskets': 'Baskets',
+                    'sandales': 'Sandales',
+                    'bottes': 'Bottes',
+                    'escarpins': 'Escarpins',
+                    'mocassins': 'Mocassins',
+                    'chaussons': 'Chaussons',
+                    'sport': 'Sport',
+                    'marche': 'Marche'
                 },
                 fields: [
                     { id: 'pointure', label: 'Pointure', type: 'select', options: ['36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47'] },
@@ -3070,16 +3043,16 @@
                 ]
             },
             'slug:electronique': {
-                label: '📱 Électronique',
+                label: 'Électronique',
                 subcategories: {
-                    'smartphones': '📱 Smartphones',
-                    'tablettes': '📱 Tablettes',
-                    'ordinateurs': '💻 Ordinateurs',
-                    'accessoires': '🔌 Accessoires',
-                    'audio': '🎧 Audio',
-                    'gaming': '🎮 Gaming',
-                    'tv': '📺 Téléviseurs',
-                    'photo': '📷 Photo & Vidéo'
+                    'smartphones': 'Smartphones',
+                    'tablettes': 'Tablettes',
+                    'ordinateurs': 'Ordinateurs',
+                    'accessoires': 'Accessoires',
+                    'audio': 'Audio',
+                    'gaming': 'Gaming',
+                    'tv': 'Téléviseurs',
+                    'photo': 'Photo & Vidéo'
                 },
                 fields: [
                     { id: 'stockage', label: 'Stockage (GB)', type: 'select', options: ['16', '32', '64', '128', '256', '512', '1024', '2048'] },
@@ -3091,13 +3064,13 @@
                 ]
             },
             'slug:montres': {
-                label: '⌚ Montres',
+                label: 'Montres',
                 subcategories: {
-                    'luxe': '💎 Luxe',
-                    'sport': '🏃 Sport',
-                    'connectee': '⌚ Connectée',
-                    'classique': '🕰️ Classique',
-                    'automatique': '⚙️ Automatique'
+                    'luxe': 'Luxe',
+                    'sport': 'Sport',
+                    'connectee': 'Connectée',
+                    'classique': 'Classique',
+                    'automatique': 'Automatique'
                 },
                 fields: [
                     { id: 'couleur', label: 'Couleur', type: 'select', options: ['Or', 'Argent', 'Noir', 'Bleu', 'Rouge', 'Vert', 'Gris', 'Rose'] },
@@ -3107,15 +3080,15 @@
                 ]
             },
             'slug:maison': {
-                label: '🏠 Maison',
+                label: 'Maison',
                 subcategories: {
-                    'decoration': '🖼️ Décoration',
-                    'mobilier': '🪑 Mobilier',
-                    'cuisine': '🍳 Cuisine',
-                    'linge': '🧺 Linge de maison',
-                    'jardin': '🌱 Jardin',
-                    'bricolage': '🔧 Bricolage',
-                    'luminaires': '💡 Luminaires'
+                    'decoration': 'Décoration',
+                    'mobilier': 'Mobilier',
+                    'cuisine': 'Cuisine',
+                    'linge': 'Linge de maison',
+                    'jardin': 'Jardin',
+                    'bricolage': 'Bricolage',
+                    'luminaires': 'Luminaires'
                 },
                 fields: [
                     { id: 'matiere', label: 'Matière', type: 'select', options: ['Bois', 'Métal', 'Verre', 'Plastique', 'Textile', 'Céramique', 'Pierre'] },
@@ -3124,16 +3097,16 @@
                 ]
             },
             'slug:sport': {
-                label: '⚽ Sport',
+                label: 'Sport',
                 subcategories: {
-                    'football': '⚽ Football',
-                    'basketball': '🏀 Basketball',
-                    'tennis': '🎾 Tennis',
-                    'running': '🏃 Running',
-                    'fitness': '💪 Fitness',
-                    'velo': '🚴 Vélo',
-                    'natation': '🏊 Natation',
-                    'yoga': '🧘 Yoga'
+                    'football': 'Football',
+                    'basketball': 'Basketball',
+                    'tennis': 'Tennis',
+                    'running': 'Running',
+                    'fitness': 'Fitness',
+                    'velo': 'Vélo',
+                    'natation': 'Natation',
+                    'yoga': 'Yoga'
                 },
                 fields: [
                     { id: 'taille', label: 'Taille', type: 'select', options: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
@@ -3142,14 +3115,14 @@
                 ]
             },
             'slug:beaute': {
-                label: '💄 Beauté',
+                label: 'Beauté',
                 subcategories: {
-                    'soins': '🧴 Soins',
-                    'maquillage': '💄 Maquillage',
-                    'parfum': '🌹 Parfum',
-                    'ongles': '💅 Ongles',
-                    'cheveux': '💇 Cheveux',
-                    'corps': '🧖 Corps'
+                    'soins': 'Soins',
+                    'maquillage': 'Maquillage',
+                    'parfum': 'Parfum',
+                    'ongles': 'Ongles',
+                    'cheveux': 'Cheveux',
+                    'corps': 'Corps'
                 },
                 fields: [
                     { id: 'type_peau', label: 'Type de peau', type: 'select', options: ['Normale', 'Sèche', 'Grasse', 'Mixte', 'Sensible'] },
@@ -3158,16 +3131,16 @@
                 ]
             },
             'slug:alimentation': {
-                label: '🍎 Alimentation',
+                label: 'Alimentation',
                 subcategories: {
-                    'fruits': '🍎 Fruits',
-                    'legumes': '🥬 Légumes',
-                    'viande': '🥩 Viande',
-                    'poisson': '🐟 Poisson',
-                    'produits_laitiers': '🥛 Produits laitiers',
-                    'epicerie': '🛒 Épicerie',
-                    'boissons': '🥤 Boissons',
-                    'patisserie': '🎂 Pâtisserie'
+                    'fruits': 'Fruits',
+                    'legumes': 'Légumes',
+                    'viande': 'Viande',
+                    'poisson': 'Poisson',
+                    'produits_laitiers': 'Produits laitiers',
+                    'epicerie': 'Épicerie',
+                    'boissons': 'Boissons',
+                    'patisserie': 'Pâtisserie'
                 },
                 fields: [
                     { id: 'poids_net', label: 'Poids net (g)', type: 'text', placeholder: 'Ex: 500' },
@@ -3177,14 +3150,14 @@
                 ]
             },
             'slug:panini': {
-                label: '🥪 Panini',
+                label: 'Panini',
                 subcategories: {
-                    'jambon': '🥪 Jambon',
-                    'poulet': '🍗 Poulet',
-                    'thon': '🐟 Thon',
-                    'vegetarien': '🌿 Végétarien',
-                    'italien': '🇮🇹 Italien',
-                    'fromage': '🧀 Fromage'
+                    'jambon': 'Jambon',
+                    'poulet': 'Poulet',
+                    'thon': 'Thon',
+                    'vegetarien': 'Végétarien',
+                    'italien': 'Italien',
+                    'fromage': 'Fromage'
                 },
                 fields: [
                     { id: 'pain', label: 'Type de pain', type: 'select', options: ['Blanc', 'Complet', 'Seigle', 'Sans gluten'] },
@@ -3195,14 +3168,14 @@
                 ]
             },
             'slug:burger': {
-                label: '🍔 Burger',
+                label: 'Burger',
                 subcategories: {
-                    'boeuf': '🥩 Bœuf',
-                    'poulet': '🍗 Poulet',
-                    'poisson': '🐟 Poisson',
-                    'vegetarien': '🌿 Végétarien',
-                    'double': '🍔 Double',
-                    'fromage': '🧀 Fromage'
+                    'boeuf': 'Bœuf',
+                    'poulet': 'Poulet',
+                    'poisson': 'Poisson',
+                    'vegetarien': 'Végétarien',
+                    'double': 'Double',
+                    'fromage': 'Fromage'
                 },
                 fields: [
                     { id: 'viande', label: 'Type de viande', type: 'select', options: ['Bœuf', 'Poulet', 'Poisson', 'Végétarien'] },
@@ -3213,14 +3186,14 @@
                 ]
             },
             'slug:pizza': {
-                label: '🍕 Pizza',
+                label: 'Pizza',
                 subcategories: {
-                    'italienne': '🇮🇹 Italienne',
-                    'pepperoni': '🍕 Pepperoni',
-                    'vegetarienne': '🌿 Végétarienne',
-                    'calzone': '🥟 Calzone',
-                    'fromage': '🧀 Fromage',
-                    'fruit_mer': '🐙 Fruits de mer'
+                    'italienne': 'Italienne',
+                    'pepperoni': 'Pepperoni',
+                    'vegetarienne': 'Végétarienne',
+                    'calzone': 'Calzone',
+                    'fromage': 'Fromage',
+                    'fruit_mer': 'Fruits de mer'
                 },
                 fields: [
                     { id: 'taille', label: 'Taille (cm)', type: 'select', options: ['30', '33', '40', '50'] },
@@ -3231,14 +3204,14 @@
                 ]
             },
             'slug:glace': {
-                label: '🍦 Glace',
+                label: 'Glace',
                 subcategories: {
-                    'pot': '🍦 Pot',
-                    'cornet': '🍦 Cornet',
-                    'barre': '🍫 Barre',
-                    'glace_sorbet': '🍧 Sorbet',
-                    'glace_yogourt': '🥛 Yogourt',
-                    'glace_vegan': '🌿 Vegan'
+                    'pot': 'Pot',
+                    'cornet': 'Cornet',
+                    'barre': 'Barre',
+                    'glace_sorbet': 'Sorbet',
+                    'glace_yogourt': 'Yogourt',
+                    'glace_vegan': 'Vegan'
                 },
                 fields: [
                     { id: 'parfum', label: 'Parfum', type: 'text', placeholder: 'Ex: Vanille, Chocolat' },
@@ -3248,14 +3221,14 @@
                 ]
             },
             'slug:fastfood': {
-                label: '🍟 Fast Food',
+                label: 'Fast Food',
                 subcategories: {
-                    'frites': '🍟 Frites',
-                    'nuggets': '🍗 Nuggets',
-                    'tenders': '🍗 Tenders',
-                    'sandwich': '🥪 Sandwich',
-                    'wrap': '🌯 Wrap',
-                    'menu': '📦 Menu'
+                    'frites': 'Frites',
+                    'nuggets': 'Nuggets',
+                    'tenders': 'Tenders',
+                    'sandwich': 'Sandwich',
+                    'wrap': 'Wrap',
+                    'menu': 'Menu'
                 },
                 fields: [
                     { id: 'type', label: 'Type de plat', type: 'text', placeholder: 'Ex: Frites, nuggets' },
@@ -3264,13 +3237,13 @@
                 ]
             },
             'slug:sushi': {
-                label: '🍣 Sushi',
+                label: 'Sushi',
                 subcategories: {
-                    'maki': '🍣 Maki',
-                    'sashimi': '🍣 Sashimi',
-                    'nigiri': '🍣 Nigiri',
-                    'temaki': '🍣 Temaki',
-                    'californien': '🦀 Californien'
+                    'maki': 'Maki',
+                    'sashimi': 'Sashimi',
+                    'nigiri': 'Nigiri',
+                    'temaki': 'Temaki',
+                    'californien': 'Californien'
                 },
                 fields: [
                     { id: 'type', label: 'Type de sushi', type: 'text', placeholder: 'Ex: Maki, Sashimi' },
@@ -3279,14 +3252,14 @@
                 ]
             },
             'slug:boulangerie': {
-                label: '🥖 Boulangerie',
+                label: 'Boulangerie',
                 subcategories: {
-                    'pain': '🥖 Pain',
-                    'baguette': '🥖 Baguette',
-                    'viennoiserie': '🥐 Viennoiserie',
-                    'sandwich': '🥪 Sandwich',
-                    'quiche': '🥧 Quiche',
-                    'pizza': '🍕 Pizza'
+                    'pain': 'Pain',
+                    'baguette': 'Baguette',
+                    'viennoiserie': 'Viennoiserie',
+                    'sandwich': 'Sandwich',
+                    'quiche': 'Quiche',
+                    'pizza': 'Pizza'
                 },
                 fields: [
                     { id: 'type', label: 'Type de produit', type: 'text', placeholder: 'Ex: Pain, baguette' },
@@ -3295,14 +3268,14 @@
                 ]
             },
             'slug:patisserie': {
-                label: '🎂 Pâtisserie',
+                label: 'Pâtisserie',
                 subcategories: {
-                    'gateau': '🎂 Gâteau',
-                    'tarte': '🥧 Tarte',
-                    'macaron': '🍭 Macaron',
-                    'eclair': '🍩 Éclair',
-                    'mousse': '🍮 Mousse',
-                    'entremet': '🎂 Entremet'
+                    'gateau': 'Gâteau',
+                    'tarte': 'Tarte',
+                    'macaron': 'Macaron',
+                    'eclair': 'Éclair',
+                    'mousse': 'Mousse',
+                    'entremet': 'Entremet'
                 },
                 fields: [
                     { id: 'type', label: 'Type de pâtisserie', type: 'text', placeholder: 'Ex: Gâteau, tarte' },
@@ -3312,14 +3285,14 @@
                 ]
             },
             'slug:boisson': {
-                label: '🥤 Boisson',
+                label: 'Boisson',
                 subcategories: {
-                    'jus': '🧃 Jus',
-                    'soda': '🥤 Soda',
-                    'eau': '💧 Eau',
-                    'alcool': '🍷 Alcool',
-                    'cafe': '☕ Café',
-                    'the': '🍵 Thé'
+                    'jus': 'Jus',
+                    'soda': 'Soda',
+                    'eau': 'Eau',
+                    'alcool': 'Alcool',
+                    'cafe': 'Café',
+                    'the': 'Thé'
                 },
                 fields: [
                     { id: 'type', label: 'Type de boisson', type: 'text', placeholder: 'Ex: Jus, soda' },
@@ -3328,13 +3301,13 @@
                 ]
             },
             'slug:smartphone': {
-                label: '📱 Smartphone',
+                label: 'Smartphone',
                 subcategories: {
-                    'android': '🤖 Android',
-                    'ios': '🍎 iOS',
-                    'windows': '💻 Windows',
-                    'pliable': '📱 Pliable',
-                    'compact': '📱 Compact'
+                    'android': 'Android',
+                    'ios': 'iOS',
+                    'windows': 'Windows',
+                    'pliable': 'Pliable',
+                    'compact': 'Compact'
                 },
                 fields: [
                     { id: 'marque', label: 'Marque', type: 'select', options: ['Apple', 'Samsung', 'Xiaomi', 'Huawei', 'OnePlus', 'Google', 'Sony', 'LG', 'Motorola', 'Nokia'] },
@@ -3347,12 +3320,12 @@
                 ]
             },
             'slug:tablette': {
-                label: '📱 Tablette',
+                label: 'Tablette',
                 subcategories: {
-                    'android': '🤖 Android',
-                    'ios': '🍎 iOS',
-                    'windows': '💻 Windows',
-                    'graphique': '✏️ Graphique'
+                    'android': 'Android',
+                    'ios': 'iOS',
+                    'windows': 'Windows',
+                    'graphique': 'Graphique'
                 },
                 fields: [
                     { id: 'marque', label: 'Marque', type: 'select', options: ['Apple', 'Samsung', 'Xiaomi', 'Huawei', 'Lenovo', 'Sony'] },
@@ -3363,13 +3336,13 @@
                 ]
             },
             'slug:ordinateur': {
-                label: '💻 Ordinateur',
+                label: 'Ordinateur',
                 subcategories: {
-                    'pc_portable': '💻 PC Portable',
-                    'pc_fixe': '🖥️ PC Fixe',
-                    'mac': '🍎 Mac',
-                    'workstation': '⚡ Workstation',
-                    'mini_pc': '📦 Mini PC'
+                    'pc_portable': 'PC Portable',
+                    'pc_fixe': 'PC Fixe',
+                    'mac': 'Mac',
+                    'workstation': 'Workstation',
+                    'mini_pc': 'Mini PC'
                 },
                 fields: [
                     { id: 'marque', label: 'Marque', type: 'select', options: ['Apple', 'Dell', 'HP', 'Lenovo', 'Asus', 'Acer', 'MSI', 'Samsung', 'Sony'] },
@@ -3382,14 +3355,14 @@
                 ]
             },
             'slug:accessoire': {
-                label: '🔌 Accessoire',
+                label: 'Accessoire',
                 subcategories: {
-                    'audio': '🎧 Audio',
-                    'coque': '📱 Coque',
-                    'chargeur': '🔌 Chargeur',
-                    'cable': '🔌 Câble',
-                    'support': '📱 Support',
-                    'protection': '🛡️ Protection'
+                    'audio': 'Audio',
+                    'coque': 'Coque',
+                    'chargeur': 'Chargeur',
+                    'cable': 'Câble',
+                    'support': 'Support',
+                    'protection': 'Protection'
                 },
                 fields: [
                     { id: 'type', label: 'Type d\'accessoire', type: 'text', placeholder: 'Ex: Coque, chargeur' },
@@ -3398,13 +3371,13 @@
                 ]
             },
             'slug:audio': {
-                label: '🎧 Audio',
+                label: 'Audio',
                 subcategories: {
-                    'casque': '🎧 Casque',
-                    'ecouteurs': '🎧 Écouteurs',
-                    'enceinte': '🔊 Enceinte',
-                    'micro': '🎤 Micro',
-                    'ampli': '🔊 Ampli'
+                    'casque': 'Casque',
+                    'ecouteurs': 'Écouteurs',
+                    'enceinte': 'Enceinte',
+                    'micro': 'Micro',
+                    'ampli': 'Ampli'
                 },
                 fields: [
                     { id: 'type', label: 'Type', type: 'select', options: ['Casque', 'Écouteurs', 'Enceinte', 'Micro'] },
@@ -3415,13 +3388,13 @@
                 ]
             },
             'slug:automobile': {
-                label: '🚗 Automobile',
+                label: 'Automobile',
                 subcategories: {
-                    'voiture': '🚗 Voiture',
-                    'moto': '🏍️ Moto',
-                    'pieces': '🔧 Pièces',
-                    'accessoires': '🛠️ Accessoires',
-                    'pneus': '🏁 Pneus'
+                    'voiture': 'Voiture',
+                    'moto': 'Moto',
+                    'pieces': 'Pièces',
+                    'accessoires': 'Accessoires',
+                    'pneus': 'Pneus'
                 },
                 fields: [
                     { id: 'marque', label: 'Marque', type: 'select', options: ['Toyota', 'Honda', 'Nissan', 'BMW', 'Mercedes', 'Audi', 'Volkswagen', 'Ford', 'Peugeot', 'Renault', 'Ferrari', 'Lamborghini', 'Porsche', 'Tesla'] },
@@ -3433,14 +3406,14 @@
                 ]
             },
             'slug:livres': {
-                label: '📚 Livres',
+                label: 'Livres',
                 subcategories: {
-                    'roman': '📖 Roman',
-                    'science': '🔬 Science',
-                    'scolaire': '📚 Scolaire',
-                    'bd': '📚 BD',
-                    'manga': '📚 Manga',
-                    'art': '🎨 Art'
+                    'roman': 'Roman',
+                    'science': 'Science',
+                    'scolaire': 'Scolaire',
+                    'bd': 'BD',
+                    'manga': 'Manga',
+                    'art': 'Art'
                 },
                 fields: [
                     { id: 'auteur', label: 'Auteur', type: 'text', placeholder: 'Ex: Victor Hugo' },
@@ -3450,12 +3423,12 @@
                 ]
             },
             'slug:jeux': {
-                label: '🎮 Jeux',
+                label: 'Jeux',
                 subcategories: {
-                    'video': '🎮 Vidéo',
-                    'console': '🕹️ Console',
-                    'accessoire': '🎮 Accessoire',
-                    'jeux_table': '🎲 Jeux de table'
+                    'video': 'Vidéo',
+                    'console': 'Console',
+                    'accessoire': 'Accessoire',
+                    'jeux_table': 'Jeux de table'
                 },
                 fields: [
                     { id: 'plateforme', label: 'Plateforme', type: 'select', options: ['PlayStation 5', 'Xbox Series X', 'Nintendo Switch', 'PC', 'Mac', 'Mobile'] },
@@ -3464,13 +3437,13 @@
                 ]
             },
             'slug:service': {
-                label: '🛠️ Service',
+                label: 'Service',
                 subcategories: {
-                    'formation': '📚 Formation',
-                    'coaching': '👨‍🏫 Coaching',
-                    'consulting': '💼 Consulting',
-                    'freelance': '💻 Freelance',
-                    'artisanat': '🔧 Artisanat'
+                    'formation': 'Formation',
+                    'coaching': 'Coaching',
+                    'consulting': 'Consulting',
+                    'freelance': 'Freelance',
+                    'artisanat': 'Artisanat'
                 },
                 fields: [
                     { id: 'duree', label: 'Durée estimée', type: 'text', placeholder: 'Ex: 2 heures' },
@@ -3479,11 +3452,11 @@
                 ]
             },
             'slug:autre': {
-                label: '📦 Autre',
+                label: 'Autre',
                 subcategories: {
-                    'divers': '📦 Divers',
-                    'art': '🎨 Art',
-                    'musique': '🎵 Musique'
+                    'divers': 'Divers',
+                    'art': 'Art',
+                    'musique': 'Musique'
                 },
                 fields: []
             }
@@ -3611,7 +3584,7 @@
             const hint = document.getElementById('weightHint');
 
             if (weightInput.dataset.userEdited === 'true') {
-                hint.textContent = '📏 Poids personnalisé conservé.';
+                hint.textContent = 'Poids personnalisé conservé.';
                 return;
             }
 
@@ -3659,9 +3632,9 @@
 
             if (poidsEstime > 0) {
                 weightInput.value = poidsEstime.toFixed(2);
-                hint.textContent = `📏 Poids estimé automatiquement à ${poidsEstime.toFixed(2)} kg (modifiable).`;
+                hint.textContent = `Poids estimé automatiquement à ${poidsEstime.toFixed(2)} kg (modifiable).`;
             } else {
-                hint.textContent = '📏 Poids non estimé — saisissez-le manuellement si nécessaire.';
+                hint.textContent = 'Poids non estimé — saisissez-le manuellement si nécessaire.';
             }
         }
 
@@ -3725,14 +3698,14 @@
                     const select = document.getElementById('productCategory');
                     const option = document.createElement('option');
                     option.value = 'slug:' + slug;
-                    option.textContent = '📦 ' + name;
+                    option.textContent = '' + name;
                     select.appendChild(option);
                     select.value = 'slug:' + slug;
 
                     CATEGORY_CONFIG['slug:' + slug] = {
-                        label: '📦 ' + name,
+                        label: '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg> ' + name,
                         subcategories: {
-                            'divers': '📦 Divers'
+                            'divers': 'Divers'
                         },
                         fields: [
                             { id: 'description', label: 'Description', type: 'text', placeholder: 'Décrivez votre produit...' }
@@ -3740,13 +3713,13 @@
                     };
 
                     document.getElementById('newCategoryModal').style.display = 'none';
-                    showNotification('✅ Catégorie créée avec succès !', 'success');
+                    showNotification('Catégorie créée avec succès !', 'success');
 
                     updateSubcategories();
                     updateDynamicFields();
 
                 } catch (error) {
-                    showNotification('❌ ' + error.message, 'error');
+                    showNotification('' + error.message, 'error');
                 } finally {
                     this.disabled = false;
                 }
@@ -3807,7 +3780,7 @@ function navigateTo(sectionId) {
     
     const target = document.getElementById(sectionId);
     if (!target) {
-        showNotification('❌ Section introuvable', 'error');
+        showNotification('Section introuvable', 'error');
         return;
     }
     
@@ -4019,11 +3992,11 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
             const statutTelV = document.getElementById('statutTelephoneVendeur');
             if (currentUser.isPhoneVerified) {
-                statutTelV.textContent = '✅ Numéro validé';
+                statutTelV.textContent = 'Numéro validé';
                 statutTelV.style.color = '#16a34a';
                 document.getElementById('btnValiderTelephone').style.display = 'none';
             } else {
-                statutTelV.textContent = '⚠️ Numéro non validé';
+                statutTelV.textContent = 'Numéro non validé';
                 statutTelV.style.color = '#d97706';
                 document.getElementById('btnValiderTelephone').style.display = '';
             }
@@ -4046,7 +4019,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             const weightedSum = allProducts.reduce((sum, p) => sum + (p.rating || 0) * (p.numReviews || 0), 0);
             const avgRating = totalReviews > 0 ? (weightedSum / totalReviews) : 0;
             document.getElementById('ratingDisplay').textContent = totalReviews > 0
-                ? `⭐ ${avgRating.toFixed(1)} (${totalReviews} avis)`
+                ? `${avgRating.toFixed(1)} (${totalReviews} avis)`
                 : 'Pas encore d\'avis';
 
             const progressFields = [
@@ -4079,7 +4052,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
             const rating = allProducts.reduce((sum, p) => sum + (p.rating || 0), 0) / (allProducts.length || 1);
             document.getElementById('sidebarRating').textContent = rating.toFixed(1);
-            document.getElementById('statRating').textContent = rating.toFixed(1) + ' ⭐';
+            document.getElementById('statRating').textContent = rating.toFixed(1) + ' ';
 
             document.getElementById('statReservations').textContent = allReservations.length;
 
@@ -4096,7 +4069,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             const recentOrders = allOrders.slice(0, 3);
             const container = document.getElementById('dernieresCommandes');
             if (recentOrders.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">📦</span>Aucune commande</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>Aucune commande</div>';
             } else {
                 container.innerHTML = recentOrders.map(o => `
                         <div class="card-item">
@@ -4113,13 +4086,13 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     const favStats = await window.SineAPI.getSellerFavoriteStats();
                     const favContainer = document.getElementById('favorisRecusVendeur');
                     if (!favStats.length) {
-                        favContainer.innerHTML = '<div class="empty-state"><span class="icon">❤️</span>Aucun favori pour l\'instant</div>';
+                        favContainer.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg></span>Aucun favori pour l\'instant</div>';
                     } else {
                         favContainer.innerHTML = favStats.map(f => `
                                 <div class="card-item">
                                     <img src="${f.image || '/images/produit.png'}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.src='/images/produit.png'">
                                     <span class="title">${f.productName}</span>
-                                    <span class="price">❤️ ${f.favoriteCount}</span>
+                                    <span class="price"><svg class="si si-fill-red" aria-hidden="true"><use href="/icons.svg#i-heart"></use></svg> ${f.favoriteCount}</span>
                                 </div>
                             `).join('');
                     }
@@ -4138,7 +4111,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         function displayProducts(products) {
             const container = document.getElementById('listeProduits');
             if (!products || products.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">🛍️</span>Aucun produit</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg></span>Aucun produit</div>';
                 return;
             }
 
@@ -4161,11 +4134,11 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 return `
                         <div class="card-item">
                             <span class="title">${p.name || 'Produit'}</span>
-                            <span class="subtitle">Stock: ${stock} · 🛒 ${sold} vendu${sold > 1 ? 's' : ''}</span>
+                            <span class="subtitle">Stock: ${stock} · <svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> ${sold} vendu${sold > 1 ? 's' : ''}</span>
                             <span class="status status-${statusClass}">${statusLabel}</span>
                             <span class="price">${formatPrice(prixFinal)}</span>
-                            <button class="btn-detail" onclick="editProduct('${p._id}')">✏️</button>
-                            <button onclick="deleteProduct('${p._id}')" style="color:#ef4444;">🗑️</button>
+                            <button class="btn-detail" onclick="editProduct('${p._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-pencil"></use></svg></button>
+                            <button onclick="deleteProduct('${p._id}')" style="color:#ef4444;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-trash-2"></use></svg></button>
                         </div>
                     `;
             }).join('');
@@ -4177,7 +4150,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         function displayOrders(orders) {
             const container = document.getElementById('listeCommandes');
             if (!orders || orders.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">📋</span>Aucune commande</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></span>Aucune commande</div>';
                 return;
             }
             container.innerHTML = orders.map(o => `
@@ -4186,7 +4159,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                         <span class="subtitle">${o.user?.firstName ? `${o.user.firstName} ${o.user.lastName}` : 'Client'}</span>
                         <span class="status status-${o.status || 'pending'}">${o.status || 'En attente'}</span>
                         <span class="price">${formatPrice(o.total || 0)}</span>
-                        <button class="btn-detail" onclick="viewOrder('${o._id}')">📋</button>
+                        <button class="btn-detail" onclick="viewOrder('${o._id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></button>
                     </div>
                 `).join('');
         }
@@ -4197,7 +4170,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         function displayReservations(reservations) {
             const container = document.getElementById('listeReservations');
             if (!reservations || reservations.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">📅</span>Aucune réservation</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg></span>Aucune réservation</div>';
                 return;
             }
             container.innerHTML = reservations.map(r => `
@@ -4206,7 +4179,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                         <span class="subtitle">${r.user?.firstName ? `${r.user.firstName} ${r.user.lastName}` : 'Client'}</span>
                         <span class="status status-${r.status || 'pending'}">${r.status || 'En attente'}</span>
                         <span class="price">${formatPrice(r.totalPrice || 0)}</span>
-                        <button class="btn-detail" onclick="confirmReservation('${r._id}')">✅</button>
+                        <button class="btn-detail" onclick="confirmReservation('${r._id}')"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg></button>
                     </div>
                 `).join('');
         }
@@ -4217,7 +4190,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         function displayNotifications(notifs) {
             const container = document.getElementById('listeNotifications');
             if (!notifs || notifs.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">🔔</span>Aucune notification</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-bell"></use></svg></span>Aucune notification</div>';
                 return;
             }
             container.innerHTML = notifs.slice(0, 10).map(n => `
@@ -4246,14 +4219,14 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 }
             });
             if (clients.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">👥</span>Aucun client</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-users"></use></svg></span>Aucun client</div>';
                 return;
             }
             container.innerHTML = clients.map(c => `
                     <div class="card-item">
                         <span class="title">${c.name}</span>
                         <span class="subtitle">${c.email}</span>
-                        <button class="btn-detail" onclick="messageClient('${c.id}')">💬</button>
+                        <button class="btn-detail" onclick="messageClient('${c.id}')"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg></button>
                     </div>
                 `).join('');
         }
@@ -4299,7 +4272,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 }
 
                 document.getElementById('publishForm').dataset.editingId = product._id;
-                showNotification('✏️ Modification du produit', 'warning');
+                showNotification('Modification du produit', 'warning');
             }
         };
 
@@ -4309,7 +4282,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     await window.SineAPI.deleteProduct(id);
                     allProducts = await window.SineAPI.getSellerProducts(currentUser.id || currentUser._id);
                     updateUI();
-                    showNotification('🗑️ Produit supprimé', 'warning');
+                    showNotification('Produit supprimé', 'warning');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de la suppression.', 'error');
                 }
@@ -4319,7 +4292,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         window.viewOrder = function(id) {
             const order = allOrders.find(o => o._id === id);
             if (!order) {
-                showNotification('❌ Commande introuvable.', 'error');
+                showNotification('Commande introuvable.', 'error');
                 return;
             }
 
@@ -4348,7 +4321,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 const data = await window.SineAPI.getSellerReservations();
                 allReservations = data.reservations || [];
                 updateUI();
-                showNotification('✅ Réservation confirmée', 'success');
+                showNotification('Réservation confirmée', 'success');
             } catch (e) {
                 showNotification(e.message || 'Erreur lors de la confirmation.', 'error');
             }
@@ -4380,7 +4353,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             const stock = parseInt(document.getElementById('productStock').value);
 
             if (!name || !category || !description || !price || isNaN(stock)) {
-                showNotification('❌ Veuillez remplir tous les champs obligatoires', 'error');
+                showNotification('Veuillez remplir tous les champs obligatoires', 'error');
                 return;
             }
 
@@ -4434,10 +4407,10 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 if (editingId) {
                     await window.SineAPI.updateProduct(editingId, formData);
                     delete document.getElementById('publishForm').dataset.editingId;
-                    showNotification('✅ Produit mis à jour avec succès !', 'success');
+                    showNotification('Produit mis à jour avec succès !', 'success');
                 } else {
                     await window.SineAPI.createProduct(formData);
-                    showNotification('✅ Produit publié avec succès !', 'success');
+                    showNotification('Produit publié avec succès !', 'success');
                 }
 
                 document.getElementById('publishForm').reset();
@@ -4476,7 +4449,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 ? images.map(u => `<img src="${u}" style="width:100%;height:100%;object-fit:contain;">`).join('')
                 : (videos.length
                     ? `<video src="${videos[0]}" muted controls style="width:100%;height:100%;object-fit:contain;"></video>`
-                    : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;">📷 Aucune image</div>`);
+                    : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-camera"></use></svg> Aucune image</div>`);
 
             document.getElementById('previewProductContent').innerHTML = `
                     <div style="border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.06);">
@@ -4491,7 +4464,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                                 <span style="font-weight:700;color:#0f172a;">${price.toLocaleString('fr-FR')} FCFA</span>
                                 ${enPromo ? `<span style="text-decoration:line-through;color:#94a3b8;font-size:0.8rem;">${oldPrice.toLocaleString('fr-FR')} FCFA</span>` : ''}
                             </div>
-                            <div style="font-size:0.78rem;color:${stock > 0 ? '#16a34a' : '#dc2626'};">${stock > 0 ? '✅ En stock' : '❌ Rupture de stock'}</div>
+                            <div style="font-size:0.78rem;color:${stock > 0 ? '#16a34a' : '#dc2626'};">${stock > 0 ? '<svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-circle-check"></use></svg> En stock' : '<svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg> Rupture de stock'}</div>
                         </div>
                     </div>
                     <p style="font-size:0.75rem;color:#94a3b8;margin-top:10px;text-align:center;">Aperçu approximatif — les photos/vidéos reçoivent un traitement automatique "vitrine" à la publication.</p>
@@ -4510,7 +4483,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             const stock = parseInt(document.getElementById('productStock').value) || 0;
 
             if (!name || !category || !description || !price) {
-                showNotification('❌ Nom, catégorie, description et prix sont requis même pour un brouillon', 'error');
+                showNotification('Nom, catégorie, description et prix sont requis même pour un brouillon', 'error');
                 return;
             }
 
@@ -4545,7 +4518,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
                 allProducts = await window.SineAPI.getSellerProducts(currentUser.id || currentUser._id);
                 updateUI();
-                showNotification('📄 Brouillon enregistré', 'info');
+                showNotification('Brouillon enregistré', 'info');
             } catch (e) {
                 showNotification(e.message || 'Erreur lors de l\'enregistrement du brouillon.', 'error');
             } finally {
@@ -4563,7 +4536,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             if (!isNaN(price) && !isNaN(oldPrice) && oldPrice > price && oldPrice > 0) {
                 const pourcent = Math.round((1 - price / oldPrice) * 100);
                 badge.style.display = 'inline';
-                badge.textContent = `🔥 -${pourcent}%`;
+                badge.textContent = `-${pourcent}%`;
             } else {
                 badge.style.display = 'none';
             }
@@ -4600,7 +4573,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
             const removeBtn = document.createElement('span');
             removeBtn.className = 'remove';
-            removeBtn.textContent = '✕';
+            removeBtn.innerHTML = '<svg class="si" aria-hidden="true"><use href="/icons.svg#i-x"></use></svg>';
             removeBtn.addEventListener('click', function(e) {
                 e.stopPropagation();
                 const index = Array.from(container.children).indexOf(wrapper);
@@ -4651,7 +4624,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
                 files.forEach(file => {
                     if (window.mediaSelections[mediaArrayKey].length >= 5) {
-                        showNotification('⚠️ Maximum 5 fichiers autorisés.', 'warning');
+                        showNotification('Maximum 5 fichiers autorisés.', 'warning');
                         return;
                     }
                     window.mediaSelections[mediaArrayKey].push(file);
@@ -4682,7 +4655,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
                 files.forEach(file => {
                     if (window.mediaSelections[mediaArrayKey].length >= 5) {
-                        showNotification('⚠️ Maximum 5 fichiers autorisés.', 'warning');
+                        showNotification('Maximum 5 fichiers autorisés.', 'warning');
                         return;
                     }
                     window.mediaSelections[mediaArrayKey].push(file);
@@ -4773,7 +4746,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 currentKyc = await window.SineAPI.submitKyc(formData);
                 resetKycSelections();
                 renderKycStatus();
-                showNotification('✅ Demande de vérification envoyée !', 'success');
+                showNotification('Demande de vérification envoyée !', 'success');
             } catch (e) {
                 showNotification(e.message || 'Erreur lors de l\'envoi de la vérification.', 'error');
             } finally {
@@ -4784,7 +4757,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         // =========================================================
         // SOLDE VENDEUR
         // =========================================================
-        const WITHDRAW_STATUS_LABELS = { pending: '⏳ En attente', completed: '✅ Complété', rejected: '❌ Rejeté' };
+        const WITHDRAW_STATUS_LABELS = { pending: 'En attente', completed: 'Complété', rejected: 'Rejeté' };
 
         function renderSellerBalance() {
             if (sellerBalance) {
@@ -4797,7 +4770,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
             const container = document.getElementById('listeSellerWithdrawals');
             if (!sellerWithdrawals || sellerWithdrawals.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">📋</span>Aucun retrait effectué</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-clipboard-list"></use></svg></span>Aucun retrait effectué</div>';
                 return;
             }
             container.innerHTML = sellerWithdrawals.map(w => `
@@ -4815,17 +4788,17 @@ document.querySelectorAll('.menu-link').forEach(link => {
             const account = document.getElementById('sellerWithdrawAccount').value.trim();
 
             if (!amount || amount <= 0) {
-                showNotification('⚠️ Indiquez un montant valide.', 'warning');
+                showNotification('Indiquez un montant valide.', 'warning');
                 return;
             }
             if (!account) {
-                showNotification('⚠️ Indiquez votre numéro Wave.', 'warning');
+                showNotification('Indiquez votre numéro Wave.', 'warning');
                 return;
             }
 
             try {
                 await window.SineAPI.requestSellerWithdrawal(amount, method, account);
-                showNotification('✅ Demande de retrait envoyée.', 'success');
+                showNotification('Demande de retrait envoyée.', 'success');
                 document.getElementById('sellerWithdrawAmount').value = '';
                 document.getElementById('sellerWithdrawAccount').value = '';
                 const [balanceRes, withdrawalsRes] = await Promise.allSettled([
@@ -4836,14 +4809,14 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 sellerWithdrawals = withdrawalsRes.status === 'fulfilled' ? (withdrawalsRes.value || []) : sellerWithdrawals;
                 renderSellerBalance();
             } catch (error) {
-                showNotification('❌ ' + (error.message || 'Erreur lors de la demande de retrait.'), 'error');
+                showNotification('' + (error.message || 'Erreur lors de la demande de retrait.'), 'error');
             }
         });
 
         // =========================================================
         // LITIGES VENDEUR
         // =========================================================
-        const DISPUTE_STATUS_LABELS = { open: '⏳ En cours', resolved: '✅ Résolu', rejected: '❌ Rejeté' };
+        const DISPUTE_STATUS_LABELS = { open: 'En cours', resolved: 'Résolu', rejected: 'Rejeté' };
         const DISPUTE_REASON_LABELS_SELLER = {
             not_received: 'Produit non reçu',
             not_as_described: 'Non conforme',
@@ -4855,7 +4828,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         function renderSellerDisputes() {
             const container = document.getElementById('listeLitigesVendeur');
             if (!sellerDisputes || sellerDisputes.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">⚖️</span>Aucun litige</div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-scale"></use></svg></span>Aucun litige</div>';
                 return;
             }
             container.innerHTML = sellerDisputes.map(d => `
@@ -4872,10 +4845,10 @@ document.querySelectorAll('.menu-link').forEach(link => {
         // MES ROLES
         // =========================================================
         const ROLE_INFO = {
-            client: { label: '👤 Client', page: '/client' },
-            seller: { label: '🛍️ Vendeur', page: '/vendeur' },
-            livreur: { label: '🚚 Livreur', page: '/livreur' },
-            affiliate: { label: '🤝 Affiliation', page: '/affiliation' },
+            client: { label: 'Client', page: '/client' },
+            seller: { label: 'Vendeur', page: '/vendeur' },
+            livreur: { label: 'Livreur', page: '/livreur' },
+            affiliate: { label: 'Affiliation', page: '/affiliation' },
         };
         const ADDABLE_ROLES = ['livreur', 'affiliate'];
 
@@ -4896,12 +4869,12 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     btn.disabled = true;
                     btn.className = 'btn-primary';
                 } else {
-                    btn.textContent = '🔄 Basculer vers ' + info.label;
+                    btn.textContent = 'Basculer vers ' + info.label;
                     btn.addEventListener('click', async function() {
                         btn.disabled = true;
                         try {
                             currentUser = await window.SineAPI.switchRole(role);
-                            showNotification('✅ Basculement effectué — redirection...', 'success');
+                            showNotification('Basculement effectué — redirection...', 'success');
                             setTimeout(() => { window.location.href = info.page; }, 800);
                         } catch (e) {
                             showNotification(e.message || 'Erreur lors du changement de rôle.', 'error');
@@ -4916,13 +4889,13 @@ document.querySelectorAll('.menu-link').forEach(link => {
             ADDABLE_ROLES.filter(r => !myRoles.includes(r)).forEach(function(role) {
                 const info = ROLE_INFO[role];
                 const btn = document.createElement('button');
-                btn.textContent = '➕ Devenir aussi ' + info.label;
+                btn.textContent = 'Devenir aussi ' + info.label;
                 btn.addEventListener('click', async function() {
                     if (!confirm(`Ajouter le rôle "${info.label}" à votre compte actuel ?`)) return;
                     btn.disabled = true;
                     try {
                         currentUser = await window.SineAPI.addRole({ role });
-                        showNotification('✅ Rôle ajouté — redirection vers votre nouvel espace...', 'success');
+                        showNotification('Rôle ajouté — redirection vers votre nouvel espace...', 'success');
                         setTimeout(() => { window.location.href = info.page; }, 800);
                     } catch (e) {
                         showNotification(e.message || 'Erreur lors de l\'ajout du rôle.', 'error');
@@ -4971,7 +4944,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 const res = await window.SineAPI.uploadFile(file, 'avatars');
                 currentUser = await window.SineAPI.updateProfile({ profilePicture: res.url });
                 updateUI();
-                showNotification('✅ Photo mise à jour', 'success');
+                showNotification('Photo mise à jour', 'success');
             } catch (err) {
                 showNotification(err.message || 'Erreur lors de l\'upload de la photo.', 'error');
             }
@@ -4986,7 +4959,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 currentUser = await window.SineAPI.updateProfile({ storeBanner: res.url });
                 document.getElementById('storeBannerPreview').src = res.url;
                 document.getElementById('storeBannerPreview').style.display = 'block';
-                showNotification('✅ Bannière de boutique mise à jour', 'success');
+                showNotification('Bannière de boutique mise à jour', 'success');
             } catch (err) {
                 showNotification(err.message || 'Erreur lors de l\'upload de la bannière.', 'error');
             }
@@ -5000,7 +4973,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 const res = await window.SineAPI.uploadFile(file, 'store-branding');
                 currentUser = await window.SineAPI.updateProfile({ storeLogo: res.url });
                 document.getElementById('storeLogoPreview').src = res.url;
-                showNotification('✅ Logo de boutique mis à jour', 'success');
+                showNotification('Logo de boutique mis à jour', 'success');
             } catch (err) {
                 showNotification(err.message || 'Erreur lors de l\'upload du logo.', 'error');
             }
@@ -5016,7 +4989,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 const dayDiff = today.getDate() - birthDate.getDate();
                 const realAge = age - ((monthDiff < 0) || (monthDiff === 0 && dayDiff < 0) ? 1 : 0);
                 if (realAge < 18) {
-                    showNotification('❌ Vous devez avoir au moins 18 ans pour vendre sur SINE.SHOP.', 'error');
+                    showNotification('Vous devez avoir au moins 18 ans pour vendre sur SINE.SHOP.', 'error');
                     return;
                 }
             }
@@ -5050,9 +5023,9 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 });
                 updateUI();
                 if (currentUser.lockedFieldsIgnored && currentUser.lockedFieldsIgnored.length) {
-                    showNotification('✅ Profil mis à jour. Non modifiés (délai en cours) : ' + currentUser.lockedFieldsIgnored.join(', '), 'warning');
+                    showNotification('Profil mis à jour. Non modifiés (délai en cours) : ' + currentUser.lockedFieldsIgnored.join(', '), 'warning');
                 } else {
-                    showNotification('✅ Profil mis à jour', 'success');
+                    showNotification('Profil mis à jour', 'success');
                 }
             } catch (e) {
                 showNotification(e.message || 'Erreur lors de la mise à jour.', 'error');
@@ -5064,13 +5037,13 @@ document.querySelectorAll('.menu-link').forEach(link => {
         // =========================================================
         document.getElementById('btnValiderTelephone').addEventListener('click', async function() {
             if (!currentUser) {
-                showNotification('❌ Utilisateur non connecté. Veuillez vous reconnecter.', 'error');
+                showNotification('Utilisateur non connecté. Veuillez vous reconnecter.', 'error');
                 return;
             }
 
             const phone = currentUser.phone;
             if (!phone) {
-                showNotification('❌ Aucun numéro de téléphone enregistré. Veuillez le renseigner dans votre profil.', 'error');
+                showNotification('Aucun numéro de téléphone enregistré. Veuillez le renseigner dans votre profil.', 'error');
                 return;
             }
 
@@ -5086,12 +5059,12 @@ document.querySelectorAll('.menu-link').forEach(link => {
         document.getElementById('linkResendPhoneCode').addEventListener('click', async function(e) {
             e.preventDefault();
             if (!currentUser) {
-                showNotification('❌ Utilisateur non connecté.', 'error');
+                showNotification('Utilisateur non connecté.', 'error');
                 return;
             }
             try {
                 await window.SineAPI.requestPhoneVerification();
-                showNotification('📤 Nouveau code envoyé.', 'success');
+                showNotification('Nouveau code envoyé.', 'success');
             } catch (e) {
                 showNotification(e.message || 'Erreur lors du renvoi.', 'error');
             }
@@ -5105,7 +5078,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 currentUser = await window.SineAPI.verifySession();
                 document.getElementById('phoneVerifyModal').style.display = 'none';
                 updateUI();
-                showNotification('✅ Numéro validé avec succès.', 'success');
+                showNotification('Numéro validé avec succès.', 'success');
             } catch (e) {
                 showNotification(e.message || 'Code incorrect.', 'error');
             }
@@ -5127,7 +5100,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 await window.SineAPI.requestEmailChange(newEmail);
                 document.getElementById('emailChangeStep1').style.display = 'none';
                 document.getElementById('emailChangeStep2').style.display = '';
-                showNotification('📤 Code envoyé à la nouvelle adresse.', 'success');
+                showNotification('Code envoyé à la nouvelle adresse.', 'success');
             } catch (e) {
                 showNotification(e.message || 'Erreur lors de la demande.', 'error');
             }
@@ -5140,7 +5113,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 currentUser.email = result.email;
                 document.getElementById('emailChangeModal').style.display = 'none';
                 updateUI();
-                showNotification('✅ Adresse email mise à jour.', 'success');
+                showNotification('Adresse email mise à jour.', 'success');
             } catch (e) {
                 showNotification(e.message || 'Code incorrect.', 'error');
             }
@@ -5164,7 +5137,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 if (geo.country_code) document.getElementById('sellerCountry').value = geo.country_code;
                 if (geo.city) document.getElementById('sellerCity').value = geo.city;
                 document.getElementById('sellerFlag').textContent = flagEmoji(geo.country_code);
-                showNotification('📍 Localisation détectée — vérifiez et enregistrez.', 'success');
+                showNotification('Localisation détectée — vérifiez et enregistrez.', 'success');
             } catch (err) {
                 showNotification('Détection automatique indisponible, merci de choisir manuellement.', 'warning');
             } finally {
@@ -5187,7 +5160,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 document.documentElement.setAttribute('data-theme', theme);
                 localStorage.setItem('sineTheme', theme);
                 updateUI();
-                showNotification('✅ Paramètres sauvegardés', 'success');
+                showNotification('Paramètres sauvegardés', 'success');
             } catch (e) {
                 showNotification(e.message || 'Erreur lors de la sauvegarde.', 'error');
             }
@@ -5249,7 +5222,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             btn.disabled = true;
             try {
                 await window.SineAPI.updatePassword(current, newPass);
-                showNotification('✅ Mot de passe mis à jour.', 'success');
+                showNotification('Mot de passe mis à jour.', 'success');
                 passwordModal.style.display = 'none';
             } catch (e) {
                 showNotification((e.message || 'Mot de passe actuel incorrect.') + ' Vous pouvez utiliser "Mot de passe oublié".', 'error');
@@ -5286,7 +5259,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         async function sendForgotPasswordCode() {
             try {
                 await window.SineAPI.forgotPassword(currentUser.email);
-                showNotification('📧 Code envoyé à votre adresse email.', 'success');
+                showNotification('Code envoyé à votre adresse email.', 'success');
                 startPwResendCountdown();
             } catch (e) {
                 showNotification(e.message || 'Erreur lors de l\'envoi du code.', 'error');
@@ -5311,7 +5284,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             btn.disabled = true;
             try {
                 await window.SineAPI.resetPassword(currentUser.email, code, newPass);
-                showNotification('✅ Mot de passe réinitialisé avec succès.', 'success');
+                showNotification('Mot de passe réinitialisé avec succès.', 'success');
                 passwordModal.style.display = 'none';
                 clearInterval(pwResendTimer);
             } catch (e) {
@@ -5346,7 +5319,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             btn.disabled = true;
             try {
                 await window.SineAPI.requestEmailChange(newEmail);
-                showNotification('📧 Code de validation envoyé à votre nouvelle adresse.', 'success');
+                showNotification('Code de validation envoyé à votre nouvelle adresse.', 'success');
                 document.getElementById('emailStep1').style.display = 'none';
                 document.getElementById('emailStep2').style.display = 'block';
             } catch (e) {
@@ -5367,7 +5340,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             try {
                 const updated = await window.SineAPI.confirmEmailChange(code);
                 currentUser = updated || currentUser;
-                showNotification('✅ Email modifié et authentifié avec succès.', 'success');
+                showNotification('Email modifié et authentifié avec succès.', 'success');
                 emailModal.style.display = 'none';
             } catch (e) {
                 showNotification(e.message || 'Code invalide ou expiré.', 'error');
@@ -5401,26 +5374,26 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     setTimeout(() => { window.location.href = '/connexion'; }, 1500);
                 }
             } catch (e) {
-                showNotification('❌ ' + (e.message || 'Erreur lors de l\'envoi de la demande.'), 'error');
+                showNotification('' + (e.message || 'Erreur lors de l\'envoi de la demande.'), 'error');
             }
         };
 
         document.getElementById('btnMasquerCompte').addEventListener('click', function() {
             window.envoyerDemandeCompte('hide_temporary',
-                '👁️‍🗨️ Envoyer une demande de masquage temporaire de votre boutique ? Vous serez déconnecté immédiatement, avec 30 jours pour vous reconnecter vous-même et annuler.',
-                '✅ Compte masqué — vous allez être déconnecté. Reconnectez-vous dans les 30 jours pour annuler.');
+                'Envoyer une demande de masquage temporaire de votre boutique ? Vous serez déconnecté immédiatement, avec 30 jours pour vous reconnecter vous-même et annuler.',
+                'Compte masqué — vous allez être déconnecté. Reconnectez-vous dans les 30 jours pour annuler.');
         });
 
         document.getElementById('btnFermerCompte').addEventListener('click', function() {
             window.envoyerDemandeCompte('close',
-                '⏸️ Envoyer une demande de fermeture de votre compte vendeur ?',
-                '✅ Demande de fermeture envoyée — votre compte reste actif en attendant le traitement.');
+                'Envoyer une demande de fermeture de votre compte vendeur ?',
+                'Demande de fermeture envoyée — votre compte reste actif en attendant le traitement.');
         });
 
         document.getElementById('btnSupprimerCompte').addEventListener('click', function() {
             window.envoyerDemandeCompte('delete_permanent',
-                '⚠️ Envoyer une demande de suppression définitive de votre compte vendeur ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
-                '✅ Demande de suppression envoyée. Vous allez être déconnecté...');
+                'Envoyer une demande de suppression définitive de votre compte vendeur ? Vous serez déconnecté immédiatement. Cette action est irréversible une fois traitée par notre équipe.',
+                'Demande de suppression envoyée. Vous allez être déconnecté...');
         });
 
         // =========================================================
@@ -5431,7 +5404,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             if (!container) return;
 
             if (!allConversations || allConversations.length === 0) {
-                container.innerHTML = '<div class="empty-state"><span class="icon">💬</span><span data-translate="messages.noConversations">Aucune conversation</span></div>';
+                container.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg></span><span data-translate="messages.noConversations">Aucune conversation</span></div>';
                 return;
             }
 
@@ -5486,7 +5459,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 let textContent = message.text;
                 // Remplacer ♡ par le cœur animé
                 textContent = textContent.replace(/♡/g, '<span class="heart-emoji">♡</span>');
-                // Remplacer ❤️ par le cœur animé
+                // Remplacer par le cœur animé
                 textContent = textContent.replace(/❤️/g, '<span class="heart-emoji">♡</span>');
                 contentHtml += `<div>${textContent}</div>`;
             }
@@ -5503,20 +5476,20 @@ document.querySelectorAll('.menu-link').forEach(link => {
             if (message.file && message.file.name) {
                 contentHtml += `<div class="file-attachment">
                     <i class="fa-regular fa-file"></i> ${message.file.name}
-                    <a href="${message.file.url}" target="_blank">📥</a>
+                    <a href="${message.file.url}" target="_blank"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg></a>
                 </div>`;
             }
 
             if (message.location && message.location.lat && message.location.lng) {
                 contentHtml += `<div class="location-attachment">
                     <i class="fa-solid fa-location-dot"></i> Localisation
-                    <a href="https://www.google.com/maps?q=${message.location.lat},${message.location.lng}" target="_blank">📍 Voir</a>
+                    <a href="https://www.google.com/maps?q=${message.location.lat},${message.location.lng}" target="_blank"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg> Voir</a>
                 </div>`;
             }
 
             if (message.products && message.products.length) {
                 contentHtml += `<div class="products-attachment">
-                    <div style="font-size:0.7rem;color:#94a3b8;">🛒 Produits proposés</div>
+                    <div style="font-size:0.7rem;color:#94a3b8;"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-cart"></use></svg> Produits proposés</div>
                     ${message.products.map(p => `<div class="product-item"><span>${p.name}</span><span class="product-price">${formatPrice(p.price)}</span></div>`).join('')}
                 </div>`;
             }
@@ -5524,7 +5497,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             if (message.livreur && message.livreur.name) {
                 contentHtml += `<div class="livreur-attachment">
                     <i class="fa-solid fa-motorcycle"></i> Livreur suggéré : ${message.livreur.name}
-                    ${message.livreur.phone ? `📞 ${message.livreur.phone}` : ''}
+                    ${message.livreur.phone ? `<svg class="si" aria-hidden="true"><use href="/icons.svg#i-phone"></use></svg> ${message.livreur.phone}` : ''}
                 </div>`;
             }
 
@@ -5716,7 +5689,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
         }
 
         function initiateCall(userId, isVideo) {
-            showNotification(`📞 Appel ${isVideo ? 'vidéo' : 'audio'} initié...`, 'success');
+            showNotification(`Appel ${isVideo ? 'vidéo' : 'audio'} initié...`, 'success');
 
             setTimeout(() => {
                 document.getElementById('callSoundRings').style.display = 'none';
@@ -5804,7 +5777,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             document.getElementById('localVideo').srcObject = null;
             document.getElementById('remoteVideo').srcObject = null;
 
-            showNotification('📞 Appel terminé', 'info');
+            showNotification('Appel terminé', 'info');
         }
 
         document.getElementById('btnToggleMic').addEventListener('click', function() {
@@ -5994,7 +5967,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     applyChatBg(res.url, chatBgBrightness);
                     localStorage.setItem('chatBgUrl', res.url);
                     document.getElementById('bgConvModal').classList.remove('open');
-                    showNotification('✅ Fond personnalisé ajouté', 'success');
+                    showNotification('Fond personnalisé ajouté', 'success');
                 } catch (err) {
                     showNotification(err.message || 'Erreur lors de l\'upload du fond.', 'error');
                 }
@@ -6037,20 +6010,20 @@ document.querySelectorAll('.menu-link').forEach(link => {
 
             document.getElementById('menuArchive').addEventListener('click', function() {
                 document.getElementById('chatThreadDropdown').classList.remove('open');
-                showNotification('📦 Conversation archivée', 'info');
+                showNotification('Conversation archivée', 'info');
             });
 
             document.getElementById('menuDeleteConv').addEventListener('click', function() {
                 document.getElementById('chatThreadDropdown').classList.remove('open');
                 if (confirm('Supprimer définitivement cette conversation ?')) {
-                    showNotification('🗑️ Conversation supprimée', 'warning');
+                    showNotification('Conversation supprimée', 'warning');
                 }
             });
 
             document.getElementById('menuBlock').addEventListener('click', function() {
                 document.getElementById('chatThreadDropdown').classList.remove('open');
                 if (confirm('Bloquer cet utilisateur ?')) {
-                    showNotification('🚫 Utilisateur bloqué', 'error');
+                    showNotification('Utilisateur bloqué', 'error');
                 }
             });
 
@@ -6088,7 +6061,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     audioChunks = [];
                     isRecording = false;
                     document.getElementById('chatRecordingIndicator').classList.remove('active');
-                    showNotification('⏹️ Enregistrement annulé', 'warning');
+                    showNotification('Enregistrement annulé', 'warning');
                 }
             });
 
@@ -6099,7 +6072,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                         audioChunks = [];
                         isRecording = true;
                         document.getElementById('chatRecordingIndicator').classList.add('active');
-                        showNotification('🎙️ Enregistrement en cours...', 'info');
+                        showNotification('Enregistrement en cours...', 'info');
 
                         mediaRecorder.ondataavailable = event => {
                             audioChunks.push(event.data);
@@ -6114,7 +6087,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                                     if (window.sineChat) {
                                         window.sineChat.sendVoiceMessage(audioBlob);
                                     }
-                                    showNotification('✅ Message vocal envoyé', 'success');
+                                    showNotification('Message vocal envoyé', 'success');
                                 };
                                 reader.readAsDataURL(audioBlob);
                             }
@@ -6126,7 +6099,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                         mediaRecorder.start();
                     })
                     .catch(err => {
-                        showNotification('❌ Impossible d\'accéder au microphone.', 'error');
+                        showNotification('Impossible d\'accéder au microphone.', 'error');
                     });
             }
 
@@ -6170,7 +6143,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
             // Appliquer les traductions pour la section paramètres
             applyTranslations(document.getElementById('langueSeller').value || 'fr');
 
-            console.log('✅ Espace vendeur SINE.SHOP chargé');
+            console.log('Espace vendeur SINE.SHOP chargé');
         }
 
         initVendeurPage();
@@ -6227,7 +6200,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 });
 
                 await window.SineAPI.submitContactForm(formData);
-                showNotification('✅ Message envoyé au service vendeur.', 'success');
+                showNotification('Message envoyé au service vendeur.', 'success');
                 document.getElementById('contactModal').style.display = 'none';
                 document.getElementById('contactSubject').value = '';
                 document.getElementById('contactMessage').value = '';
@@ -6260,7 +6233,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                     localStorage.setItem('sineTheme', theme);
 
                     updateUI();
-                    showNotification('✅ Paramètres sauvegardés', 'success');
+                    showNotification('Paramètres sauvegardés', 'success');
                 } catch (e) {
                     showNotification(e.message || 'Erreur lors de la sauvegarde.', 'error');
                 }
@@ -6318,7 +6291,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 btn.disabled = true;
                 try {
                     await window.SineAPI.requestEmailChange(newEmail);
-                    showNotification('📧 Code de validation envoyé à votre nouvelle adresse.', 'success');
+                    showNotification('Code de validation envoyé à votre nouvelle adresse.', 'success');
                     document.getElementById('emailStep1').style.display = 'none';
                     document.getElementById('emailStep2').style.display = 'block';
                 } catch (e) {
@@ -6342,7 +6315,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 try {
                     const updated = await window.SineAPI.confirmEmailChange(code);
                     currentUser = updated || currentUser;
-                    showNotification('✅ Email modifié et authentifié avec succès.', 'success');
+                    showNotification('Email modifié et authentifié avec succès.', 'success');
                     document.getElementById('emailModal').style.display = 'none';
                 } catch (e) {
                     showNotification(e.message || 'Code invalide ou expiré.', 'error');
@@ -6374,7 +6347,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 btn.disabled = true;
                 try {
                     await window.SineAPI.updatePassword(current, newPass);
-                    showNotification('✅ Mot de passe mis à jour.', 'success');
+                    showNotification('Mot de passe mis à jour.', 'success');
                     document.getElementById('passwordModal').style.display = 'none';
                 } catch (e) {
                     showNotification((e.message || 'Mot de passe actuel incorrect.') + ' Vous pouvez utiliser "Mot de passe oublié".', 'error');
@@ -6414,7 +6387,7 @@ document.querySelectorAll('.menu-link').forEach(link => {
                 btn.disabled = true;
                 try {
                     await window.SineAPI.resetPassword(currentUser.email, code, newPass);
-                    showNotification('✅ Mot de passe réinitialisé avec succès.', 'success');
+                    showNotification('Mot de passe réinitialisé avec succès.', 'success');
                     document.getElementById('passwordModal').style.display = 'none';
                     clearInterval(pwResendTimer);
                 } catch (e) {

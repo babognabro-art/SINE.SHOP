@@ -149,6 +149,8 @@
         #notification.error { background: #dc2626; }
         #notification.warning { background: #d97706; }
     </style>
+    <link rel="stylesheet" href="/css/icons.css">
+    <script src="/js/sine-icons.js" defer></script>
 </head>
 <body>
 
@@ -171,11 +173,11 @@
     </header>
 
     <div class="vendeur-hero" id="vendeurHero">
-        <div class="loading-state"><span class="icon">⏳</span>Chargement du profil...</div>
+        <div class="loading-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-hourglass"></use></svg></span>Chargement du profil...</div>
     </div>
 
     <div class="vendeur-produits" id="vendeurProduitsSection" style="display:none;">
-        <h2>🛍️ Produits de cette boutique</h2>
+        <h2><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg> Produits de cette boutique</h2>
         <div class="produits-grid" id="produitsGrid"></div>
     </div>
 
@@ -210,7 +212,7 @@
             async function charger() {
                 if (!vendeurId) {
                     document.getElementById('vendeurHero').innerHTML = `
-                        <div class="empty-state"><span class="icon">🏪</span>Aucun vendeur spécifié.</div>
+                        <div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-store"></use></svg></span>Aucun vendeur spécifié.</div>
                     `;
                     return;
                 }
@@ -223,7 +225,7 @@
                     afficherProduits(produits);
                 } catch (error) {
                     document.getElementById('vendeurHero').innerHTML = `
-                        <div class="empty-state"><span class="icon">❌</span>Impossible de charger ce profil vendeur.</div>
+                        <div class="empty-state"><span class="icon"><svg class="si si-err" aria-hidden="true"><use href="/icons.svg#i-circle-x"></use></svg></span>Impossible de charger ce profil vendeur.</div>
                     `;
                 }
             }
@@ -252,19 +254,19 @@
                     <div class="vendeur-card">
                         <img class="vendeur-avatar" src="${photo}" alt="${nom}" onerror="this.src='/images/profil.png'">
                         <div class="vendeur-info">
-                            <h1>${nom} ${seller.isStoreVerified ? '<span class="badge-verified">✓ Boutique vérifiée</span>' : ''}</h1>
+                            <h1>${nom} ${seller.isStoreVerified ? '<span class="badge-verified"><svg class="si si-ok" aria-hidden="true"><use href="/icons.svg#i-check"></use></svg> Boutique vérifiée</span>' : ''}</h1>
                             ${seller.pseudo ? `<div class="pseudo">@${seller.pseudo}</div>` : ''}
                             ${seller.storeDescription || seller.bio ? `<div class="desc">${seller.storeDescription || seller.bio}</div>` : ''}
                             <div class="vendeur-meta">
-                                ${seller.rating > 0 ? `<span>⭐ ${seller.rating.toFixed(1)} (${seller.numReviews} avis)</span>` : ''}
-                                <span>🛍️ ${seller.productCount || 0} produit(s)</span>
-                                ${localisation ? `<span>📍 ${localisation}</span>` : ''}
-                                ${membreDepuis ? `<span>📅 Membre depuis ${membreDepuis}</span>` : ''}
+                                ${seller.rating > 0 ? `<span><svg class="si si-star" aria-hidden="true"><use href="/icons.svg#i-star"></use></svg> ${seller.rating.toFixed(1)} (${seller.numReviews} avis)</span>` : ''}
+                                <span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-shopping-bag"></use></svg> ${seller.productCount || 0} produit(s)</span>
+                                ${localisation ? `<span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-map-pin"></use></svg> ${localisation}</span>` : ''}
+                                ${membreDepuis ? `<span><svg class="si" aria-hidden="true"><use href="/icons.svg#i-calendar"></use></svg> Membre depuis ${membreDepuis}</span>` : ''}
                             </div>
                             ${liensReseaux.length ? `<div class="vendeur-reseaux">${liensReseaux.map(r => `<a href="${r.url}" target="_blank" rel="noopener"><i class="fa-brands ${r.icon}"></i></a>`).join('')}</div>` : ''}
                         </div>
                         <div class="vendeur-actions">
-                            <button class="btn-contacter" id="btnContacter">💬 Contacter</button>
+                            <button class="btn-contacter" id="btnContacter"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-message-circle"></use></svg> Contacter</button>
                         </div>
                     </div>
                 `;
@@ -279,7 +281,7 @@
                         await window.SineAPI.startConversation(seller._id);
                         window.location.href = '/client?section=messages';
                     } catch (error) {
-                        showNotification('❌ ' + (error.message || 'Impossible de démarrer la conversation.'), 'error');
+                        showNotification('' + (error.message || 'Impossible de démarrer la conversation.'), 'error');
                     }
                 });
             }
@@ -291,7 +293,7 @@
 
                 if (!produits || produits.length === 0) {
                     grid.innerHTML = '';
-                    section.innerHTML = '<div class="empty-state"><span class="icon">📦</span>Cette boutique n\'a pas encore de produit en ligne.</div>';
+                    section.innerHTML = '<div class="empty-state"><span class="icon"><svg class="si" aria-hidden="true"><use href="/icons.svg#i-package"></use></svg></span>Cette boutique n\'a pas encore de produit en ligne.</div>';
                     return;
                 }
 

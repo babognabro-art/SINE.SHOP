@@ -1,0 +1,45 @@
+/* =====================================================
+   SINE.SHOP — Icônes SVG (remplacent tous les emojis)
+   Sprite : /icons.svg  ·  Usage : <svg class="si"><use href="/icons.svg#i-heart"/></svg>
+   ===================================================== */
+.si {
+    width: 1.15em;
+    height: 1.15em;
+    display: inline-block;
+    vertical-align: -0.2em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+    pointer-events: none;
+}
+.si-ok { color: #22c55e; }
+.si-err { color: #ef4444; }
+.si-warn { color: #f59e0b; }
+.si-fill-red { color: #ef4444; fill: currentColor; }
+.si-fill-amber { color: #f59e0b; fill: currentColor; }
+.si-star { color: #fbbf24; fill: currentColor; }
+.si-dot-green, .si-dot-red, .si-dot-amber, .si-dot-blue {
+    fill: currentColor;
+    width: 0.7em;
+    height: 0.7em;
+    vertical-align: 0.02em;
+}
+.si-dot-green { color: #22c55e; }
+.si-dot-red { color: #ef4444; }
+.si-dot-amber { color: #f59e0b; }
+.si-dot-blue { color: #5f94dc; }
+.si-flag {
+    width: 1.4em;
+    height: 1.05em;
+    object-fit: cover;
+    border-radius: 3px;
+    display: inline-block;
+    vertical-align: -0.18em;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+/* Boutons composés uniquement d'une icône : l'icône remplit le bouton */
+button > .si:only-child, a > .si:only-child { vertical-align: middle; }
